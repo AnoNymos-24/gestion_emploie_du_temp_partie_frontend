@@ -1,0 +1,125 @@
+
+export type Role = 'admin' | 'teacher' | 'student' | 'parent';
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  avatar?: string;
+  createdAt: string;
+}
+
+export interface Article {
+  id: string;
+  title: string;
+  content: string;
+  author: string;
+  createdAt: string;
+  updatedAt: string;
+  image?: string;
+}
+
+export interface LearningResource {
+  id: string;
+  title: string;
+  description: string;
+  type: 'document' | 'video' | 'link';
+  url: string;
+  createdAt: string;
+  programId: string;
+}
+
+export interface AcademicProgram {
+  id: string;
+  name: string;
+  description: string;
+  duration: string;
+  resources: LearningResource[];
+}
+
+export interface Timetable {
+  id: string;
+  class: string;
+  day: string;
+  startTime: string;
+  endTime: string;
+  subject: string;
+  teacher: string;
+}
+
+export interface Event {
+  id: string;
+  title: string;
+  description: string;
+  date: string;
+  time: string;
+  location: string;
+  registrations: number;
+}
+
+export interface Message {
+  id: string;
+  sender: string;
+  recipient: string;
+  subject: string;
+  content: string;
+  read: boolean;
+  createdAt: string;
+}
+
+export interface Payment {
+  id: string;
+  studentId: string;
+  studentName: string;
+  amount: number;
+  date: string;
+  status: 'pending' | 'completed' | 'failed';
+  receiptUrl?: string;
+}
+
+export interface Grade {
+  id: string;
+  studentId: string;
+  studentName: string;
+  subject: string;
+  score: number;
+  maxScore: number;
+  term: string;
+  year: string;
+}
+
+export interface Attendance {
+  id: string;
+  studentId: string;
+  studentName: string;
+  class: string;
+  date: string;
+  status: 'present' | 'absent' | 'late';
+}
+
+export interface SocialMedia {
+  platform: string;
+  url: string;
+  icon: string;
+}
+
+export interface SiteContent {
+  name: string;
+  description: string;
+  logo: string;
+  primaryColor: string;
+  secondaryColor: string;
+  tertiaryColor: string;
+  socialMedia: SocialMedia[];
+}
+
+export interface SidebarItem {
+  title: string;
+  icon: React.ComponentType;
+  path: string;
+  submenu?: {
+    title: string;
+    path: string;
+  }[];
+}

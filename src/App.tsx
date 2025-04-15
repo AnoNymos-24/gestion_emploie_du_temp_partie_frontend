@@ -1,25 +1,58 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "./components/AuthContext";
+import Layout from "./components/layout/Layout";
+import LoginPage from "./pages/LoginPage";
+import DashboardPage from "./pages/DashboardPage";
+import AcademicProgramsPage from "./pages/AcademicProgramsPage";
+import LearningResourcesPage from "./pages/LearningResourcesPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
+      <AuthProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            {/* Redirect root to dashboard or login */}
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            
+            {/* Auth routes */}
+            <Route path="/login" element={<LoginPage />} />
+            
+            {/* Protected routes */}
+            <Route element={<Layout />}>
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/academic-programs" element={<AcademicProgramsPage />} />
+              <Route path="/learning-resources" element={<LearningResourcesPage />} />
+              
+              {/* Add other routes as they are implemented */}
+              <Route path="/users" element={<div className="p-4"><h1 className="text-2xl font-bold">Users Page</h1><p className="mt-2">This page is under development.</p></div>} />
+              <Route path="/articles" element={<div className="p-4"><h1 className="text-2xl font-bold">Articles Page</h1><p className="mt-2">This page is under development.</p></div>} />
+              <Route path="/messages" element={<div className="p-4"><h1 className="text-2xl font-bold">Messages Page</h1><p className="mt-2">This page is under development.</p></div>} />
+              <Route path="/timetables" element={<div className="p-4"><h1 className="text-2xl font-bold">Timetables Page</h1><p className="mt-2">This page is under development.</p></div>} />
+              <Route path="/social-media" element={<div className="p-4"><h1 className="text-2xl font-bold">Social Media Page</h1><p className="mt-2">This page is under development.</p></div>} />
+              <Route path="/events" element={<div className="p-4"><h1 className="text-2xl font-bold">Events Page</h1><p className="mt-2">This page is under development.</p></div>} />
+              <Route path="/website-content" element={<div className="p-4"><h1 className="text-2xl font-bold">Website Content Page</h1><p className="mt-2">This page is under development.</p></div>} />
+              <Route path="/payments" element={<div className="p-4"><h1 className="text-2xl font-bold">Payments Page</h1><p className="mt-2">This page is under development.</p></div>} />
+              <Route path="/grades" element={<div className="p-4"><h1 className="text-2xl font-bold">Grades Page</h1><p className="mt-2">This page is under development.</p></div>} />
+              <Route path="/files" element={<div className="p-4"><h1 className="text-2xl font-bold">Files Page</h1><p className="mt-2">This page is under development.</p></div>} />
+              <Route path="/attendance" element={<div className="p-4"><h1 className="text-2xl font-bold">Attendance Page</h1><p className="mt-2">This page is under development.</p></div>} />
+            </Route>
+            
+            {/* 404 route */}
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );

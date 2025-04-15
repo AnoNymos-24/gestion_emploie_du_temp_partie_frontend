@@ -1,0 +1,215 @@
+
+import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { 
+  LayoutDashboard, 
+  BookOpen, 
+  Users, 
+  FileText, 
+  MessageSquare, 
+  Calendar, 
+  Share2, 
+  CalendarDays, 
+  Settings, 
+  CreditCard, 
+  GraduationCap, 
+  FolderOpen, 
+  UserCheck,
+  Menu,
+  ChevronDown,
+  ChevronRight
+} from 'lucide-react';
+import { useAuth } from '../AuthContext';
+import { SidebarItem } from '@/types';
+
+const sidebarItems: SidebarItem[] = [
+  { 
+    title: 'Dashboard', 
+    icon: LayoutDashboard, 
+    path: '/dashboard' 
+  },
+  { 
+    title: 'Academic Programs', 
+    icon: BookOpen, 
+    path: '/academic-programs',
+    submenu: [
+      { title: 'Programs', path: '/academic-programs' },
+      { title: 'Learning Resources', path: '/learning-resources' },
+    ]
+  },
+  { 
+    title: 'Users', 
+    icon: Users, 
+    path: '/users' 
+  },
+  { 
+    title: 'Articles', 
+    icon: FileText, 
+    path: '/articles' 
+  },
+  { 
+    title: 'Messages', 
+    icon: MessageSquare, 
+    path: '/messages' 
+  },
+  { 
+    title: 'Timetables', 
+    icon: Calendar, 
+    path: '/timetables' 
+  },
+  { 
+    title: 'Social Media', 
+    icon: Share2, 
+    path: '/social-media' 
+  },
+  { 
+    title: 'Events', 
+    icon: CalendarDays, 
+    path: '/events' 
+  },
+  { 
+    title: 'Website Content', 
+    icon: Settings, 
+    path: '/website-content' 
+  },
+  { 
+    title: 'Payments', 
+    icon: CreditCard, 
+    path: '/payments' 
+  },
+  { 
+    title: 'Grades', 
+    icon: GraduationCap, 
+    path: '/grades' 
+  },
+  { 
+    title: 'Files', 
+    icon: FolderOpen, 
+    path: '/files' 
+  },
+  { 
+    title: 'Attendance', 
+    icon: UserCheck, 
+    path: '/attendance' 
+  },
+];
+
+interface SidebarProps {
+  isMobile: boolean;
+  isCollapsed: boolean;
+  setIsCollapsed: (value: boolean) => void;
+}
+
+const Sidebar: React.FC<SidebarProps> = ({ 
+  isMobile,
+  isCollapsed, 
+  setIsCollapsed 
+}) => {
+  const location = useLocation();
+  const { user } = useAuth();
+  const [openSubmenus, setOpenSubmenus] = useState<Record<string, boolean>>({});
+
+  const toggleSubmenu = (title: string) => {
+    setOpenSubmenus(prev => ({
+      ...prev,
+      [title]: !prev[title]
+    }));
+  };
+
+  // If user is not authenticated, don't render the sidebar
+  if (!user) {
+    return null;
+  }
+
+  return (
+    <div
+      className={cn(
+        "fixed inset-y-0 left-0 z-50 flex flex-col bg-white border-r shadow-sm transition-all duration-300",
+        isCollapsed ? "w-[80px]" : "w-[250px]",
+        isMobile && isCollapsed && "hidden"
+      )}
+    >
+      <div className="flex h-16 items-center border-b px-4">
+        <Button 
+          variant="ghost" 
+          className="mr-2 px-2"
+          onClick={() => setIsCollapsed(!isCollapsed)}
+        >
+          <Menu className="h-5 w-5" />
+        </Button>
+        {!isCollapsed && (
+          <h1 className="text-xl font-semibold">LearnVerse</h1>
+        )}
+      </div>
+      
+      <ScrollArea className="flex-1 px-3 py-2">
+        <div className="space-y-1 py-2">
+          {sidebarItems.map((item) => (
+            <div key={item.title}>
+              {item.submenu ? (
+                <>
+                  <Button
+                    variant="ghost"
+                    className={cn(
+                      "w-full justify-start",
+                      location.pathname.startsWith(item.path) && "bg-muted"
+                    )}
+                    onClick={() => toggleSubmenu(item.title)}
+                  >
+                    <item.icon className={cn("h-5 w-5 mr-3")} />
+                    {!isCollapsed && (
+                      <>
+                        <span className="flex-1 text-left">{item.title}</span>
+                        {openSubmenus[item.title] ? (
+                          <ChevronDown className="h-4 w-4" />
+                        ) : (
+                          <ChevronRight className="h-4 w-4" />
+                        )}
+                      </>
+                    )}
+                  </Button>
+                  {!isCollapsed && openSubmenus[item.title] && (
+                    <div className="pl-6 space-y-1 mt-1">
+                      {item.submenu.map((subItem) => (
+                        <Button
+                          key={subItem.path}
+                          variant="ghost"
+                          className={cn(
+                            "w-full justify-start",
+                            location.pathname === subItem.path && "bg-muted"
+                          )}
+                          asChild
+                        >
+                          <Link to={subItem.path}>{subItem.title}</Link>
+                        </Button>
+                      ))}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <Button
+                  variant="ghost"
+                  className={cn(
+                    "w-full justify-start",
+                    location.pathname === item.path && "bg-muted"
+                  )}
+                  asChild
+                >
+                  <Link to={item.path}>
+                    <item.icon className={cn("h-5 w-5", isCollapsed ? "" : "mr-3")} />
+                    {!isCollapsed && <span>{item.title}</span>}
+                  </Link>
+                </Button>
+              )}
+            </div>
+          ))}
+        </div>
+      </ScrollArea>
+    </div>
+  );
+};
+
+export default Sidebar;
