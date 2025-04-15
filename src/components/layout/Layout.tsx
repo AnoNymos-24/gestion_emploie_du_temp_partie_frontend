@@ -11,7 +11,7 @@ const Layout: React.FC = () => {
   const isMobile = useIsMobile();
   const [isCollapsed, setIsCollapsed] = useState<boolean>(isMobile);
 
-  // Update collapsed state when screen size changes
+  // Mettre à jour l'état réduit quand la taille de l'écran change
   useEffect(() => {
     setIsCollapsed(isMobile);
   }, [isMobile]);

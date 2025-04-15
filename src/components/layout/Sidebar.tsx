@@ -27,21 +27,21 @@ import { SidebarItem } from '@/types';
 
 const sidebarItems: SidebarItem[] = [
   { 
-    title: 'Dashboard', 
+    title: 'Tableau de Bord', 
     icon: LayoutDashboard, 
     path: '/dashboard' 
   },
   { 
-    title: 'Academic Programs', 
+    title: 'Programmes Académiques', 
     icon: BookOpen, 
     path: '/academic-programs',
     submenu: [
-      { title: 'Programs', path: '/academic-programs' },
-      { title: 'Learning Resources', path: '/learning-resources' },
+      { title: 'Programmes', path: '/academic-programs' },
+      { title: 'Ressources Pédagogiques', path: '/learning-resources' },
     ]
   },
   { 
-    title: 'Users', 
+    title: 'Utilisateurs', 
     icon: Users, 
     path: '/users' 
   },
@@ -56,42 +56,42 @@ const sidebarItems: SidebarItem[] = [
     path: '/messages' 
   },
   { 
-    title: 'Timetables', 
+    title: 'Emplois du Temps', 
     icon: Calendar, 
     path: '/timetables' 
   },
   { 
-    title: 'Social Media', 
+    title: 'Réseaux Sociaux', 
     icon: Share2, 
     path: '/social-media' 
   },
   { 
-    title: 'Events', 
+    title: 'Événements', 
     icon: CalendarDays, 
     path: '/events' 
   },
   { 
-    title: 'Website Content', 
+    title: 'Contenu du Site', 
     icon: Settings, 
     path: '/website-content' 
   },
   { 
-    title: 'Payments', 
+    title: 'Paiements', 
     icon: CreditCard, 
     path: '/payments' 
   },
   { 
-    title: 'Grades', 
+    title: 'Notes', 
     icon: GraduationCap, 
     path: '/grades' 
   },
   { 
-    title: 'Files', 
+    title: 'Fichiers', 
     icon: FolderOpen, 
     path: '/files' 
   },
   { 
-    title: 'Attendance', 
+    title: 'Présence', 
     icon: UserCheck, 
     path: '/attendance' 
   },
@@ -119,7 +119,7 @@ const Sidebar: React.FC<SidebarProps> = ({
     }));
   };
 
-  // If user is not authenticated, don't render the sidebar
+  // Si l'utilisateur n'est pas authentifié, ne pas afficher la barre latérale
   if (!user) {
     return null;
   }
@@ -141,7 +141,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           <Menu className="h-5 w-5" />
         </Button>
         {!isCollapsed && (
-          <h1 className="text-xl font-semibold">LearnVerse</h1>
+          <h1 className="text-xl font-semibold">TIME UNIVERSITY</h1>
         )}
       </div>
       
@@ -159,7 +159,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     )}
                     onClick={() => toggleSubmenu(item.title)}
                   >
-                    <item.icon className={cn("h-5 w-5 mr-3")} />
+                    <item.icon className="h-5 w-5 mr-3" />
                     {!isCollapsed && (
                       <>
                         <span className="flex-1 text-left">{item.title}</span>

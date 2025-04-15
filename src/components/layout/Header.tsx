@@ -23,7 +23,7 @@ const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
     <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background px-4 sm:px-6">
       <Button variant="ghost" size="icon" className="md:hidden" onClick={toggleSidebar}>
         <Menu className="h-6 w-6" />
-        <span className="sr-only">Toggle menu</span>
+        <span className="sr-only">Basculer menu</span>
       </Button>
       
       <div className="flex-1" />
@@ -51,12 +51,12 @@ const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
           <DropdownMenuContent align="end">
             <DropdownMenuItem className="flex gap-2">
               <User className="h-4 w-4" />
-              <span>Profile</span>
+              <span>Profil</span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="flex gap-2" onClick={logout}>
               <LogOut className="h-4 w-4" />
-              <span>Log out</span>
+              <span>Déconnexion</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
