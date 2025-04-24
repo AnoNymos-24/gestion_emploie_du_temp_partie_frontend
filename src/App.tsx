@@ -33,6 +33,7 @@ const App = () => (
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/academic-programs" element={<AcademicProgramsPage />} />
               <Route path="/learning-resources" element={<LearningResourcesPage />} />
+              <Route path="/articles" element={<ArticlesPage />} />
               
               {/* Add other routes as they are implemented */}
               <Route path="/users" element={<div className="p-4"><h1 className="text-2xl font-bold">Users Page</h1><p className="mt-2">This page is under development.</p></div>} />
