@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
-import { edit, trash2 } from 'lucide-react';
+import { Edit, Trash2 } from 'lucide-react';
 
 interface ArticleListProps {
   searchQuery: string;
@@ -42,10 +42,10 @@ export const ArticleList: React.FC<ArticleListProps> = ({ searchQuery }) => {
               <CardTitle className="text-xl font-semibold">{article.title}</CardTitle>
               <div className="flex gap-2">
                 <Button variant="ghost" size="icon">
-                  <edit className="h-4 w-4" />
+                  <Edit className="h-4 w-4" />
                 </Button>
                 <Button variant="ghost" size="icon" className="text-destructive">
-                  <trash2 className="h-4 w-4" />
+                  <Trash2 className="h-4 w-4" />
                 </Button>
               </div>
             </div>

@@ -11,6 +11,7 @@ import DashboardPage from "./pages/DashboardPage";
 import AcademicProgramsPage from "./pages/AcademicProgramsPage";
 import LearningResourcesPage from "./pages/LearningResourcesPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import ArticlesPage from "./pages/ArticlesPage"; // Import ajouté
 
 const queryClient = new QueryClient();
 
@@ -37,7 +38,6 @@ const App = () => (
               
               {/* Add other routes as they are implemented */}
               <Route path="/users" element={<div className="p-4"><h1 className="text-2xl font-bold">Users Page</h1><p className="mt-2">This page is under development.</p></div>} />
-              <Route path="/articles" element={<div className="p-4"><h1 className="text-2xl font-bold">Articles Page</h1><p className="mt-2">This page is under development.</p></div>} />
               <Route path="/messages" element={<div className="p-4"><h1 className="text-2xl font-bold">Messages Page</h1><p className="mt-2">This page is under development.</p></div>} />
               <Route path="/timetables" element={<div className="p-4"><h1 className="text-2xl font-bold">Timetables Page</h1><p className="mt-2">This page is under development.</p></div>} />
               <Route path="/social-media" element={<div className="p-4"><h1 className="text-2xl font-bold">Social Media Page</h1><p className="mt-2">This page is under development.</p></div>} />
