@@ -16,6 +16,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from '@/components/ui/pagination';
+import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 interface DataTableProps<T> {
@@ -41,7 +42,6 @@ export function DataTable<T>({
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
 
-  // Filter data based on search query
   const filteredData = searchable
     ? data.filter((item) =>
         Object.values(item).some((value) =>
@@ -50,7 +50,6 @@ export function DataTable<T>({
       )
     : data;
 
-  // Paginate data
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = filteredData.slice(indexOfFirstItem, indexOfLastItem);
@@ -65,7 +64,7 @@ export function DataTable<T>({
             value={searchQuery}
             onChange={(e) => {
               setSearchQuery(e.target.value);
-              setCurrentPage(1); // Reset to first page on search
+              setCurrentPage(1);
             }}
             className="max-w-sm"
           />
