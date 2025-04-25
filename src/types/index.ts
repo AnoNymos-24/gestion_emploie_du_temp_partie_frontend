@@ -52,9 +52,15 @@ export interface Event {
   id: string;
   title: string;
   description: string;
-  date: string;
-  time: string;
+  startDate: string;
+  endDate: string;
   location: string;
+  image?: string;
+  targetAudience: 'professors' | 'everyone' | 'students';
+  targetClasses?: string[]; // Used when targetAudience is 'students'
+  targetLevel?: number; // Used when targetAudience is 'students'
+  requiresRegistration: boolean;
+  registrationLink?: string;
   registrations: number;
 }
 
