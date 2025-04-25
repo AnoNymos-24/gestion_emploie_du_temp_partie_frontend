@@ -112,17 +112,27 @@ export function DataTable<T>({
         <Pagination>
           <PaginationContent>
             <PaginationItem>
-              <PaginationPrevious
+              <Button
+                variant="outline"
+                size="icon"
                 onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
                 disabled={currentPage === 1}
-              />
+                aria-label="Previous page"
+              >
+                <PaginationPrevious />
+              </Button>
             </PaginationItem>
             <PaginationItem>Page {currentPage} of {totalPages}</PaginationItem>
             <PaginationItem>
-              <PaginationNext
+              <Button
+                variant="outline"
+                size="icon"
                 onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
                 disabled={currentPage === totalPages}
-              />
+                aria-label="Next page"
+              >
+                <PaginationNext />
+              </Button>
             </PaginationItem>
           </PaginationContent>
         </Pagination>

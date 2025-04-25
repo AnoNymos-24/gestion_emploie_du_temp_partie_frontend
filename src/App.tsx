@@ -11,7 +11,8 @@ import DashboardPage from "./pages/DashboardPage";
 import AcademicProgramsPage from "./pages/AcademicProgramsPage";
 import LearningResourcesPage from "./pages/LearningResourcesPage";
 import NotFoundPage from "./pages/NotFoundPage";
-import ArticlesPage from "./pages/ArticlesPage"; // Import ajouté
+import ArticlesPage from "./pages/ArticlesPage";
+import ClasseFiliereManagementPage from "./pages/ClasseFiliereManagementPage";
 
 const queryClient = new QueryClient();
 

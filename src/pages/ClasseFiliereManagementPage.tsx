@@ -68,7 +68,9 @@ export default function ClasseFiliereManagementPage() {
     } else {
       const newClass: ClasseFiliere = {
         idClasseFiliere: Math.random().toString(36).substr(2, 9),
-        ...values,
+        nom: values.nom,
+        niveau: values.niveau,
+        cycle: values.cycle,
         listeEtudiants: []
       };
       setClasses([...classes, newClass]);
@@ -117,7 +119,7 @@ export default function ClasseFiliereManagementPage() {
     },
     {
       header: "Actions",
-      accessorKey: "actions",
+      accessorKey: "actions" as keyof ClasseFiliere,
       cell: (item: ClasseFiliere) => (
         <div className="flex gap-2">
           <Button
