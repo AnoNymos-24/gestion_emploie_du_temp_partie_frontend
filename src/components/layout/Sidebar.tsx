@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
@@ -73,7 +72,11 @@ const sidebarItems: SidebarItem[] = [
   { 
     title: 'Contenu du Site', 
     icon: Settings, 
-    path: '/website-content' 
+    path: '/website-content',
+    submenu: [
+      { title: 'Classes Filières', path: '/website-content/classes' },
+      { title: 'Configuration', path: '/website-content' }
+    ]
   },
   { 
     title: 'Paiements', 
@@ -119,7 +122,6 @@ const Sidebar: React.FC<SidebarProps> = ({
     }));
   };
 
-  // Si l'utilisateur n'est pas authentifié, ne pas afficher la barre latérale
   if (!user) {
     return null;
   }

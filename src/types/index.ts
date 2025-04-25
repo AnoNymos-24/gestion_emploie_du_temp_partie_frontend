@@ -1,4 +1,3 @@
-
 export type Role = 'admin' | 'teacher' | 'student' | 'parent';
 
 export interface User {
@@ -122,4 +121,12 @@ export interface SidebarItem {
     title: string;
     path: string;
   }[];
+}
+
+export interface ClasseFiliere {
+  idClasseFiliere: string;
+  nom: string;
+  niveau: number;
+  cycle: 'Licence' | 'Master' | 'Prépas' | 'Ingénierie' | 'Doctorat';
+  listeEtudiants?: string[];
 }
