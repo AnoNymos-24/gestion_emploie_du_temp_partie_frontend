@@ -391,55 +391,7 @@ const TimetableManagementPage: React.FC = () => {
 
           <DataTable
             data={timetableEntries}
-            columns={[
-              { header: 'Jour', accessorKey: 'jour' },
-              { header: 'Début', accessorKey: 'heureDebut' },
-              { header: 'Fin', accessorKey: 'heureFin' },
-              { header: 'Matière', accessorKey: 'matiere' },
-              { header: 'Niveau', accessorKey: 'niveau' },
-              { header: 'Classe', accessorKey: 'nomClasse' },
-              {
-                header: 'Actions',
-                accessorKey: 'id',
-                cell: (item: Timetable) => (
-                  <div className="flex gap-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => handleEdit(item)}
-                    >
-                      Modifier
-                    </Button>
-                    <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                        <Button
-                          variant="destructive"
-                          size="sm"
-                          onClick={() => setConfirmDelete(item.id)}
-                        >
-                          Supprimer
-                        </Button>
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Êtes-vous sûr?</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            Cette action ne peut pas être annulée. Voulez-vous vraiment supprimer cet horaire?
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>Annuler</AlertDialogCancel>
-                          <AlertDialogAction onClick={() => handleDelete(item.id)}>
-                            Supprimer
-                          </AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
-                  </div>
-                ),
-              },
-            ]}
-            searchable={true}
+            columns={timetableColumns(handleEdit, (id) => setConfirmDelete(id))}
           />
         </TabsContent>
 
@@ -465,7 +417,7 @@ const TimetableManagementPage: React.FC = () => {
                     <SelectValue placeholder="Filtrer par niveau" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">Tous les niveaux</SelectItem>
+                    <SelectItem value="all">Tous les niveaux</SelectItem>
                     {[1, 2, 3, 4, 5].map((level) => (
                       <SelectItem key={level} value={level.toString()}>
                         Niveau {level}
@@ -481,7 +433,7 @@ const TimetableManagementPage: React.FC = () => {
                     <SelectValue placeholder="Filtrer par classe" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">Toutes les classes</SelectItem>
+                    <SelectItem value="all">Toutes les classes</SelectItem>
                     {mockClasses.map((classe) => (
                       <SelectItem key={classe.idClasseFiliere} value={classe.nom}>
                         {classe.nom}

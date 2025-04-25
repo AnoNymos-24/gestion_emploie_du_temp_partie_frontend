@@ -2,6 +2,7 @@
 import React from 'react';
 import { Timetable } from '@/types';
 import { Button } from '@/components/ui/button';
+import { Edit, Trash } from 'lucide-react';
 
 export const timetableColumns = (
   onEdit: (entry: Timetable) => void,
@@ -23,6 +24,7 @@ export const timetableColumns = (
           size="sm"
           onClick={() => onEdit(item)}
         >
+          <Edit className="h-4 w-4 mr-1" />
           Modifier
         </Button>
         <Button
@@ -30,6 +32,7 @@ export const timetableColumns = (
           size="sm"
           onClick={() => onDelete(item.id)}
         >
+          <Trash className="h-4 w-4 mr-1" />
           Supprimer
         </Button>
       </div>

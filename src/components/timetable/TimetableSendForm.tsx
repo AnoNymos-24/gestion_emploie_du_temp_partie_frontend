@@ -55,8 +55,8 @@ export const TimetableSendForm: React.FC<TimetableSendFormProps> = ({
   const form = useForm<SendFormValues>({
     resolver: zodResolver(sendFormSchema),
     defaultValues: {
-      niveau: '',
-      nomClasse: '',
+      niveau: undefined,
+      nomClasse: undefined,
       message: "L'emploi du temps a été mis à jour. Veuillez trouver le nouvel emploi du temps ci-joint.",
     },
   });
@@ -131,7 +131,7 @@ export const TimetableSendForm: React.FC<TimetableSendFormProps> = ({
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="">Tous les niveaux</SelectItem>
+                        <SelectItem value="all">Tous les niveaux</SelectItem>
                         {[1, 2, 3, 4, 5].map((level) => (
                           <SelectItem key={level} value={level.toString()}>
                             Niveau {level}
@@ -159,7 +159,7 @@ export const TimetableSendForm: React.FC<TimetableSendFormProps> = ({
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="">Toutes les classes</SelectItem>
+                        <SelectItem value="all">Toutes les classes</SelectItem>
                         {classes.map((classe) => (
                           <SelectItem key={classe.idClasseFiliere} value={classe.nom}>
                             {classe.nom}
