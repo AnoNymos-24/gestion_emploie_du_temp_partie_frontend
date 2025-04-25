@@ -8,9 +8,37 @@ import EventForm from '@/components/events/EventForm';
 import EventRegistrationsList from '@/components/events/EventRegistrationsList';
 import SendEventEmailForm from '@/components/events/SendEventEmailForm';
 import { Event, ClasseFiliere } from '@/types';
-import { mockEvents, mockClasseFilieres } from '@/data/mockData';
+import { mockEvents } from '@/data/mockData';
 import { format } from 'date-fns';
 import { Card, CardContent } from '@/components/ui/card';
+
+// Mock data pour ClasseFilieres car il n'est pas dans mockData
+const mockClasseFilieres: ClasseFiliere[] = [
+  {
+    idClasseFiliere: 'cf1',
+    nom: 'Informatique',
+    niveau: 1,
+    cycle: 'Licence'
+  },
+  {
+    idClasseFiliere: 'cf2',
+    nom: 'Mathématiques',
+    niveau: 2,
+    cycle: 'Licence'
+  },
+  {
+    idClasseFiliere: 'cf3',
+    nom: 'Physique',
+    niveau: 3,
+    cycle: 'Licence'
+  },
+  {
+    idClasseFiliere: 'cf4',
+    nom: 'Intelligence Artificielle',
+    niveau: 1,
+    cycle: 'Master'
+  },
+];
 
 const EventsPage: React.FC = () => {
   const { toast } = useToast();

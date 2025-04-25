@@ -99,17 +99,24 @@ const EventForm: React.FC<EventFormProps> = ({ event, onClose, onSubmit, classes
 
   const onFormSubmit = (values: z.infer<typeof formSchema>) => {
     const eventData = {
-      ...values,
+      title: values.title,
+      description: values.description,
+      location: values.location,
+      targetAudience: values.targetAudience,
+      targetLevel: values.targetLevel,
+      targetClasses: values.targetClasses,
+      requiresRegistration: values.requiresRegistration,
       startDate: values.startDate.toISOString(),
       endDate: values.endDate.toISOString(),
+      image: values.image,
       registrations: event?.registrations || 0,
-      registrationLink: event?.registrationLink || (values.requiresRegistration ? `https://registration.example.com/${Date.now()}` : undefined),
+      registrationLink: event?.registrationLink || (values.requiresRegistration ? `https://registration.example.com/${Date.now()}` : undefined)
     };
 
     if (event) {
       onSubmit({ ...eventData, id: event.id });
     } else {
-      onSubmit(eventData);
+      onSubmit(eventData as Omit<Event, 'id'>);
     }
   };
 
