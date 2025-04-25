@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
@@ -147,8 +148,8 @@ const Sidebar: React.FC<SidebarProps> = ({
         )}
       </div>
       
-      <ScrollArea className="flex-1 px-3 py-2">
-        <div className="space-y-1 py-2">
+      <ScrollArea>
+        <div className="space-y-1 py-2 px-3">
           {sidebarItems.map((item) => (
             <div key={item.title}>
               {item.submenu ? (

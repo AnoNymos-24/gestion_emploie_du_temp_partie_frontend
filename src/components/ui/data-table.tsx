@@ -19,7 +19,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-interface DataTableProps<T> {
+interface DataTableProps<T extends Record<string, any>> {
   data: T[];
   columns: {
     header: string;
@@ -31,7 +31,7 @@ interface DataTableProps<T> {
   className?: string;
 }
 
-export function DataTable<T>({
+export function DataTable<T extends Record<string, any>>({
   data,
   columns,
   searchable = false,
@@ -119,7 +119,7 @@ export function DataTable<T>({
                 disabled={currentPage === 1}
                 aria-label="Previous page"
               >
-                <PaginationPrevious />
+                <PaginationPrevious className="h-4 w-4" />
               </Button>
             </PaginationItem>
             <PaginationItem>Page {currentPage} of {totalPages}</PaginationItem>
@@ -131,7 +131,7 @@ export function DataTable<T>({
                 disabled={currentPage === totalPages}
                 aria-label="Next page"
               >
-                <PaginationNext />
+                <PaginationNext className="h-4 w-4" />
               </Button>
             </PaginationItem>
           </PaginationContent>
