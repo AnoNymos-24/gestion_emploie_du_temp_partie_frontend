@@ -1,3 +1,4 @@
+
 export type Role = 'admin' | 'teacher' | 'student' | 'parent';
 
 export interface User {
@@ -39,12 +40,12 @@ export interface AcademicProgram {
 
 export interface Timetable {
   id: string;
-  class: string;
-  day: string;
-  startTime: string;
-  endTime: string;
-  subject: string;
-  teacher: string;
+  jour: string;
+  heureDebut: string;
+  heureFin: string;
+  matiere: string;
+  niveau: number;
+  nomClasse: string;
 }
 
 export interface Event {
@@ -130,3 +131,5 @@ export interface ClasseFiliere {
   cycle: 'Licence' | 'Master' | 'Prépas' | 'Ingénierie' | 'Doctorat';
   listeEtudiants?: string[];
 }
+
+export type WeekDay = 'Lundi' | 'Mardi' | 'Mercredi' | 'Jeudi' | 'Vendredi' | 'Samedi' | 'Dimanche';

@@ -13,6 +13,7 @@ import LearningResourcesPage from "./pages/LearningResourcesPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ArticlesPage from "./pages/ArticlesPage";
 import ClasseFiliereManagementPage from "./pages/ClasseFiliereManagementPage";
+import TimetableManagementPage from "./pages/TimetableManagementPage";
 
 const queryClient = new QueryClient();
 
@@ -37,11 +38,11 @@ const App = () => (
               <Route path="/learning-resources" element={<LearningResourcesPage />} />
               <Route path="/articles" element={<ArticlesPage />} />
               <Route path="/website-content/classes" element={<ClasseFiliereManagementPage />} />
+              <Route path="/timetables" element={<TimetableManagementPage />} />
               
               {/* Add other routes as they are implemented */}
               <Route path="/users" element={<div className="p-4"><h1 className="text-2xl font-bold">Users Page</h1><p className="mt-2">This page is under development.</p></div>} />
               <Route path="/messages" element={<div className="p-4"><h1 className="text-2xl font-bold">Messages Page</h1><p className="mt-2">This page is under development.</p></div>} />
-              <Route path="/timetables" element={<div className="p-4"><h1 className="text-2xl font-bold">Timetables Page</h1><p className="mt-2">This page is under development.</p></div>} />
               <Route path="/social-media" element={<div className="p-4"><h1 className="text-2xl font-bold">Social Media Page</h1><p className="mt-2">This page is under development.</p></div>} />
               <Route path="/events" element={<div className="p-4"><h1 className="text-2xl font-bold">Events Page</h1><p className="mt-2">This page is under development.</p></div>} />
               <Route path="/website-content" element={<div className="p-4"><h1 className="text-2xl font-bold">Website Content Page</h1><p className="mt-2">This page is under development.</p></div>} />
