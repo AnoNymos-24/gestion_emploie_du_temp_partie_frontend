@@ -19,10 +19,14 @@ import { Timetable } from '@/types';
 
 interface TimetableListProps {
   entriesByClass: Record<string, Timetable[]>;
+  onEdit?: (entry: Timetable) => void;
+  onDelete?: (id: string) => void;
 }
 
 export const TimetableList: React.FC<TimetableListProps> = ({
   entriesByClass,
+  onEdit,
+  onDelete
 }) => {
   const sortByDay = (a: Timetable, b: Timetable) => {
     const days = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
@@ -97,4 +101,3 @@ export const TimetableList: React.FC<TimetableListProps> = ({
     </div>
   );
 };
-
