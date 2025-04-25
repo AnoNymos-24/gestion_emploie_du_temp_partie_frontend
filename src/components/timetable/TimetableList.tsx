@@ -15,6 +15,8 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Button } from '@/components/ui/button';
+import { Edit, Trash } from 'lucide-react';
 import { Timetable } from '@/types';
 
 interface TimetableListProps {
@@ -70,6 +72,7 @@ export const TimetableList: React.FC<TimetableListProps> = ({
                         <TableHead>Heure Début</TableHead>
                         <TableHead>Heure Fin</TableHead>
                         <TableHead>Matière</TableHead>
+                        {(onEdit || onDelete) && <TableHead>Actions</TableHead>}
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -87,6 +90,39 @@ export const TimetableList: React.FC<TimetableListProps> = ({
                               <TableCell>{entry.heureDebut}</TableCell>
                               <TableCell>{entry.heureFin}</TableCell>
                               <TableCell>{entry.matiere}</TableCell>
+                              {(onEdit || onDelete) && (
+                                <TableCell>
+                                  <div className="flex gap-2">
+                                    {onEdit && (
+                                      <Button
+                                        variant="outline"
+                                        size="sm"
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          onEdit(entry);
+                                        }}
+                                      >
+                                        <Edit className="h-4 w-4 mr-1" />
+                                        Modifier
+                                      </Button>
+                                    )}
+                                    {onDelete && (
+                                      <Button
+                                        variant="outline"
+                                        size="sm"
+                                        className="text-destructive hover:bg-destructive/10"
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          onDelete(entry.id);
+                                        }}
+                                      >
+                                        <Trash className="h-4 w-4 mr-1" />
+                                        Supprimer
+                                      </Button>
+                                    )}
+                                  </div>
+                                </TableCell>
+                              )}
                             </TableRow>
                           );
                         })}
