@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -15,6 +16,9 @@ import ClasseFiliereManagementPage from "./pages/ClasseFiliereManagementPage";
 import TimetableManagementPage from "./pages/TimetableManagementPage";
 import EventsPage from "./pages/EventsPage";
 import EventRegistrationPage from "./pages/EventRegistrationPage";
+import ApplicationsReviewPage from "./pages/ApplicationsReviewPage";
+import PreEnrollmentPage from "./pages/PreEnrollmentPage";
+import PreEnrollmentSuccessPage from "./pages/PreEnrollmentSuccessPage";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +32,8 @@ const App = () => (
           <Routes>
             {/* Public routes */}
             <Route path="/register/:eventId" element={<EventRegistrationPage />} />
+            <Route path="/pre-enrollment" element={<PreEnrollmentPage />} />
+            <Route path="/pre-enrollment-success" element={<PreEnrollmentSuccessPage />} />
             
             {/* Redirect root to dashboard or login */}
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
@@ -44,6 +50,7 @@ const App = () => (
               <Route path="/website-content/classes" element={<ClasseFiliereManagementPage />} />
               <Route path="/timetables" element={<TimetableManagementPage />} />
               <Route path="/events" element={<EventsPage />} />
+              <Route path="/applications-review" element={<ApplicationsReviewPage />} />
               
               {/* Add other routes as they are implemented */}
               <Route path="/users" element={<div className="p-4"><h1 className="text-2xl font-bold">Users Page</h1><p className="mt-2">This page is under development.</p></div>} />

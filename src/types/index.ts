@@ -140,3 +140,34 @@ export interface ClasseFiliere {
 }
 
 export type WeekDay = 'Lundi' | 'Mardi' | 'Mercredi' | 'Jeudi' | 'Vendredi' | 'Samedi' | 'Dimanche';
+
+export type ApplicationStatus = 'pending' | 'approved' | 'rejected';
+export type EducationLevel = 'Licence' | 'Master' | 'Ingénierie' | 'Doctorat';
+export type PaymentMethod = 'credit_card' | 'paypal' | 'bank_transfer';
+
+export interface PreEnrollmentApplication {
+  id: string;
+  firstName: string;
+  lastName: string;
+  dateOfBirth: string;
+  placeOfBirth: string;
+  nationality: string;
+  email: string;
+  phone: string;
+  address: string;
+  desiredLevel: EducationLevel;
+  desiredProgram: string;
+  documents: {
+    diploma: string;
+    transcripts: string[];
+    identityDocument: string;
+    applicationForm: string;
+    paymentProof?: string;
+  };
+  paymentMethod?: PaymentMethod;
+  paymentStatus: 'pending' | 'completed';
+  applicationStatus: ApplicationStatus;
+  submittedAt: string;
+  reviewedAt?: string;
+  completedStep: 1 | 2 | 3;
+}

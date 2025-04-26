@@ -20,7 +20,8 @@ import {
   UserCheck,
   Menu,
   ChevronDown,
-  ChevronRight
+  ChevronRight,
+  ClipboardList
 } from 'lucide-react';
 import { useAuth } from '../AuthContext';
 import { SidebarItem } from '@/types';
@@ -43,7 +44,11 @@ const sidebarItems: SidebarItem[] = [
   { 
     title: 'Utilisateurs', 
     icon: Users, 
-    path: '/users' 
+    path: '/users',
+    submenu: [
+      { title: 'Gestion des Utilisateurs', path: '/users' },
+      { title: 'Revue des Candidatures', path: '/applications-review' },
+    ]
   },
   { 
     title: 'Articles', 
