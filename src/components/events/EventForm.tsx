@@ -47,9 +47,9 @@ const formSchema = z.object({
   location: z.string().min(3, { message: 'Le lieu doit être spécifié' }),
   targetAudience: z.enum(['professors', 'everyone', 'students']),
   targetLevel: z.number().optional(),
+  targetCycle: z.enum(['Licence', 'Master', 'Prépas', 'Ingénierie', 'Doctorat']).optional(),
   targetClasses: z.array(z.string()).optional(),
   requiresRegistration: z.boolean().default(false),
-  // These will be managed separately
   startDate: z.date(),
   endDate: z.date(),
   image: z.string().optional(),
@@ -73,6 +73,7 @@ const EventForm: React.FC<EventFormProps> = ({ event, onClose, onSubmit, classes
       location: event?.location || '',
       targetAudience: event?.targetAudience || 'everyone',
       targetLevel: event?.targetLevel,
+      targetCycle: event?.targetCycle,
       targetClasses: event?.targetClasses || [],
       requiresRegistration: event?.requiresRegistration || false,
       startDate: event?.startDate ? new Date(event.startDate) : new Date(),
@@ -104,13 +105,14 @@ const EventForm: React.FC<EventFormProps> = ({ event, onClose, onSubmit, classes
       location: values.location,
       targetAudience: values.targetAudience,
       targetLevel: values.targetLevel,
+      targetCycle: values.targetCycle,
       targetClasses: values.targetClasses,
       requiresRegistration: values.requiresRegistration,
       startDate: values.startDate.toISOString(),
       endDate: values.endDate.toISOString(),
       image: values.image,
       registrations: event?.registrations || 0,
-      registrationLink: event?.registrationLink || (values.requiresRegistration ? `https://registration.example.com/${Date.now()}` : undefined)
+      registrationLink: event?.registrationLink || (values.requiresRegistration ? `/register/${event?.id || Date.now()}` : undefined)
     };
 
     if (event) {
@@ -219,7 +221,6 @@ const EventForm: React.FC<EventFormProps> = ({ event, onClose, onSubmit, classes
                             selected={field.value}
                             onSelect={field.onChange}
                             initialFocus
-                            className="p-3 pointer-events-auto"
                           />
                         </PopoverContent>
                       </Popover>
@@ -259,7 +260,6 @@ const EventForm: React.FC<EventFormProps> = ({ event, onClose, onSubmit, classes
                             selected={field.value}
                             onSelect={field.onChange}
                             initialFocus
-                            className="p-3 pointer-events-auto"
                           />
                         </PopoverContent>
                       </Popover>
@@ -310,33 +310,63 @@ const EventForm: React.FC<EventFormProps> = ({ event, onClose, onSubmit, classes
               />
 
               {showStudentFields && (
-                <FormField
-                  control={form.control}
-                  name="targetLevel"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Niveau d'étude</FormLabel>
-                      <Select
-                        value={field.value?.toString() || ""}
-                        onValueChange={(value) => field.onChange(parseInt(value, 10))}
-                      >
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Sélectionnez le niveau" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {Array.from(new Set(classesFilieres.map(cf => cf.niveau))).sort().map((niveau) => (
-                            <SelectItem key={niveau} value={niveau.toString()}>
-                              {niveau}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                <>
+                  <FormField
+                    control={form.control}
+                    name="targetLevel"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Niveau d'étude</FormLabel>
+                        <Select
+                          value={field.value?.toString()}
+                          onValueChange={(value) => field.onChange(parseInt(value, 10))}
+                        >
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Sélectionnez le niveau" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {Array.from(new Set(classesFilieres.map(cf => cf.niveau))).sort().map((niveau) => (
+                              <SelectItem key={niveau} value={niveau.toString()}>
+                                {niveau}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="targetCycle"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Cycle</FormLabel>
+                        <Select
+                          value={field.value}
+                          onValueChange={field.onChange}
+                        >
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Sélectionnez le cycle" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {Array.from(new Set(classesFilieres.map(cf => cf.cycle))).map((cycle) => (
+                              <SelectItem key={cycle} value={cycle}>
+                                {cycle}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </>
               )}
 
               <FormField

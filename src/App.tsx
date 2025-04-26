@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -15,6 +14,7 @@ import ArticlesPage from "./pages/ArticlesPage";
 import ClasseFiliereManagementPage from "./pages/ClasseFiliereManagementPage";
 import TimetableManagementPage from "./pages/TimetableManagementPage";
 import EventsPage from "./pages/EventsPage";
+import EventRegistrationPage from "./pages/EventRegistrationPage";
 
 const queryClient = new QueryClient();
 
@@ -26,6 +26,9 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Routes>
+            {/* Public routes */}
+            <Route path="/register/:eventId" element={<EventRegistrationPage />} />
+            
             {/* Redirect root to dashboard or login */}
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
             

@@ -57,8 +57,9 @@ export interface Event {
   location: string;
   image?: string;
   targetAudience: 'professors' | 'everyone' | 'students';
-  targetClasses?: string[]; // Used when targetAudience is 'students'
-  targetLevel?: number; // Used when targetAudience is 'students'
+  targetCycle?: 'Licence' | 'Master' | 'Prépas' | 'Ingénierie' | 'Doctorat';
+  targetClasses?: string[];
+  targetLevel?: number;
   requiresRegistration: boolean;
   registrationLink?: string;
   registrations: number;
