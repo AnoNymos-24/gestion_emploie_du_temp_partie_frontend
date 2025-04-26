@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { DataTable } from '@/components/ui/data-table';
 import { Button } from '@/components/ui/button';
-import { Plus, Mail, Users, Calendar, MapPin, Check, X } from 'lucide-react';
+import { Plus, Mail, Users, Calendar, MapPin, Check, X, Link } from 'lucide-react';
 import EventForm from '@/components/events/EventForm';
 import EventRegistrationsList from '@/components/events/EventRegistrationsList';
 import SendEventEmailForm from '@/components/events/SendEventEmailForm';
@@ -11,6 +11,7 @@ import { Event, ClasseFiliere } from '@/types';
 import { mockEvents } from '@/data/mockData';
 import { format } from 'date-fns';
 import { Card, CardContent } from '@/components/ui/card';
+import { toast } from '@/components/ui/use-toast';
 
 // Mock data pour ClasseFilieres car il n'est pas dans mockData
 const mockClasseFilieres: ClasseFiliere[] = [
@@ -64,6 +65,12 @@ const EventsPage: React.FC = () => {
       id: `event-${Date.now()}`,
       registrations: 0
     };
+    
+    // Add registration link if event requires registration
+    if (newEvent.requiresRegistration) {
+      newEvent.registrationLink = `/register/${newEvent.id}`;
+    }
+    
     setEvents(prev => [...prev, newEvent]);
     setIsCreateModalOpen(false);
     toast({
@@ -73,6 +80,13 @@ const EventsPage: React.FC = () => {
   };
 
   const handleEditEvent = (updatedEvent: Event) => {
+    // Ensure registration link is set if event requires registration
+    if (updatedEvent.requiresRegistration && !updatedEvent.registrationLink) {
+      updatedEvent.registrationLink = `/register/${updatedEvent.id}`;
+    } else if (!updatedEvent.requiresRegistration) {
+      updatedEvent.registrationLink = undefined;
+    }
+    
     setEvents(prev => prev.map(event => 
       event.id === updatedEvent.id ? updatedEvent : event
     ));
@@ -98,6 +112,14 @@ const EventsPage: React.FC = () => {
       description: "Les détails de l'événement ont été envoyés par email."
     });
     setIsSendEmailModalOpen(false);
+  };
+
+  const handleCopyRegistrationLink = (link: string) => {
+    navigator.clipboard.writeText(window.location.origin + link);
+    toast({
+      title: "Lien copié",
+      description: "Le lien d'inscription a été copié dans le presse-papier."
+    });
   };
 
   const columns = [
@@ -163,6 +185,37 @@ const EventsPage: React.FC = () => {
           )}
         </div>
       ),
+    },
+    {
+      header: "Lien d'inscription",
+      accessorKey: "registrationLink" as keyof Event,
+      cell: (item: Event) => {
+        if (!item.requiresRegistration) {
+          return <span className="text-muted-foreground">Non applicable</span>;
+        }
+        
+        return (
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => handleCopyRegistrationLink(item.registrationLink || "")}
+              disabled={!item.registrationLink}
+            >
+              <Link className="h-4 w-4 mr-1" />
+              Copier le lien
+            </Button>
+            <a
+              href={item.registrationLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline hover:text-primary/80"
+            >
+              Ouvrir
+            </a>
+          </div>
+        );
+      },
     },
     {
       header: "Inscrits",
