@@ -163,7 +163,8 @@ export const mockEventsData: Event[] = [
   },
 ];
 
-// Fix the user generation function to include all required fields
+export const mockUsers: User[] = generateMockUsers(50);
+
 export const generateMockUsers = (count: number): User[] => {
   const users: User[] = [];
   const roles: Role[] = ['admin', 'teacher', 'student', 'parent'];
@@ -173,7 +174,6 @@ export const generateMockUsers = (count: number): User[] => {
     const gender = Math.random() > 0.5 ? 'men' : 'women';
     const userId = `user-${i + 1}`;
     
-    // Common user properties
     const baseUser = {
       id: userId,
       name: `User ${i + 1}`,
@@ -189,7 +189,6 @@ export const generateMockUsers = (count: number): User[] => {
       isBlocked: Math.random() > 0.9
     };
     
-    // Role-specific properties
     if (role === 'student') {
       const student: User = {
         ...baseUser,
@@ -226,7 +225,6 @@ export const generateMockUsers = (count: number): User[] => {
       };
       users.push(teacher);
     } else {
-      // Admin has only the common fields
       users.push(baseUser);
     }
   }
@@ -258,8 +256,6 @@ export const mockClasseFiliereData: ClasseFiliere[] = [
   },
 ];
 
-// Update the timetable data to match Timetable interface
-// Assuming the issue is with the 'class' property that should be 'nomClasse'
 export const mockPreEnrollmentApplications: PreEnrollmentApplication[] = [
   {
     id: 'PEA001',
