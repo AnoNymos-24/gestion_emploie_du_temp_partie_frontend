@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -55,7 +54,7 @@ import {
   EducationLevel, 
   CycleType
 } from '@/types';
-import { generateMockUsers } from '@/data/mockData';
+import { mockUsers } from '@/data/mockData';
 
 const commonSchema = z.object({
   firstName: z.string().min(2, "Le prénom doit contenir au moins 2 caractères"),
@@ -100,7 +99,6 @@ const UserFormPage: React.FC = () => {
   
   const [uploadedFiles, setUploadedFiles] = useState<{[key: string]: string}>({});
   
-  // Create form instances with their respective schemas
   const studentForm = useForm<z.infer<typeof studentSchema>>({
     resolver: zodResolver(studentSchema),
     defaultValues: {
@@ -149,7 +147,6 @@ const UserFormPage: React.FC = () => {
   
   useEffect(() => {
     if (isEditMode) {
-      const mockUsers = generateMockUsers(30);
       const user = mockUsers.find(u => u.id === id);
       
       if (user) {
@@ -253,38 +250,6 @@ const UserFormPage: React.FC = () => {
     }
   };
   
-  const onStudentSubmit = (data: z.infer<typeof studentSchema>) => {
-    console.log('Student form data:', data);
-    console.log('Uploaded files:', uploadedFiles);
-    
-    const successMessage = isEditMode 
-      ? `Les informations de l'étudiant ont été mises à jour` 
-      : `Nouvel étudiant créé avec succès`;
-      
-    toast.success(successMessage);
-    navigate('/users');
-  };
-  
-  const onParentSubmit = (data: z.infer<typeof parentSchema>) => {
-    console.log('Parent form data:', data);
-    const successMessage = isEditMode 
-      ? `Les informations du parent ont été mises à jour` 
-      : `Nouveau parent créé avec succès`;
-      
-    toast.success(successMessage);
-    navigate('/users');
-  };
-  
-  const onTeacherSubmit = (data: z.infer<typeof teacherSchema>) => {
-    console.log('Teacher form data:', data);
-    const successMessage = isEditMode 
-      ? `Les informations de l'enseignant ont été mises à jour` 
-      : `Nouvel enseignant créé avec succès`;
-      
-    toast.success(successMessage);
-    navigate('/users');
-  };
-  
   return (
     <div className="space-y-6">
       <div className="flex items-center">
@@ -355,7 +320,12 @@ const UserFormPage: React.FC = () => {
               ) : (
                 <Button 
                   variant="outline" 
-                  onClick={handleAvatarUpload}
+                  onClick={() => {
+                    setTimeout(() => {
+                      setUserAvatar(`https://randomuser.me/api/portraits/${Math.random() > 0.5 ? 'men' : 'women'}/${Math.floor(Math.random() * 100)}.jpg`);
+                      toast.success('Photo de profil téléchargée');
+                    }, 1000);
+                  }}
                 >
                   <Upload className="mr-2 h-4 w-4" />
                   Photo de profil
@@ -381,8 +351,18 @@ const UserFormPage: React.FC = () => {
             </TabsList>
             
             <TabsContent value="student">
-              <FormProvider {...studentForm}>
-                <form onSubmit={studentForm.handleSubmit(onStudentSubmit)} className="space-y-6">
+              <Form {...studentForm}>
+                <form onSubmit={studentForm.handleSubmit((data) => {
+                  console.log('Student form data:', data);
+                  console.log('Uploaded files:', uploadedFiles);
+                  
+                  const successMessage = isEditMode 
+                    ? `Les informations de l'étudiant ont été mises à jour` 
+                    : `Nouvel étudiant créé avec succès`;
+                    
+                  toast.success(successMessage);
+                  navigate('/users');
+                })} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <FormField
                       control={studentForm.control}
@@ -690,12 +670,20 @@ const UserFormPage: React.FC = () => {
                     </Button>
                   </div>
                 </form>
-              </FormProvider>
+              </Form>
             </TabsContent>
             
             <TabsContent value="parent">
-              <FormProvider {...parentForm}>
-                <form onSubmit={parentForm.handleSubmit(onParentSubmit)} className="space-y-6">
+              <Form {...parentForm}>
+                <form onSubmit={parentForm.handleSubmit((data) => {
+                  console.log('Parent form data:', data);
+                  const successMessage = isEditMode 
+                    ? `Les informations du parent ont été mises à jour` 
+                    : `Nouveau parent créé avec succès`;
+                    
+                  toast.success(successMessage);
+                  navigate('/users');
+                })} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <FormField
                       control={parentForm.control}
@@ -876,12 +864,20 @@ const UserFormPage: React.FC = () => {
                     </Button>
                   </div>
                 </form>
-              </FormProvider>
+              </Form>
             </TabsContent>
             
             <TabsContent value="teacher">
-              <FormProvider {...teacherForm}>
-                <form onSubmit={teacherForm.handleSubmit(onTeacherSubmit)} className="space-y-6">
+              <Form {...teacherForm}>
+                <form onSubmit={teacherForm.handleSubmit((data) => {
+                  console.log('Teacher form data:', data);
+                  const successMessage = isEditMode 
+                    ? `Les informations de l'enseignant ont été mises à jour` 
+                    : `Nouvel enseignant créé avec succès`;
+                    
+                  toast.success(successMessage);
+                  navigate('/users');
+                })} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <FormField
                       control={teacherForm.control}
@@ -1091,7 +1087,7 @@ const UserFormPage: React.FC = () => {
                     </Button>
                   </div>
                 </form>
-              </FormProvider>
+              </Form>
             </TabsContent>
           </Tabs>
         </CardContent>

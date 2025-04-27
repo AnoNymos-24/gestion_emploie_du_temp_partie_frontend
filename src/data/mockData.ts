@@ -12,7 +12,10 @@ import {
   Message, 
   PreEnrollmentApplication,
   LearningResource,
-  AcademicProgram
+  AcademicProgram,
+  EducationLevel,
+  CycleType,
+  ApplicationStatus
 } from '@/types';
 
 // Helper function to generate random dates within a range
@@ -23,7 +26,7 @@ const getRandomDate = (start: Date, end: Date): string => {
 // Generate mock users
 export const generateMockUsers = (count: number): User[] => {
   const roles: Array<'admin' | 'teacher' | 'student' | 'parent'> = ['admin', 'teacher', 'student', 'parent'];
-  const cycles: Array<'Licence' | 'Master' | 'Prépas' | 'Ingénierie' | 'Doctorat'> = ['Licence', 'Master', 'Prépas', 'Ingénierie', 'Doctorat'];
+  const cycles: Array<CycleType> = ['Licence', 'Master', 'Prépas', 'Ingénierie', 'Doctorat'];
   const filieres = ['Informatique', 'Droit', 'Économie', 'Finance', 'Marketing', 'Communication', 'Langues'];
   const classes = ['1ère Année', '2ème Année', '3ème Année'];
   const subjects = ['Mathématiques', 'Physique', 'Informatique', 'Droit', 'Économie', 'Anglais', 'Français'];
@@ -53,15 +56,16 @@ export const generateMockUsers = (count: number): User[] => {
     
     // Add role-specific fields
     if (role === 'student') {
-      const cycle = cycles[Math.floor(Math.random() * cycles.length)];
+      const cycleValue = cycles[Math.floor(Math.random() * cycles.length)];
+      const educationLevel: EducationLevel = cycleValue === 'Prépas' ? 'Licence' : cycleValue as EducationLevel;
       const filiere = filieres[Math.floor(Math.random() * filieres.length)];
       const classe = `${classes[Math.floor(Math.random() * classes.length)]} ${filiere}`;
       
       return {
         ...baseUser,
         dateOfBirth: getRandomDate(new Date(1990, 0, 1), new Date(2005, 0, 1)),
-        desiredLevel: cycle,
-        cycle,
+        desiredLevel: educationLevel,
+        cycle: cycleValue,
         filiere,
         classe,
         studentCode: `STU-${Math.floor(Math.random() * 10000)}`,
@@ -92,6 +96,19 @@ export const generateMockUsers = (count: number): User[] => {
     
     return baseUser;
   });
+};
+
+// Generate mock articles
+export const generateMockArticles = (count: number): Article[] => {
+  return Array.from({ length: count }).map((_, index) => ({
+    id: uuidv4(),
+    title: `Article Title ${index + 1}`,
+    content: `This is the content for article ${index + 1}...`,
+    author: `Author ${index + 1}`,
+    createdAt: getRandomDate(new Date(2023, 0, 1), new Date()),
+    updatedAt: getRandomDate(new Date(2023, 0, 1), new Date()),
+    image: Math.random() > 0.5 ? `https://picsum.photos/seed/article${index}/800/450` : undefined,
+  }));
 };
 
 // Generate mock events
@@ -179,10 +196,76 @@ export const generateMockMessages = (count: number): Message[] => {
   }));
 };
 
+// Generate mock learning resources
+export const generateMockLearningResources = (count: number): LearningResource[] => {
+  const types = ['document', 'video', 'link'] as const;
+  const programIds = ['prog1', 'prog2', 'prog3', 'prog4'];
+  
+  return Array.from({ length: count }).map((_, index) => ({
+    id: uuidv4(),
+    title: `Learning Resource ${index + 1}`,
+    description: `Description for learning resource ${index + 1}`,
+    type: types[Math.floor(Math.random() * types.length)],
+    url: `https://example.com/resource${index}`,
+    createdAt: getRandomDate(new Date(2023, 0, 1), new Date()),
+    programId: programIds[Math.floor(Math.random() * programIds.length)],
+  }));
+};
+
+// Generate mock academic programs
+export const generateMockAcademicPrograms = (count: number): AcademicProgram[] => {
+  return Array.from({ length: count }).map((_, index) => ({
+    id: uuidv4(),
+    name: `Program ${index + 1}`,
+    description: `Description for academic program ${index + 1}`,
+    duration: `${Math.floor(Math.random() * 3) + 1} years`,
+    resources: generateMockLearningResources(Math.floor(Math.random() * 5) + 1),
+  }));
+};
+
+// Generate mock pre-enrollment applications
+export const generateMockPreEnrollmentApplications = (count: number): PreEnrollmentApplication[] => {
+  const educationLevels: EducationLevel[] = ['Licence', 'Master', 'Ingénierie', 'Doctorat'];
+  const programs = ['Computer Science', 'Business Administration', 'Law', 'Medicine', 'Engineering'];
+  const statuses: ApplicationStatus[] = ['pending', 'approved', 'rejected'];
+  const paymentMethods = ['credit_card', 'paypal', 'bank_transfer'] as const;
+  
+  return Array.from({ length: count }).map((_, index) => ({
+    id: uuidv4(),
+    firstName: `FirstName${index}`,
+    lastName: `LastName${index}`,
+    dateOfBirth: getRandomDate(new Date(1990, 0, 1), new Date(2005, 0, 1)),
+    placeOfBirth: 'Paris, France',
+    nationality: 'French',
+    email: `student${index}@example.com`,
+    phone: `+33 6 ${Math.floor(Math.random() * 10000000)}`,
+    address: `${Math.floor(Math.random() * 100)} Rue de Example, 75000 Paris, France`,
+    desiredLevel: educationLevels[Math.floor(Math.random() * educationLevels.length)],
+    desiredProgram: programs[Math.floor(Math.random() * programs.length)],
+    documents: {
+      diploma: `diploma_${index}.pdf`,
+      transcripts: [`transcript_${index}_1.pdf`, `transcript_${index}_2.pdf`],
+      identityDocument: `identity_${index}.pdf`,
+      applicationForm: `application_${index}.pdf`,
+      paymentProof: Math.random() > 0.3 ? `payment_${index}.pdf` : undefined,
+    },
+    paymentMethod: Math.random() > 0.3 ? paymentMethods[Math.floor(Math.random() * paymentMethods.length)] : undefined,
+    paymentStatus: Math.random() > 0.5 ? 'completed' : 'pending',
+    applicationStatus: statuses[Math.floor(Math.random() * statuses.length)],
+    submittedAt: getRandomDate(new Date(2023, 0, 1), new Date()),
+    reviewedAt: Math.random() > 0.5 ? getRandomDate(new Date(2023, 0, 1), new Date()) : undefined,
+    completedStep: Math.floor(Math.random() * 3) + 1 as 1 | 2 | 3,
+  }));
+};
+
 // Export mock data
-export const mockUsers: User[] = generateMockUsers(50);
-export const mockEvents: Event[] = generateMockEvents(20);
-export const mockAttendance: Attendance[] = generateMockAttendance(100);
-export const mockPayments: Payment[] = generateMockPayments(50);
-export const mockGrades: Grade[] = generateMockGrades(100);
-export const mockMessages: Message[] = generateMockMessages(30);
+export const mockUsers = generateMockUsers(50);
+export const mockEvents = generateMockEvents(20);
+export const mockAttendance = generateMockAttendance(100);
+export const mockPayments = generateMockPayments(50);
+export const mockGrades = generateMockGrades(100);
+export const mockMessages = generateMockMessages(30);
+export const mockArticles = generateMockArticles(15);
+export const mockLearningResources = generateMockLearningResources(30);
+export const mockAcademicPrograms = generateMockAcademicPrograms(8);
+export const mockPreEnrollmentApplications = generateMockPreEnrollmentApplications(20);
