@@ -10,6 +10,10 @@ import {
   PreEnrollmentApplication,
   EducationLevel,
   CycleType,
+  Attendance,
+  Payment,
+  Grade,
+  Message,
 } from '@/types';
 
 export const mockArticles: Article[] = [
@@ -333,4 +337,86 @@ export const mockPreEnrollmentApplications: PreEnrollmentApplication[] = [
     submittedAt: '2023-08-15',
     completedStep: 3,
   },
+];
+
+export const mockAttendance: Attendance[] = [
+  {
+    id: 'ATT001',
+    studentId: 'STU001',
+    date: '2024-01-15',
+    status: 'present',
+    classId: 'CF1',
+    subject: 'Mathématiques',
+  },
+  {
+    id: 'ATT002',
+    studentId: 'STU002',
+    date: '2024-01-15',
+    status: 'absent',
+    classId: 'CF1',
+    subject: 'Mathématiques',
+  },
+  {
+    id: 'ATT003',
+    studentId: 'STU003',
+    date: '2024-01-15',
+    status: 'present',
+    classId: 'CF1',
+    subject: 'Informatique',
+  }
+];
+
+export const mockPayments: Payment[] = [
+  {
+    id: 'PAY001',
+    studentId: 'STU001',
+    amount: 5000,
+    date: '2024-01-10',
+    status: 'completed',
+    type: 'tuition',
+  },
+  {
+    id: 'PAY002',
+    studentId: 'STU002',
+    amount: 3000,
+    date: '2024-01-15',
+    status: 'pending',
+    type: 'registration',
+  }
+];
+
+export const mockGrades: Grade[] = [
+  {
+    id: 'GRD001',
+    studentId: 'STU001',
+    subject: 'Mathématiques',
+    grade: 15.5,
+    semester: '2024-S1',
+  },
+  {
+    id: 'GRD002',
+    studentId: 'STU002',
+    subject: 'Informatique',
+    grade: 17.0,
+    semester: '2024-S1',
+  }
+];
+
+export const mockMessages: Message[] = [
+  {
+    id: 'MSG001',
+    senderId: 'user-1',
+    receiverId: 'user-2',
+    content: 'Hello, can we discuss the upcoming project?',
+    timestamp: '2024-01-15T10:30:00Z',
+    read: false,
+  },
+  {
+    id: 'MSG002',
+    senderId: 'user-2',
+    receiverId: 'user-1',
+    content: 'Sure, let\'s schedule a meeting.',
+    timestamp: '2024-01-15T11:00:00Z',
+    read: true,
+  }
 ];
