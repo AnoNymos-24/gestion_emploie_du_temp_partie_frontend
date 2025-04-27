@@ -11,7 +11,8 @@ import {
   Trash,
   Save,
   Plus,
-  Minus
+  Minus,
+  Eye
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -46,6 +47,9 @@ import {
   TabsList,
   TabsTrigger,
 } from '@/components/ui/tabs';
+import {
+  Label
+} from '@/components/ui/label';
 import { 
   Role, 
   User, 
@@ -87,8 +91,8 @@ const teacherSchema = commonSchema.extend({
 
 const UserFormPage: React.FC = () => {
   const navigate = useNavigate();
-  const { id, action } = useParams();
-  const isEditMode = action === 'edit' && id;
+  const { id } = useParams();
+  const isEditMode = !!id;
   const [role, setRole] = useState<Role>('student');
   const [userAvatar, setUserAvatar] = useState<string | null>(null);
   
@@ -129,7 +133,7 @@ const UserFormPage: React.FC = () => {
       address: '',
       nationality: '',
       relationshipType: '',
-      childrenIds: [],
+      childrenIds: [''],
     },
   });
   
@@ -192,7 +196,7 @@ const UserFormPage: React.FC = () => {
           parentForm.reset({
             ...commonValues,
             relationshipType: user.relationshipType || '',
-            childrenIds: user.childrenIds || [],
+            childrenIds: user.childrenIds || [''],
           });
         } else if (user.role === 'teacher') {
           teacherForm.reset({
@@ -687,6 +691,22 @@ const UserFormPage: React.FC = () => {
                       </div>
                     </div>
                   </div>
+                  
+                  <div className="flex justify-end">
+                    <Button 
+                      variant="outline" 
+                      className="mr-2"
+                      onClick={() => navigate('/users')}
+                    >
+                      Annuler
+                    </Button>
+                    <Button 
+                      type="submit"
+                    >
+                      <Save className="mr-2 h-4 w-4" />
+                      {isEditMode ? 'Mettre à jour' : 'Enregistrer'}
+                    </Button>
+                  </div>
                 </form>
               </Form>
             </TabsContent>
@@ -856,6 +876,22 @@ const UserFormPage: React.FC = () => {
                     >
                       <Plus className="mr-2 h-4 w-4" />
                       Ajouter un enfant
+                    </Button>
+                  </div>
+                  
+                  <div className="flex justify-end">
+                    <Button 
+                      variant="outline" 
+                      className="mr-2"
+                      onClick={() => navigate('/users')}
+                    >
+                      Annuler
+                    </Button>
+                    <Button 
+                      type="submit"
+                    >
+                      <Save className="mr-2 h-4 w-4" />
+                      {isEditMode ? 'Mettre à jour' : 'Enregistrer'}
                     </Button>
                   </div>
                 </form>
@@ -1058,35 +1094,27 @@ const UserFormPage: React.FC = () => {
                       Ajouter une classe
                     </Button>
                   </div>
+                  
+                  <div className="flex justify-end">
+                    <Button 
+                      variant="outline" 
+                      className="mr-2"
+                      onClick={() => navigate('/users')}
+                    >
+                      Annuler
+                    </Button>
+                    <Button 
+                      type="submit"
+                    >
+                      <Save className="mr-2 h-4 w-4" />
+                      {isEditMode ? 'Mettre à jour' : 'Enregistrer'}
+                    </Button>
+                  </div>
                 </form>
               </Form>
             </TabsContent>
           </Tabs>
         </CardContent>
-        
-        <CardFooter className="flex justify-end">
-          <Button 
-            variant="outline" 
-            className="mr-2"
-            onClick={() => navigate('/users')}
-          >
-            Annuler
-          </Button>
-          <Button 
-            onClick={() => {
-              if (role === 'student') {
-                studentForm.handleSubmit(onStudentSubmit)();
-              } else if (role === 'parent') {
-                parentForm.handleSubmit(onParentSubmit)();
-              } else if (role === 'teacher') {
-                teacherForm.handleSubmit(onTeacherSubmit)();
-              }
-            }}
-          >
-            <Save className="mr-2 h-4 w-4" />
-            {isEditMode ? 'Mettre à jour' : 'Enregistrer'}
-          </Button>
-        </CardFooter>
       </Card>
     </div>
   );

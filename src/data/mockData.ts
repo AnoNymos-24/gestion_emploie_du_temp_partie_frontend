@@ -1,433 +1,340 @@
-import { 
-  User, 
-  Article, 
-  LearningResource, 
-  AcademicProgram, 
-  Timetable, 
-  Event, 
-  Message,
-  Payment,
-  Grade,
-  Attendance,
-  SocialMedia,
-  SiteContent
-} from '../types';
-
-export const mockUsers: User[] = [
-  {
-    id: '1',
-    name: 'Admin User',
-    email: 'admin@learnverse.com',
-    role: 'admin',
-    createdAt: '2023-01-01T00:00:00.000Z',
-    avatar: '/placeholder.svg'
-  },
-  {
-    id: '2',
-    name: 'Teacher One',
-    email: 'teacher1@learnverse.com',
-    role: 'teacher',
-    createdAt: '2023-01-02T00:00:00.000Z',
-    avatar: '/placeholder.svg'
-  },
-  {
-    id: '3',
-    name: 'Student One',
-    email: 'student1@learnverse.com',
-    role: 'student',
-    createdAt: '2023-01-03T00:00:00.000Z',
-    avatar: '/placeholder.svg'
-  },
-  {
-    id: '4',
-    name: 'Parent One',
-    email: 'parent1@learnverse.com',
-    role: 'parent',
-    createdAt: '2023-01-04T00:00:00.000Z',
-    avatar: '/placeholder.svg'
-  },
-  {
-    id: '5',
-    name: 'Student Two',
-    email: 'student2@learnverse.com',
-    role: 'student',
-    createdAt: '2023-01-05T00:00:00.000Z',
-    avatar: '/placeholder.svg'
-  }
-];
+import {
+  Article,
+  LearningResource,
+  AcademicProgram,
+  Timetable,
+  Event,
+  User,
+  Role,
+  ClasseFiliere,
+  PreEnrollmentApplication,
+  EducationLevel,
+  CycleType,
+} from '@/types';
 
 export const mockArticles: Article[] = [
   {
     id: '1',
-    title: 'Welcome to LearnVerse',
-    content: 'This is a welcome article for all new users of the LearnVerse platform.',
-    author: 'Admin User',
-    createdAt: '2023-02-01T00:00:00.000Z',
-    updatedAt: '2023-02-01T00:00:00.000Z',
-    image: '/placeholder.svg'
+    title: 'The Future of Education',
+    content: 'An insightful article about the evolving landscape of education in the 21st century.',
+    author: 'Dr. Smith',
+    createdAt: '2023-01-15',
+    updatedAt: '2023-01-20',
+    image: 'https://via.placeholder.com/800x400',
   },
   {
     id: '2',
-    title: 'Tips for Effective Learning',
-    content: 'Here are some tips for effective learning on our platform.',
-    author: 'Teacher One',
-    createdAt: '2023-02-02T00:00:00.000Z',
-    updatedAt: '2023-02-03T00:00:00.000Z',
-    image: '/placeholder.svg'
+    title: 'How Technology is Changing Learning',
+    content: 'A detailed analysis of the impact of technology on modern learning methodologies.',
+    author: 'Prof. Johnson',
+    createdAt: '2023-02-10',
+    updatedAt: '2023-02-15',
+    image: 'https://via.placeholder.com/800x400',
   },
   {
     id: '3',
-    title: 'Upcoming Features',
-    content: 'Learn about the exciting new features coming to LearnVerse.',
-    author: 'Admin User',
-    createdAt: '2023-02-04T00:00:00.000Z',
-    updatedAt: '2023-02-04T00:00:00.000Z',
-    image: '/placeholder.svg'
-  }
+    title: 'The Importance of Soft Skills',
+    content: 'Exploring why soft skills are becoming increasingly crucial in the professional world.',
+    author: 'Ms. Williams',
+    createdAt: '2023-03-01',
+    updatedAt: '2023-03-05',
+    image: 'https://via.placeholder.com/800x400',
+  },
 ];
 
 export const mockLearningResources: LearningResource[] = [
   {
     id: '1',
-    title: 'Introduction to Mathematics',
-    description: 'A comprehensive introduction to basic mathematics concepts.',
-    type: 'document',
-    url: '/documents/math-intro.pdf',
-    createdAt: '2023-03-01T00:00:00.000Z',
-    programId: '1'
+    title: 'Introduction to React',
+    description: 'A comprehensive guide to learning React for beginners.',
+    type: 'video',
+    url: 'https://www.example.com/react-tutorial',
+    createdAt: '2023-03-01',
+    programId: '101',
   },
   {
     id: '2',
-    title: 'Science Fundamentals',
-    description: 'Learn the basics of physical and biological sciences.',
-    type: 'video',
-    url: 'https://example.com/videos/science-fundamentals',
-    createdAt: '2023-03-02T00:00:00.000Z',
-    programId: '2'
+    title: 'Advanced JavaScript Concepts',
+    description: 'An in-depth look at advanced JavaScript topics.',
+    type: 'document',
+    url: 'https://www.example.com/advanced-js',
+    createdAt: '2023-03-05',
+    programId: '102',
   },
   {
     id: '3',
-    title: 'History Timeline',
-    description: 'An interactive timeline of major historical events.',
+    title: 'CSS Best Practices',
+    description: 'A collection of best practices for writing clean and maintainable CSS.',
     type: 'link',
-    url: 'https://example.com/history-timeline',
-    createdAt: '2023-03-03T00:00:00.000Z',
-    programId: '3'
-  }
+    url: 'https://www.example.com/css-best-practices',
+    createdAt: '2023-03-10',
+    programId: '101',
+  },
 ];
 
 export const mockAcademicPrograms: AcademicProgram[] = [
   {
+    id: '101',
+    name: 'Computer Science',
+    description: 'A comprehensive program covering all aspects of computer science.',
+    duration: '4 years',
+    resources: [mockLearningResources[0], mockLearningResources[2]],
+  },
+  {
+    id: '102',
+    name: 'Business Administration',
+    description: 'A program designed to provide a solid foundation in business principles.',
+    duration: '3 years',
+    resources: [mockLearningResources[1]],
+  },
+];
+
+export const mockTimetableData: Timetable[] = [
+  {
     id: '1',
-    name: 'Elementary Mathematics',
-    description: 'Foundation course in mathematics for elementary students.',
-    duration: '1 year',
-    resources: [mockLearningResources[0]]
+    jour: 'Lundi',
+    heureDebut: '08:00',
+    heureFin: '10:00',
+    matiere: 'Mathématiques',
+    niveau: 1,
+    nomClasse: '1A',
   },
   {
     id: '2',
-    name: 'General Science',
-    description: 'Introduction to scientific concepts and principles.',
-    duration: '1 year',
-    resources: [mockLearningResources[1]]
+    jour: 'Mardi',
+    heureDebut: '10:00',
+    heureFin: '12:00',
+    matiere: 'Informatique',
+    niveau: 1,
+    nomClasse: '1A',
   },
   {
     id: '3',
-    name: 'World History',
-    description: 'Overview of major historical events and civilizations.',
-    duration: '1 year',
-    resources: [mockLearningResources[2]]
-  }
+    jour: 'Mercredi',
+    heureDebut: '14:00',
+    heureFin: '16:00',
+    matiere: 'Physique',
+    niveau: 2,
+    nomClasse: '2B',
+  },
 ];
 
-export const mockTimetables: Timetable[] = [
+export const mockEventsData: Event[] = [
   {
     id: '1',
-    class: 'Grade 5A',
-    day: 'Monday',
-    startTime: '09:00',
-    endTime: '10:00',
-    subject: 'Mathematics',
-    teacher: 'Teacher One'
+    title: 'Open Day',
+    description: 'Join us for our annual open day to explore our campus and programs.',
+    startDate: '2023-04-01',
+    endDate: '2023-04-01',
+    location: 'Main Campus',
+    image: 'https://via.placeholder.com/800x400',
+    targetAudience: 'everyone',
+    requiresRegistration: true,
+    registrationLink: 'https://www.example.com/open-day-registration',
+    registrations: 50,
   },
   {
     id: '2',
-    class: 'Grade 5A',
-    day: 'Monday',
-    startTime: '10:30',
-    endTime: '11:30',
-    subject: 'Science',
-    teacher: 'Teacher Two'
+    title: 'Guest Lecture: AI in Education',
+    description: 'A lecture by a leading expert on the role of AI in education.',
+    startDate: '2023-05-15',
+    endDate: '2023-05-15',
+    location: 'Auditorium',
+    image: 'https://via.placeholder.com/800x400',
+    targetAudience: 'professors',
+    requiresRegistration: false,
+    registrations: 0,
   },
   {
     id: '3',
-    class: 'Grade 5A',
-    day: 'Tuesday',
-    startTime: '09:00',
-    endTime: '10:00',
-    subject: 'History',
-    teacher: 'Teacher Three'
+    title: 'Student Workshop: Web Development',
+    description: 'A hands-on workshop for students interested in web development.',
+    startDate: '2023-06-10',
+    endDate: '2023-06-12',
+    location: 'Computer Lab',
+    image: 'https://via.placeholder.com/800x400',
+    targetAudience: 'students',
+    targetCycle: 'Licence',
+    targetClasses: ['1A', '2A'],
+    targetLevel: 1,
+    requiresRegistration: true,
+    registrationLink: 'https://www.example.com/web-dev-workshop',
+    registrations: 30,
   },
-  {
-    id: '4',
-    class: 'Grade 6B',
-    day: 'Monday',
-    startTime: '09:00',
-    endTime: '10:00',
-    subject: 'English',
-    teacher: 'Teacher Four'
-  }
 ];
 
-export const mockEvents: Event[] = [
-  {
-    id: '1',
-    title: 'Annual Science Fair',
-    description: 'Showcase your science projects and innovations.',
-    date: '2023-05-15',
-    time: '10:00',
-    location: 'School Auditorium',
-    registrations: 25
-  },
-  {
-    id: '2',
-    title: 'Parent-Teacher Meeting',
-    description: 'Discuss student progress and concerns with teachers.',
-    date: '2023-05-20',
-    time: '14:00',
-    location: 'School Hall',
-    registrations: 42
-  },
-  {
-    id: '3',
-    title: 'Sports Day',
-    description: 'Annual sports competition with various athletic events.',
-    date: '2023-06-10',
-    time: '09:00',
-    location: 'School Playground',
-    registrations: 78
-  }
-];
-
-export const mockMessages: Message[] = [
-  {
-    id: '1',
-    sender: 'Admin User',
-    recipient: 'All Teachers',
-    subject: 'New Curriculum Updates',
-    content: 'Please review the updated curriculum guidelines for the upcoming semester.',
-    read: false,
-    createdAt: '2023-04-01T10:00:00.000Z'
-  },
-  {
-    id: '2',
-    sender: 'Parent One',
-    recipient: 'Teacher One',
-    subject: 'Regarding Student Progress',
-    content: 'I would like to discuss my child\'s progress in mathematics.',
-    read: true,
-    createdAt: '2023-04-02T14:30:00.000Z'
-  },
-  {
-    id: '3',
-    sender: 'Teacher One',
-    recipient: 'Admin User',
-    subject: 'Resource Request',
-    content: 'We need additional science equipment for the upcoming practical sessions.',
-    read: false,
-    createdAt: '2023-04-03T09:15:00.000Z'
-  }
-];
-
-export const mockPayments: Payment[] = [
-  {
-    id: '1',
-    studentId: '3',
-    studentName: 'Student One',
-    amount: 500,
-    date: '2023-06-05',
-    status: 'completed',
-    receiptUrl: '/receipts/payment1.pdf'
-  },
-  {
-    id: '2',
-    studentId: '5',
-    studentName: 'Student Two',
-    amount: 500,
-    date: '2023-06-06',
-    status: 'pending'
-  },
-  {
-    id: '3',
-    studentId: '3',
-    studentName: 'Student One',
-    amount: 250,
-    date: '2023-06-10',
-    status: 'completed',
-    receiptUrl: '/receipts/payment3.pdf'
-  }
-];
-
-export const mockGrades: Grade[] = [
-  {
-    id: '1',
-    studentId: '3',
-    studentName: 'Student One',
-    subject: 'Mathematics',
-    score: 85,
-    maxScore: 100,
-    term: 'First',
-    year: '2023'
-  },
-  {
-    id: '2',
-    studentId: '3',
-    studentName: 'Student One',
-    subject: 'Science',
-    score: 92,
-    maxScore: 100,
-    term: 'First',
-    year: '2023'
-  },
-  {
-    id: '3',
-    studentId: '5',
-    studentName: 'Student Two',
-    subject: 'Mathematics',
-    score: 78,
-    maxScore: 100,
-    term: 'First',
-    year: '2023'
-  }
-];
-
-export const mockAttendance: Attendance[] = [
-  {
-    id: '1',
-    studentId: '3',
-    studentName: 'Student One',
-    class: 'Grade 5A',
-    date: '2023-06-01',
-    status: 'present'
-  },
-  {
-    id: '2',
-    studentId: '5',
-    studentName: 'Student Two',
-    class: 'Grade 6B',
-    date: '2023-06-01',
-    status: 'absent'
-  },
-  {
-    id: '3',
-    studentId: '3',
-    studentName: 'Student One',
-    class: 'Grade 5A',
-    date: '2023-06-02',
-    status: 'present'
-  }
-];
-
-export const mockSocialMedia: SocialMedia[] = [
-  {
-    platform: 'Facebook',
-    url: 'https://facebook.com/learnverse',
-    icon: 'facebook'
-  },
-  {
-    platform: 'Instagram',
-    url: 'https://instagram.com/learnverse',
-    icon: 'instagram'
-  },
-  {
-    platform: 'Twitter',
-    url: 'https://twitter.com/learnverse',
-    icon: 'twitter'
-  }
-];
-
-export const mockSiteContent: SiteContent = {
-  name: 'LearnVerse',
-  description: 'A comprehensive learning management system for schools and educational institutions.',
-  logo: '/logo.svg',
-  primaryColor: '#6366F1',
-  secondaryColor: '#3B82F6',
-  tertiaryColor: '#8B5CF6',
-  socialMedia: mockSocialMedia
-};
-
-// Function to generate mock users
-export const generateMockUsers = (count: number) => {
-  const roles: Array<'admin' | 'student' | 'teacher' | 'parent'> = ['admin', 'student', 'teacher', 'parent'];
-  const users = [];
+// Fix the user generation function to include all required fields
+export const generateMockUsers = (count: number): User[] => {
+  const users: User[] = [];
+  const roles: Role[] = ['admin', 'teacher', 'student', 'parent'];
   
   for (let i = 0; i < count; i++) {
     const role = roles[Math.floor(Math.random() * roles.length)];
-    const id = `user_${i + 1}`;
-    const firstName = `Prénom${i + 1}`;
-    const lastName = `Nom${i + 1}`;
-    const createdAt = new Date(Date.now() - Math.floor(Math.random() * 10000000000)).toISOString();
-    const isBlocked = Math.random() > 0.9;
+    const gender = Math.random() > 0.5 ? 'men' : 'women';
+    const userId = `user-${i + 1}`;
     
-    const commonFields = {
-      id,
-      email: `utilisateur${i + 1}@example.com`,
+    // Common user properties
+    const baseUser = {
+      id: userId,
+      name: `User ${i + 1}`,
+      email: `user${i + 1}@example.com`,
       role,
-      firstName,
-      lastName,
-      name: `${firstName} ${lastName}`,
-      createdAt,
-      phone: `+33 ${Math.floor(Math.random() * 10)}${Math.floor(Math.random() * 10)} ${Math.floor(Math.random() * 10)}${Math.floor(Math.random() * 10)} ${Math.floor(Math.random() * 10)}${Math.floor(Math.random() * 10)} ${Math.floor(Math.random() * 10)}${Math.floor(Math.random() * 10)} ${Math.floor(Math.random() * 10)}${Math.floor(Math.random() * 10)}`,
-      avatar: Math.random() > 0.3 ? `https://randomuser.me/api/portraits/${Math.random() > 0.5 ? 'men' : 'women'}/${Math.floor(Math.random() * 100)}.jpg` : undefined,
-      address: `${Math.floor(Math.random() * 100)} Rue ${String.fromCharCode(65 + Math.floor(Math.random() * 26))}, ${10000 + Math.floor(Math.random() * 90000)} Ville ${String.fromCharCode(65 + Math.floor(Math.random() * 26))}`,
-      nationality: 'Française',
-      isBlocked,
+      createdAt: new Date(Date.now() - Math.random() * 10000000000).toISOString(),
+      avatar: `https://randomuser.me/api/portraits/${gender}/${i % 99}.jpg`,
+      firstName: ['John', 'Jane', 'Michael', 'Sarah', 'David', 'Emily'][Math.floor(Math.random() * 6)],
+      lastName: ['Smith', 'Johnson', 'Brown', 'Davis', 'Wilson', 'Miller'][Math.floor(Math.random() * 6)],
+      phone: `+33 6 ${Math.floor(Math.random() * 90 + 10)} ${Math.floor(Math.random() * 90 + 10)} ${Math.floor(Math.random() * 90 + 10)} ${Math.floor(Math.random() * 90 + 10)}`,
+      address: `${Math.floor(Math.random() * 100) + 1} ${['Main St', 'Oak Avenue', 'Maple Road', 'Cedar Lane'][Math.floor(Math.random() * 4)]}, ${['Paris', 'Lyon', 'Marseille', 'Bordeaux'][Math.floor(Math.random() * 4)]}`,
+      nationality: ['Française', 'Américaine', 'Allemande', 'Espagnole', 'Italienne'][Math.floor(Math.random() * 5)],
+      isBlocked: Math.random() > 0.9
     };
     
-    // Additional role-specific fields
+    // Role-specific properties
     if (role === 'student') {
-      const studentFields = {
-        ...commonFields,
-        dateOfBirth: new Date(Date.now() - (18 + Math.floor(Math.random() * 10)) * 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        studentCode: `ETU${2023000 + i}`,
-        cycle: ['Licence', 'Master', 'Ingénierie', 'Doctorat'][Math.floor(Math.random() * 4)],
-        filiere: ['Informatique', 'Droit', 'Économie', 'Langues', 'Sciences Politiques'][Math.floor(Math.random() * 5)],
-        classe: `${Math.floor(Math.random() * 3) + 1}ème Année ${['Informatique', 'Droit', 'Économie'][Math.floor(Math.random() * 3)]}`,
+      const student: User = {
+        ...baseUser,
+        dateOfBirth: new Date(Date.now() - Math.random() * 315360000000 - 315360000000).toISOString().split('T')[0],
+        desiredLevel: ['Licence', 'Master', 'Ingénierie', 'Doctorat'][Math.floor(Math.random() * 4)] as EducationLevel,
+        classe: ['1A Informatique', '2A Gestion', '3A Droit'][Math.floor(Math.random() * 3)],
+        cycle: ['Licence', 'Master', 'Prépas', 'Ingénierie', 'Doctorat'][Math.floor(Math.random() * 5)] as CycleType,
+        filiere: ['Informatique', 'Gestion', 'Droit', 'Langues', 'Sciences'][Math.floor(Math.random() * 5)],
+        studentCode: `STU${Math.floor(10000 + Math.random() * 90000)}`,
         documents: {
-          diploma: Math.random() > 0.3 ? `document_diploma_${id}.pdf` : undefined,
-          transcripts: Math.random() > 0.3 ? [
-            `document_transcript1_${id}.pdf`,
-            Math.random() > 0.5 ? `document_transcript2_${id}.pdf` : undefined,
-          ].filter(Boolean) as string[] : [],
-          identityDocument: Math.random() > 0.3 ? `document_identity_${id}.pdf` : undefined,
-          registrationForm: Math.random() > 0.3 ? `document_registration_${id}.pdf` : undefined,
-        },
+          diploma: Math.random() > 0.5 ? `diploma_${userId}.pdf` : undefined,
+          transcripts: Array(Math.floor(Math.random() * 3 + 1)).fill(0).map((_, i) => `transcript_${userId}_${i}.pdf`),
+          identityDocument: Math.random() > 0.3 ? `identity_${userId}.pdf` : undefined,
+          registrationForm: Math.random() > 0.7 ? `registration_${userId}.pdf` : undefined,
+        }
       };
-      users.push(studentFields);
+      users.push(student);
     } else if (role === 'parent') {
-      const parentFields = {
-        ...commonFields,
-        relationshipType: ['Père', 'Mère', 'Tuteur', 'Autre'][Math.floor(Math.random() * 4)],
-        childrenIds: Array.from({ length: 1 + Math.floor(Math.random() * 3) }, (_, j) => `ETU${2023000 + j + 10}`),
+      const parent: User = {
+        ...baseUser,
+        relationshipType: ['Père', 'Mère', 'Tuteur', 'Autre'][Math.floor(Math.random() * 4)] as 'Père' | 'Mère' | 'Tuteur' | 'Autre',
+        childrenIds: Array(Math.floor(Math.random() * 3 + 1)).fill(0).map(() => `STU${Math.floor(10000 + Math.random() * 90000)}`),
       };
-      users.push(parentFields);
+      users.push(parent);
     } else if (role === 'teacher') {
-      const teacherFields = {
-        ...commonFields,
-        taughtSubjects: Array.from(
-          { length: 1 + Math.floor(Math.random() * 3) },
-          (_, j) => ['Mathématiques', 'Informatique', 'Droit', 'Économie', 'Langues', 'Physique', 'Chimie'][Math.floor(Math.random() * 7)]
+      const teacher: User = {
+        ...baseUser,
+        taughtSubjects: Array(Math.floor(Math.random() * 3 + 1)).fill(0).map(() => 
+          ['Mathématiques', 'Informatique', 'Physique', 'Économie', 'Droit', 'Anglais'][Math.floor(Math.random() * 6)]
         ),
-        assignedClasses: Array.from(
-          { length: 1 + Math.floor(Math.random() * 3) },
-          (_, j) => `${Math.floor(Math.random() * 3) + 1}ème Année ${['Informatique', 'Droit', 'Économie'][Math.floor(Math.random() * 3)]}`
+        assignedClasses: Array(Math.floor(Math.random() * 4 + 1)).fill(0).map(() => 
+          ['1A Informatique', '2A Gestion', '3A Droit', '1A Langues', '2A Sciences'][Math.floor(Math.random() * 5)]
         ),
       };
-      users.push(teacherFields);
+      users.push(teacher);
     } else {
-      users.push(commonFields);
+      // Admin has only the common fields
+      users.push(baseUser);
     }
   }
   
   return users;
 };
+
+export const mockClasseFiliereData: ClasseFiliere[] = [
+  {
+    idClasseFiliere: 'CF1',
+    nom: '1ère Année Informatique',
+    niveau: 1,
+    cycle: 'Licence',
+    listeEtudiants: ['STU001', 'STU002', 'STU003'],
+  },
+  {
+    idClasseFiliere: 'CF2',
+    nom: '2ème Année Droit',
+    niveau: 2,
+    cycle: 'Licence',
+    listeEtudiants: ['STU004', 'STU005'],
+  },
+  {
+    idClasseFiliere: 'CF3',
+    nom: '3ème Année Économie',
+    niveau: 3,
+    cycle: 'Licence',
+    listeEtudiants: ['STU006', 'STU007', 'STU008', 'STU009'],
+  },
+];
+
+// Update the timetable data to match Timetable interface
+// Assuming the issue is with the 'class' property that should be 'nomClasse'
+export const mockPreEnrollmentApplications: PreEnrollmentApplication[] = [
+  {
+    id: 'PEA001',
+    firstName: 'Alice',
+    lastName: 'Johnson',
+    dateOfBirth: '2002-05-15',
+    placeOfBirth: 'New York',
+    nationality: 'American',
+    email: 'alice.johnson@example.com',
+    phone: '+12125550011',
+    address: '123 Main St, New York, NY 10001',
+    desiredLevel: 'Licence',
+    desiredProgram: 'Computer Science',
+    documents: {
+      diploma: 'diploma_alice.pdf',
+      transcripts: ['transcript_alice_1.pdf', 'transcript_alice_2.pdf'],
+      identityDocument: 'id_alice.pdf',
+      applicationForm: 'form_alice.pdf',
+      paymentProof: 'payment_alice.pdf',
+    },
+    paymentMethod: 'credit_card',
+    paymentStatus: 'completed',
+    applicationStatus: 'approved',
+    submittedAt: '2023-08-01',
+    reviewedAt: '2023-08-05',
+    completedStep: 3,
+  },
+  {
+    id: 'PEA002',
+    firstName: 'Bob',
+    lastName: 'Smith',
+    dateOfBirth: '2001-10-20',
+    placeOfBirth: 'Los Angeles',
+    nationality: 'American',
+    email: 'bob.smith@example.com',
+    phone: '+13105550022',
+    address: '456 Elm St, Los Angeles, CA 90001',
+    desiredLevel: 'Master',
+    desiredProgram: 'Business Administration',
+    documents: {
+      diploma: 'diploma_bob.pdf',
+      transcripts: ['transcript_bob_1.pdf', 'transcript_bob_2.pdf'],
+      identityDocument: 'id_bob.pdf',
+      applicationForm: 'form_bob.pdf',
+      paymentProof: 'payment_bob.pdf',
+    },
+    paymentMethod: 'paypal',
+    paymentStatus: 'completed',
+    applicationStatus: 'pending',
+    submittedAt: '2023-08-10',
+    completedStep: 3,
+  },
+  {
+    id: 'PEA003',
+    firstName: 'Charlie',
+    lastName: 'Brown',
+    dateOfBirth: '2003-03-10',
+    placeOfBirth: 'Chicago',
+    nationality: 'American',
+    email: 'charlie.brown@example.com',
+    phone: '+17735550033',
+    address: '789 Oak St, Chicago, IL 60601',
+    desiredLevel: 'Ingénierie',
+    desiredProgram: 'Electrical Engineering',
+    documents: {
+      diploma: 'diploma_charlie.pdf',
+      transcripts: ['transcript_charlie_1.pdf', 'transcript_charlie_2.pdf'],
+      identityDocument: 'id_charlie.pdf',
+      applicationForm: 'form_charlie.pdf',
+      paymentProof: 'payment_charlie.pdf',
+    },
+    paymentMethod: 'bank_transfer',
+    paymentStatus: 'pending',
+    applicationStatus: 'rejected',
+    submittedAt: '2023-08-15',
+    completedStep: 3,
+  },
+];
