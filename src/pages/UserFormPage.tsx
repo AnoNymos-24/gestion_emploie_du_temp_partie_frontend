@@ -1,8 +1,7 @@
-
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm, FormProvider } from 'react-hook-form';
 import * as z from 'zod';
 import { toast } from 'sonner';
 import { 
@@ -58,7 +57,6 @@ import {
 } from '@/types';
 import { generateMockUsers } from '@/data/mockData';
 
-// Define form schemas for different user roles
 const commonSchema = z.object({
   firstName: z.string().min(2, "Le prénom doit contenir au moins 2 caractères"),
   lastName: z.string().min(2, "Le nom doit contenir au moins 2 caractères"),
@@ -96,15 +94,12 @@ const UserFormPage: React.FC = () => {
   const [role, setRole] = useState<Role>('student');
   const [userAvatar, setUserAvatar] = useState<string | null>(null);
   
-  // Mock data for dropdowns
   const classOptions = ["1ère Année Informatique", "2ème Année Droit", "3ème Année Économie"];
   const cycleOptions = ["Licence", "Master", "Prépas", "Ingénierie", "Doctorat"];
   const filiereOptions = ["Informatique", "Droit", "Économie", "Langues", "Sciences Politiques"];
   
-  // Mock file uploads
   const [uploadedFiles, setUploadedFiles] = useState<{[key: string]: string}>({});
   
-  // Initialize the form with default values or from the user being edited
   const studentForm = useForm<z.infer<typeof studentSchema>>({
     resolver: zodResolver(studentSchema),
     defaultValues: {
@@ -151,10 +146,8 @@ const UserFormPage: React.FC = () => {
     },
   });
   
-  // Fetch user data if in edit mode
   useEffect(() => {
     if (isEditMode) {
-      // In a real app, fetch user data from API
       const mockUsers = generateMockUsers(30);
       const user = mockUsers.find(u => u.id === id);
       
@@ -162,7 +155,6 @@ const UserFormPage: React.FC = () => {
         setRole(user.role);
         setUserAvatar(user.avatar || null);
         
-        // Common fields for all forms
         const commonValues = {
           firstName: user.firstName || '',
           lastName: user.lastName || '',
@@ -172,7 +164,6 @@ const UserFormPage: React.FC = () => {
           nationality: user.nationality || '',
         };
         
-        // Set values based on role
         if (user.role === 'student') {
           studentForm.reset({
             ...commonValues,
@@ -184,7 +175,6 @@ const UserFormPage: React.FC = () => {
             studentCode: user.studentCode || '',
           });
           
-          // Set uploaded files
           if (user.documents) {
             setUploadedFiles({
               diploma: user.documents.diploma || '',
@@ -209,18 +199,14 @@ const UserFormPage: React.FC = () => {
     }
   }, [id, isEditMode]);
   
-  // Handle avatar upload
   const handleAvatarUpload = () => {
-    // Simulate file upload
     setTimeout(() => {
       setUserAvatar(`https://randomuser.me/api/portraits/${Math.random() > 0.5 ? 'men' : 'women'}/${Math.floor(Math.random() * 100)}.jpg`);
       toast.success('Photo de profil téléchargée');
     }, 1000);
   };
   
-  // Handle document upload
   const handleDocumentUpload = (documentType: string) => {
-    // Simulate file upload
     setTimeout(() => {
       setUploadedFiles(prev => ({
         ...prev,
@@ -230,7 +216,6 @@ const UserFormPage: React.FC = () => {
     }, 1000);
   };
   
-  // Handle document removal
   const handleDocumentRemove = (documentType: string) => {
     setUploadedFiles(prev => {
       const newFiles = { ...prev };
@@ -240,7 +225,6 @@ const UserFormPage: React.FC = () => {
     toast.success('Document supprimé');
   };
   
-  // Handle adding/removing dynamic fields
   const handleAddDynamicField = (formType: 'parent' | 'teacher', field: string) => {
     if (formType === 'teacher') {
       const currentValues = teacherForm.getValues()[field as 'taughtSubjects' | 'assignedClasses'];
@@ -268,9 +252,7 @@ const UserFormPage: React.FC = () => {
     }
   };
   
-  // Form submission handlers
   const onStudentSubmit = (data: z.infer<typeof studentSchema>) => {
-    // In a real app, send data to API
     console.log('Student form data:', data);
     console.log('Uploaded files:', uploadedFiles);
     
@@ -397,721 +379,724 @@ const UserFormPage: React.FC = () => {
               <TabsTrigger value="teacher">Enseignant</TabsTrigger>
             </TabsList>
             
-            {/* Student Form */}
             <TabsContent value="student">
-              <Form {...studentForm}>
-                <form onSubmit={studentForm.handleSubmit(onStudentSubmit)} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField
-                      control={studentForm.control}
-                      name="firstName"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Prénom *</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Prénom" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={studentForm.control}
-                      name="lastName"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Nom *</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Nom" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={studentForm.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Email *</FormLabel>
-                          <FormControl>
-                            <Input type="email" placeholder="exemple@email.com" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={studentForm.control}
-                      name="phone"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Téléphone *</FormLabel>
-                          <FormControl>
-                            <Input placeholder="+33 6 12 34 56 78" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={studentForm.control}
-                      name="nationality"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Nationalité *</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Nationalité" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={studentForm.control}
-                      name="dateOfBirth"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Date de naissance *</FormLabel>
-                          <FormControl>
-                            <Input type="date" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-                  
-                  <FormField
-                    control={studentForm.control}
-                    name="address"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Adresse complète *</FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="Numéro, rue, code postal, ville, pays" 
-                            {...field} 
-                            rows={3} 
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField
-                      control={studentForm.control}
-                      name="cycle"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Cycle *</FormLabel>
-                          <Select
-                            onValueChange={field.onChange}
-                            defaultValue={field.value}
-                          >
+              <FormProvider {...studentForm}>
+                <Form>
+                  <form onSubmit={studentForm.handleSubmit(onStudentSubmit)} className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <FormField
+                        control={studentForm.control}
+                        name="firstName"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Prénom *</FormLabel>
                             <FormControl>
-                              <SelectTrigger>
-                                <SelectValue placeholder="Sélectionner un cycle" />
-                              </SelectTrigger>
+                              <Input placeholder="Prénom" {...field} />
                             </FormControl>
-                            <SelectContent>
-                              {cycleOptions.map((cycle) => (
-                                <SelectItem key={cycle} value={cycle}>{cycle}</SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={studentForm.control}
-                      name="filiere"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Filière *</FormLabel>
-                          <Select
-                            onValueChange={field.onChange}
-                            defaultValue={field.value}
-                          >
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={studentForm.control}
+                        name="lastName"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Nom *</FormLabel>
                             <FormControl>
-                              <SelectTrigger>
-                                <SelectValue placeholder="Sélectionner une filière" />
-                              </SelectTrigger>
+                              <Input placeholder="Nom" {...field} />
                             </FormControl>
-                            <SelectContent>
-                              {filiereOptions.map((filiere) => (
-                                <SelectItem key={filiere} value={filiere}>{filiere}</SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={studentForm.control}
-                      name="classe"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Classe *</FormLabel>
-                          <Select
-                            onValueChange={field.onChange}
-                            defaultValue={field.value}
-                          >
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={studentForm.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Email *</FormLabel>
                             <FormControl>
-                              <SelectTrigger>
-                                <SelectValue placeholder="Sélectionner une classe" />
-                              </SelectTrigger>
+                              <Input type="email" placeholder="exemple@email.com" {...field} />
                             </FormControl>
-                            <SelectContent>
-                              {classOptions.map((classe) => (
-                                <SelectItem key={classe} value={classe}>{classe}</SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={studentForm.control}
+                        name="phone"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Téléphone *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="+33 6 12 34 56 78" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={studentForm.control}
+                        name="nationality"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Nationalité *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Nationalité" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={studentForm.control}
+                        name="dateOfBirth"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Date de naissance *</FormLabel>
+                            <FormControl>
+                              <Input type="date" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
                     
                     <FormField
                       control={studentForm.control}
-                      name="studentCode"
+                      name="address"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Code étudiant</FormLabel>
+                          <FormLabel>Adresse complète *</FormLabel>
                           <FormControl>
-                            <Input 
-                              placeholder="Généré automatiquement si vide" 
+                            <Textarea 
+                              placeholder="Numéro, rue, code postal, ville, pays" 
                               {...field} 
+                              rows={3} 
                             />
                           </FormControl>
-                          <FormDescription>
-                            Si laissé vide, un code unique sera généré automatiquement
-                          </FormDescription>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
-                  </div>
-                  
-                  <div className="space-y-4">
-                    <h3 className="text-lg font-medium">Documents</h3>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <FormField
+                        control={studentForm.control}
+                        name="cycle"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Cycle *</FormLabel>
+                            <Select
+                              onValueChange={field.onChange}
+                              defaultValue={field.value}
+                            >
+                              <FormControl>
+                                <SelectTrigger>
+                                  <SelectValue placeholder="Sélectionner un cycle" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                {cycleOptions.map((cycle) => (
+                                  <SelectItem key={cycle} value={cycle}>{cycle}</SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={studentForm.control}
+                        name="filiere"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Filière *</FormLabel>
+                            <Select
+                              onValueChange={field.onChange}
+                              defaultValue={field.value}
+                            >
+                              <FormControl>
+                                <SelectTrigger>
+                                  <SelectValue placeholder="Sélectionner une filière" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                {filiereOptions.map((filiere) => (
+                                  <SelectItem key={filiere} value={filiere}>{filiere}</SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={studentForm.control}
+                        name="classe"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Classe *</FormLabel>
+                            <Select
+                              onValueChange={field.onChange}
+                              defaultValue={field.value}
+                            >
+                              <FormControl>
+                                <SelectTrigger>
+                                  <SelectValue placeholder="Sélectionner une classe" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                {classOptions.map((classe) => (
+                                  <SelectItem key={classe} value={classe}>{classe}</SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={studentForm.control}
+                        name="studentCode"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Code étudiant</FormLabel>
+                            <FormControl>
+                              <Input 
+                                placeholder="Généré automatiquement si vide" 
+                                {...field} 
+                              />
+                            </FormControl>
+                            <FormDescription>
+                              Si laissé vide, un code unique sera généré automatiquement
+                            </FormDescription>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
                     
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between p-4 border rounded-md">
-                        <div className="flex-1">
-                          <p className="font-medium">Dernier diplôme</p>
-                          <p className="text-sm text-muted-foreground">Format: PDF (max 5MB)</p>
-                        </div>
-                        {uploadedFiles.diploma ? (
-                          <div className="flex items-center">
-                            <span className="text-sm text-blue-600 mr-2">Fichier téléchargé</span>
-                            <Button
-                              variant="destructive"
-                              size="sm"
-                              onClick={() => handleDocumentRemove('diploma')}
-                            >
-                              <Trash className="h-4 w-4" />
-                            </Button>
-                          </div>
-                        ) : (
-                          <Button 
-                            variant="outline" 
-                            onClick={() => handleDocumentUpload('diploma')}
-                          >
-                            <Upload className="mr-2 h-4 w-4" />
-                            Télécharger
-                          </Button>
-                        )}
-                      </div>
+                      <h3 className="text-lg font-medium">Documents</h3>
                       
-                      <div className="flex items-center justify-between p-4 border rounded-md">
-                        <div className="flex-1">
-                          <p className="font-medium">Pièce d'identité</p>
-                          <p className="text-sm text-muted-foreground">Format: PDF, JPG, PNG (max 5MB)</p>
-                        </div>
-                        {uploadedFiles.identityDocument ? (
-                          <div className="flex items-center">
-                            <span className="text-sm text-blue-600 mr-2">Fichier téléchargé</span>
-                            <Button
-                              variant="destructive"
-                              size="sm"
-                              onClick={() => handleDocumentRemove('identityDocument')}
-                            >
-                              <Trash className="h-4 w-4" />
-                            </Button>
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between p-4 border rounded-md">
+                          <div className="flex-1">
+                            <p className="font-medium">Dernier diplôme</p>
+                            <p className="text-sm text-muted-foreground">Format: PDF (max 5MB)</p>
                           </div>
-                        ) : (
-                          <Button 
-                            variant="outline" 
-                            onClick={() => handleDocumentUpload('identityDocument')}
-                          >
-                            <Upload className="mr-2 h-4 w-4" />
-                            Télécharger
-                          </Button>
-                        )}
-                      </div>
-                      
-                      <div className="flex items-center justify-between p-4 border rounded-md">
-                        <div className="flex-1">
-                          <p className="font-medium">Document d'inscription signé</p>
-                          <p className="text-sm text-muted-foreground">Format: PDF (max 5MB)</p>
-                        </div>
-                        {uploadedFiles.registrationForm ? (
-                          <div className="flex items-center">
-                            <span className="text-sm text-blue-600 mr-2">Fichier téléchargé</span>
-                            <Button
-                              variant="destructive"
-                              size="sm"
-                              onClick={() => handleDocumentRemove('registrationForm')}
+                          {uploadedFiles.diploma ? (
+                            <div className="flex items-center">
+                              <span className="text-sm text-blue-600 mr-2">Fichier téléchargé</span>
+                              <Button
+                                variant="destructive"
+                                size="sm"
+                                onClick={() => handleDocumentRemove('diploma')}
+                              >
+                                <Trash className="h-4 w-4" />
+                              </Button>
+                            </div>
+                          ) : (
+                            <Button 
+                              variant="outline" 
+                              onClick={() => handleDocumentUpload('diploma')}
                             >
-                              <Trash className="h-4 w-4" />
+                              <Upload className="mr-2 h-4 w-4" />
+                              Télécharger
                             </Button>
+                          )}
+                        </div>
+                        
+                        <div className="flex items-center justify-between p-4 border rounded-md">
+                          <div className="flex-1">
+                            <p className="font-medium">Pièce d'identité</p>
+                            <p className="text-sm text-muted-foreground">Format: PDF, JPG, PNG (max 5MB)</p>
                           </div>
-                        ) : (
-                          <Button 
-                            variant="outline" 
-                            onClick={() => handleDocumentUpload('registrationForm')}
-                          >
-                            <Upload className="mr-2 h-4 w-4" />
-                            Télécharger
-                          </Button>
-                        )}
+                          {uploadedFiles.identityDocument ? (
+                            <div className="flex items-center">
+                              <span className="text-sm text-blue-600 mr-2">Fichier téléchargé</span>
+                              <Button
+                                variant="destructive"
+                                size="sm"
+                                onClick={() => handleDocumentRemove('identityDocument')}
+                              >
+                                <Trash className="h-4 w-4" />
+                              </Button>
+                            </div>
+                          ) : (
+                            <Button 
+                              variant="outline" 
+                              onClick={() => handleDocumentUpload('identityDocument')}
+                            >
+                              <Upload className="mr-2 h-4 w-4" />
+                              Télécharger
+                            </Button>
+                          )}
+                        </div>
+                        
+                        <div className="flex items-center justify-between p-4 border rounded-md">
+                          <div className="flex-1">
+                            <p className="font-medium">Document d'inscription signé</p>
+                            <p className="text-sm text-muted-foreground">Format: PDF (max 5MB)</p>
+                          </div>
+                          {uploadedFiles.registrationForm ? (
+                            <div className="flex items-center">
+                              <span className="text-sm text-blue-600 mr-2">Fichier téléchargé</span>
+                              <Button
+                                variant="destructive"
+                                size="sm"
+                                onClick={() => handleDocumentRemove('registrationForm')}
+                              >
+                                <Trash className="h-4 w-4" />
+                              </Button>
+                            </div>
+                          ) : (
+                            <Button 
+                              variant="outline" 
+                              onClick={() => handleDocumentUpload('registrationForm')}
+                            >
+                              <Upload className="mr-2 h-4 w-4" />
+                              Télécharger
+                            </Button>
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  
-                  <div className="flex justify-end">
-                    <Button 
-                      variant="outline" 
-                      className="mr-2"
-                      onClick={() => navigate('/users')}
-                    >
-                      Annuler
-                    </Button>
-                    <Button 
-                      type="submit"
-                    >
-                      <Save className="mr-2 h-4 w-4" />
-                      {isEditMode ? 'Mettre à jour' : 'Enregistrer'}
-                    </Button>
-                  </div>
-                </form>
-              </Form>
+                    
+                    <div className="flex justify-end">
+                      <Button 
+                        variant="outline" 
+                        className="mr-2"
+                        onClick={() => navigate('/users')}
+                      >
+                        Annuler
+                      </Button>
+                      <Button 
+                        type="submit"
+                      >
+                        <Save className="mr-2 h-4 w-4" />
+                        {isEditMode ? 'Mettre à jour' : 'Enregistrer'}
+                      </Button>
+                    </div>
+                  </form>
+                </Form>
+              </FormProvider>
             </TabsContent>
             
-            {/* Parent Form */}
             <TabsContent value="parent">
-              <Form {...parentForm}>
-                <form onSubmit={parentForm.handleSubmit(onParentSubmit)} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField
-                      control={parentForm.control}
-                      name="firstName"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Prénom *</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Prénom" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={parentForm.control}
-                      name="lastName"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Nom *</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Nom" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={parentForm.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Email *</FormLabel>
-                          <FormControl>
-                            <Input type="email" placeholder="exemple@email.com" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={parentForm.control}
-                      name="phone"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Téléphone *</FormLabel>
-                          <FormControl>
-                            <Input placeholder="+33 6 12 34 56 78" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={parentForm.control}
-                      name="nationality"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Nationalité *</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Nationalité" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={parentForm.control}
-                      name="relationshipType"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Lien de parenté *</FormLabel>
-                          <Select
-                            onValueChange={field.onChange}
-                            defaultValue={field.value}
-                          >
+              <FormProvider {...parentForm}>
+                <Form>
+                  <form onSubmit={parentForm.handleSubmit(onParentSubmit)} className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <FormField
+                        control={parentForm.control}
+                        name="firstName"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Prénom *</FormLabel>
                             <FormControl>
-                              <SelectTrigger>
-                                <SelectValue placeholder="Sélectionner un lien" />
-                              </SelectTrigger>
+                              <Input placeholder="Prénom" {...field} />
                             </FormControl>
-                            <SelectContent>
-                              <SelectItem value="Père">Père</SelectItem>
-                              <SelectItem value="Mère">Mère</SelectItem>
-                              <SelectItem value="Tuteur">Tuteur</SelectItem>
-                              <SelectItem value="Autre">Autre</SelectItem>
-                            </SelectContent>
-                          </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={parentForm.control}
+                        name="lastName"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Nom *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Nom" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={parentForm.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Email *</FormLabel>
+                            <FormControl>
+                              <Input type="email" placeholder="exemple@email.com" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={parentForm.control}
+                        name="phone"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Téléphone *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="+33 6 12 34 56 78" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={parentForm.control}
+                        name="nationality"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Nationalité *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Nationalité" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={parentForm.control}
+                        name="relationshipType"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Lien de parenté *</FormLabel>
+                            <Select
+                              onValueChange={field.onChange}
+                              defaultValue={field.value}
+                            >
+                              <FormControl>
+                                <SelectTrigger>
+                                  <SelectValue placeholder="Sélectionner un lien" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="Père">Père</SelectItem>
+                                <SelectItem value="Mère">Mère</SelectItem>
+                                <SelectItem value="Tuteur">Tuteur</SelectItem>
+                                <SelectItem value="Autre">Autre</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                    
+                    <FormField
+                      control={parentForm.control}
+                      name="address"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Adresse complète *</FormLabel>
+                          <FormControl>
+                            <Textarea 
+                              placeholder="Numéro, rue, code postal, ville, pays" 
+                              {...field} 
+                              rows={3} 
+                            />
+                          </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
-                  </div>
-                  
-                  <FormField
-                    control={parentForm.control}
-                    name="address"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Adresse complète *</FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="Numéro, rue, code postal, ville, pays" 
-                            {...field} 
-                            rows={3} 
+                    
+                    <div>
+                      <FormLabel>Enfants associés *</FormLabel>
+                      <FormDescription className="mb-2">
+                        Ajoutez les codes étudiants des enfants liés à ce parent
+                      </FormDescription>
+                      
+                      {parentForm.watch('childrenIds').map((_, index) => (
+                        <div key={index} className="flex items-center gap-2 mt-2">
+                          <FormField
+                            control={parentForm.control}
+                            name={`childrenIds.${index}`}
+                            render={({ field }) => (
+                              <FormItem className="flex-1">
+                                <FormControl>
+                                  <Input 
+                                    placeholder="Code étudiant" 
+                                    {...field} 
+                                  />
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )}
                           />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <div>
-                    <FormLabel>Enfants associés *</FormLabel>
-                    <FormDescription className="mb-2">
-                      Ajoutez les codes étudiants des enfants liés à ce parent
-                    </FormDescription>
+                          
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            onClick={() => handleRemoveDynamicField('parent', 'childrenIds', index)}
+                            disabled={parentForm.watch('childrenIds').length <= 1}
+                          >
+                            <Minus className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      ))}
+                      
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="mt-2"
+                        onClick={() => handleAddDynamicField('parent', 'childrenIds')}
+                      >
+                        <Plus className="mr-2 h-4 w-4" />
+                        Ajouter un enfant
+                      </Button>
+                    </div>
                     
-                    {parentForm.watch('childrenIds').map((_, index) => (
-                      <div key={index} className="flex items-center gap-2 mt-2">
-                        <FormField
-                          control={parentForm.control}
-                          name={`childrenIds.${index}`}
-                          render={({ field }) => (
-                            <FormItem className="flex-1">
-                              <FormControl>
-                                <Input 
-                                  placeholder="Code étudiant" 
-                                  {...field} 
-                                />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                        
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="icon"
-                          onClick={() => handleRemoveDynamicField('parent', 'childrenIds', index)}
-                          disabled={parentForm.watch('childrenIds').length <= 1}
-                        >
-                          <Minus className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    ))}
-                    
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="mt-2"
-                      onClick={() => handleAddDynamicField('parent', 'childrenIds')}
-                    >
-                      <Plus className="mr-2 h-4 w-4" />
-                      Ajouter un enfant
-                    </Button>
-                  </div>
-                  
-                  <div className="flex justify-end">
-                    <Button 
-                      variant="outline" 
-                      className="mr-2"
-                      onClick={() => navigate('/users')}
-                    >
-                      Annuler
-                    </Button>
-                    <Button 
-                      type="submit"
-                    >
-                      <Save className="mr-2 h-4 w-4" />
-                      {isEditMode ? 'Mettre à jour' : 'Enregistrer'}
-                    </Button>
-                  </div>
-                </form>
-              </Form>
+                    <div className="flex justify-end">
+                      <Button 
+                        variant="outline" 
+                        className="mr-2"
+                        onClick={() => navigate('/users')}
+                      >
+                        Annuler
+                      </Button>
+                      <Button 
+                        type="submit"
+                      >
+                        <Save className="mr-2 h-4 w-4" />
+                        {isEditMode ? 'Mettre à jour' : 'Enregistrer'}
+                      </Button>
+                    </div>
+                  </form>
+                </Form>
+              </FormProvider>
             </TabsContent>
             
-            {/* Teacher Form */}
             <TabsContent value="teacher">
-              <Form {...teacherForm}>
-                <form onSubmit={teacherForm.handleSubmit(onTeacherSubmit)} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <FormProvider {...teacherForm}>
+                <Form>
+                  <form onSubmit={teacherForm.handleSubmit(onTeacherSubmit)} className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <FormField
+                        control={teacherForm.control}
+                        name="firstName"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Prénom *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Prénom" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={teacherForm.control}
+                        name="lastName"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Nom *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Nom" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={teacherForm.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Email *</FormLabel>
+                            <FormControl>
+                              <Input type="email" placeholder="exemple@email.com" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={teacherForm.control}
+                        name="phone"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Téléphone *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="+33 6 12 34 56 78" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <FormField
+                        control={teacherForm.control}
+                        name="nationality"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Nationalité *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Nationalité" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                    
                     <FormField
                       control={teacherForm.control}
-                      name="firstName"
+                      name="address"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Prénom *</FormLabel>
+                          <FormLabel>Adresse complète *</FormLabel>
                           <FormControl>
-                            <Input placeholder="Prénom" {...field} />
+                            <Textarea 
+                              placeholder="Numéro, rue, code postal, ville, pays" 
+                              {...field} 
+                              rows={3} 
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
                     
-                    <FormField
-                      control={teacherForm.control}
-                      name="lastName"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Nom *</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Nom" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={teacherForm.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Email *</FormLabel>
-                          <FormControl>
-                            <Input type="email" placeholder="exemple@email.com" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={teacherForm.control}
-                      name="phone"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Téléphone *</FormLabel>
-                          <FormControl>
-                            <Input placeholder="+33 6 12 34 56 78" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={teacherForm.control}
-                      name="nationality"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Nationalité *</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Nationalité" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-                  
-                  <FormField
-                    control={teacherForm.control}
-                    name="address"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Adresse complète *</FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="Numéro, rue, code postal, ville, pays" 
-                            {...field} 
-                            rows={3} 
+                    <div>
+                      <FormLabel>Matières enseignées *</FormLabel>
+                      <FormDescription className="mb-2">
+                        Ajoutez toutes les matières enseignées par ce professeur
+                      </FormDescription>
+                      
+                      {teacherForm.watch('taughtSubjects').map((_, index) => (
+                        <div key={index} className="flex items-center gap-2 mt-2">
+                          <FormField
+                            control={teacherForm.control}
+                            name={`taughtSubjects.${index}`}
+                            render={({ field }) => (
+                              <FormItem className="flex-1">
+                                <FormControl>
+                                  <Input 
+                                    placeholder="Matière enseignée" 
+                                    {...field} 
+                                  />
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )}
                           />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <div>
-                    <FormLabel>Matières enseignées *</FormLabel>
-                    <FormDescription className="mb-2">
-                      Ajoutez toutes les matières enseignées par ce professeur
-                    </FormDescription>
+                          
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            onClick={() => handleRemoveDynamicField('teacher', 'taughtSubjects', index)}
+                            disabled={teacherForm.watch('taughtSubjects').length <= 1}
+                          >
+                            <Minus className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      ))}
+                      
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="mt-2"
+                        onClick={() => handleAddDynamicField('teacher', 'taughtSubjects')}
+                      >
+                        <Plus className="mr-2 h-4 w-4" />
+                        Ajouter une matière
+                      </Button>
+                    </div>
                     
-                    {teacherForm.watch('taughtSubjects').map((_, index) => (
-                      <div key={index} className="flex items-center gap-2 mt-2">
-                        <FormField
-                          control={teacherForm.control}
-                          name={`taughtSubjects.${index}`}
-                          render={({ field }) => (
-                            <FormItem className="flex-1">
-                              <FormControl>
-                                <Input 
-                                  placeholder="Matière enseignée" 
-                                  {...field} 
-                                />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                        
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="icon"
-                          onClick={() => handleRemoveDynamicField('teacher', 'taughtSubjects', index)}
-                          disabled={teacherForm.watch('taughtSubjects').length <= 1}
-                        >
-                          <Minus className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    ))}
+                    <div>
+                      <FormLabel>Classes assignées *</FormLabel>
+                      <FormDescription className="mb-2">
+                        Ajoutez toutes les classes assignées à ce professeur
+                      </FormDescription>
+                      
+                      {teacherForm.watch('assignedClasses').map((_, index) => (
+                        <div key={index} className="flex items-center gap-2 mt-2">
+                          <FormField
+                            control={teacherForm.control}
+                            name={`assignedClasses.${index}`}
+                            render={({ field }) => (
+                              <FormItem className="flex-1">
+                                <FormControl>
+                                  <Select
+                                    onValueChange={field.onChange}
+                                    defaultValue={field.value}
+                                  >
+                                    <SelectTrigger>
+                                      <SelectValue placeholder="Sélectionner une classe" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                      {classOptions.map((classe) => (
+                                        <SelectItem key={classe} value={classe}>{classe}</SelectItem>
+                                      ))}
+                                    </SelectContent>
+                                  </Select>
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )}
+                          />
+                          
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            onClick={() => handleRemoveDynamicField('teacher', 'assignedClasses', index)}
+                            disabled={teacherForm.watch('assignedClasses').length <= 1}
+                          >
+                            <Minus className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      ))}
+                      
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="mt-2"
+                        onClick={() => handleAddDynamicField('teacher', 'assignedClasses')}
+                      >
+                        <Plus className="mr-2 h-4 w-4" />
+                        Ajouter une classe
+                      </Button>
+                    </div>
                     
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="mt-2"
-                      onClick={() => handleAddDynamicField('teacher', 'taughtSubjects')}
-                    >
-                      <Plus className="mr-2 h-4 w-4" />
-                      Ajouter une matière
-                    </Button>
-                  </div>
-                  
-                  <div>
-                    <FormLabel>Classes assignées *</FormLabel>
-                    <FormDescription className="mb-2">
-                      Ajoutez toutes les classes assignées à ce professeur
-                    </FormDescription>
-                    
-                    {teacherForm.watch('assignedClasses').map((_, index) => (
-                      <div key={index} className="flex items-center gap-2 mt-2">
-                        <FormField
-                          control={teacherForm.control}
-                          name={`assignedClasses.${index}`}
-                          render={({ field }) => (
-                            <FormItem className="flex-1">
-                              <FormControl>
-                                <Select
-                                  onValueChange={field.onChange}
-                                  defaultValue={field.value}
-                                >
-                                  <SelectTrigger>
-                                    <SelectValue placeholder="Sélectionner une classe" />
-                                  </SelectTrigger>
-                                  <SelectContent>
-                                    {classOptions.map((classe) => (
-                                      <SelectItem key={classe} value={classe}>{classe}</SelectItem>
-                                    ))}
-                                  </SelectContent>
-                                </Select>
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                        
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="icon"
-                          onClick={() => handleRemoveDynamicField('teacher', 'assignedClasses', index)}
-                          disabled={teacherForm.watch('assignedClasses').length <= 1}
-                        >
-                          <Minus className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    ))}
-                    
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="mt-2"
-                      onClick={() => handleAddDynamicField('teacher', 'assignedClasses')}
-                    >
-                      <Plus className="mr-2 h-4 w-4" />
-                      Ajouter une classe
-                    </Button>
-                  </div>
-                  
-                  <div className="flex justify-end">
-                    <Button 
-                      variant="outline" 
-                      className="mr-2"
-                      onClick={() => navigate('/users')}
-                    >
-                      Annuler
-                    </Button>
-                    <Button 
-                      type="submit"
-                    >
-                      <Save className="mr-2 h-4 w-4" />
-                      {isEditMode ? 'Mettre à jour' : 'Enregistrer'}
-                    </Button>
-                  </div>
-                </form>
-              </Form>
+                    <div className="flex justify-end">
+                      <Button 
+                        variant="outline" 
+                        className="mr-2"
+                        onClick={() => navigate('/users')}
+                      >
+                        Annuler
+                      </Button>
+                      <Button 
+                        type="submit"
+                      >
+                        <Save className="mr-2 h-4 w-4" />
+                        {isEditMode ? 'Mettre à jour' : 'Enregistrer'}
+                      </Button>
+                    </div>
+                  </form>
+                </Form>
+              </FormProvider>
             </TabsContent>
           </Tabs>
         </CardContent>
