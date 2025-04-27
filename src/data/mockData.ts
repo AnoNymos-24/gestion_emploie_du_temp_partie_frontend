@@ -1,1 +1,188 @@
-[The full, raw code, without any markdown formatting, no triple backticks]
+
+import { v4 as uuidv4 } from 'uuid';
+import { 
+  User, 
+  Article, 
+  Event, 
+  ClasseFiliere, 
+  Timetable, 
+  Attendance, 
+  Payment, 
+  Grade, 
+  Message, 
+  PreEnrollmentApplication,
+  LearningResource,
+  AcademicProgram
+} from '@/types';
+
+// Helper function to generate random dates within a range
+const getRandomDate = (start: Date, end: Date): string => {
+  return new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime())).toISOString();
+};
+
+// Generate mock users
+export const generateMockUsers = (count: number): User[] => {
+  const roles: Array<'admin' | 'teacher' | 'student' | 'parent'> = ['admin', 'teacher', 'student', 'parent'];
+  const cycles: Array<'Licence' | 'Master' | 'Prépas' | 'Ingénierie' | 'Doctorat'> = ['Licence', 'Master', 'Prépas', 'Ingénierie', 'Doctorat'];
+  const filieres = ['Informatique', 'Droit', 'Économie', 'Finance', 'Marketing', 'Communication', 'Langues'];
+  const classes = ['1ère Année', '2ème Année', '3ème Année'];
+  const subjects = ['Mathématiques', 'Physique', 'Informatique', 'Droit', 'Économie', 'Anglais', 'Français'];
+  
+  return Array.from({ length: count }).map((_, index) => {
+    const id = uuidv4();
+    const firstName = `Prénom${index + 1}`;
+    const lastName = `Nom${index + 1}`;
+    const role = roles[Math.floor(Math.random() * roles.length)];
+    const email = `utilisateur${index + 1}@example.com`;
+    const isBlocked = Math.random() > 0.9;
+    
+    const baseUser: User = {
+      id,
+      name: `${firstName} ${lastName}`,
+      email,
+      role,
+      firstName,
+      lastName,
+      phone: `+33 ${Math.floor(Math.random() * 10)}${Math.floor(Math.random() * 10)} ${Math.floor(Math.random() * 10)}${Math.floor(Math.random() * 10)} ${Math.floor(Math.random() * 10)}${Math.floor(Math.random() * 10)} ${Math.floor(Math.random() * 10)}${Math.floor(Math.random() * 10)}`,
+      address: `${Math.floor(Math.random() * 100)} Rue de Example, 75000 Paris, France`,
+      nationality: 'Française',
+      createdAt: getRandomDate(new Date(2022, 0, 1), new Date()),
+      isBlocked,
+      avatar: Math.random() > 0.3 ? `https://randomuser.me/api/portraits/${Math.random() > 0.5 ? 'men' : 'women'}/${Math.floor(Math.random() * 100)}.jpg` : undefined,
+    };
+    
+    // Add role-specific fields
+    if (role === 'student') {
+      const cycle = cycles[Math.floor(Math.random() * cycles.length)];
+      const filiere = filieres[Math.floor(Math.random() * filieres.length)];
+      const classe = `${classes[Math.floor(Math.random() * classes.length)]} ${filiere}`;
+      
+      return {
+        ...baseUser,
+        dateOfBirth: getRandomDate(new Date(1990, 0, 1), new Date(2005, 0, 1)),
+        desiredLevel: cycle,
+        cycle,
+        filiere,
+        classe,
+        studentCode: `STU-${Math.floor(Math.random() * 10000)}`,
+        documents: {
+          diploma: Math.random() > 0.5 ? `diploma_${id}.pdf` : undefined,
+          transcripts: Math.random() > 0.5 ? [`transcript_${id}_1.pdf`, `transcript_${id}_2.pdf`] : [],
+          identityDocument: Math.random() > 0.5 ? `identity_${id}.pdf` : undefined,
+          registrationForm: Math.random() > 0.5 ? `registration_${id}.pdf` : undefined,
+        },
+      };
+    } else if (role === 'parent') {
+      return {
+        ...baseUser,
+        relationshipType: ['Père', 'Mère', 'Tuteur', 'Autre'][Math.floor(Math.random() * 4)] as 'Père' | 'Mère' | 'Tuteur' | 'Autre',
+        childrenIds: Array.from({ length: Math.floor(Math.random() * 3) + 1 }).map(() => uuidv4()),
+      };
+    } else if (role === 'teacher') {
+      return {
+        ...baseUser,
+        taughtSubjects: Array.from({ length: Math.floor(Math.random() * 3) + 1 }).map(() => 
+          subjects[Math.floor(Math.random() * subjects.length)]
+        ),
+        assignedClasses: Array.from({ length: Math.floor(Math.random() * 4) + 1 }).map(() => 
+          `${classes[Math.floor(Math.random() * classes.length)]} ${filieres[Math.floor(Math.random() * filieres.length)]}`
+        ),
+      };
+    }
+    
+    return baseUser;
+  });
+};
+
+// Generate mock events
+export const generateMockEvents = (count: number): Event[] => {
+  const eventTypes = ['Conference', 'Workshop', 'Seminar', 'Competition', 'Social Event'];
+  const locations = ['Amphitheatre A', 'Room B203', 'Campus Courtyard', 'Library', 'Sports Hall'];
+  const audiences = ['professors', 'everyone', 'students'] as const;
+  const cycles = ['Licence', 'Master', 'Prépas', 'Ingénierie', 'Doctorat'] as const;
+  
+  return Array.from({ length: count }).map((_, index) => ({
+    id: uuidv4(),
+    title: `${eventTypes[Math.floor(Math.random() * eventTypes.length)]} ${index + 1}`,
+    description: `This is a description for the event ${index + 1}. It contains all necessary information about the event.`,
+    startDate: getRandomDate(new Date(), new Date(new Date().setMonth(new Date().getMonth() + 6))),
+    endDate: getRandomDate(new Date(new Date().setMonth(new Date().getMonth() + 6)), new Date(new Date().setMonth(new Date().getMonth() + 7))),
+    location: locations[Math.floor(Math.random() * locations.length)],
+    image: Math.random() > 0.5 ? `https://picsum.photos/seed/event${index}/800/450` : undefined,
+    targetAudience: audiences[Math.floor(Math.random() * audiences.length)],
+    targetCycle: Math.random() > 0.5 ? cycles[Math.floor(Math.random() * cycles.length)] : undefined,
+    targetClasses: Math.random() > 0.7 ? ['1ère Année Informatique', '2ème Année Droit'] : [],
+    targetLevel: Math.random() > 0.5 ? Math.floor(Math.random() * 3) + 1 : undefined,
+    requiresRegistration: Math.random() > 0.5,
+    registrationLink: Math.random() > 0.7 ? `/register/${uuidv4()}` : undefined,
+    registrations: Math.floor(Math.random() * 100),
+  }));
+};
+
+// Generate mock attendance records
+export const generateMockAttendance = (count: number): Attendance[] => {
+  const statuses = ['present', 'absent', 'late'] as const;
+  const classes = ['1ère Année Informatique', '2ème Année Droit', '3ème Année Économie'];
+  
+  return Array.from({ length: count }).map((_, index) => ({
+    id: uuidv4(),
+    studentId: uuidv4(),
+    studentName: `Étudiant ${index + 1}`,
+    class: classes[Math.floor(Math.random() * classes.length)],
+    date: getRandomDate(new Date(new Date().setMonth(new Date().getMonth() - 3)), new Date()),
+    status: statuses[Math.floor(Math.random() * statuses.length)],
+  }));
+};
+
+// Generate mock payments
+export const generateMockPayments = (count: number): Payment[] => {
+  const statuses = ['pending', 'completed', 'failed'] as const;
+  
+  return Array.from({ length: count }).map((_, index) => ({
+    id: uuidv4(),
+    studentId: uuidv4(),
+    studentName: `Étudiant ${index + 1}`,
+    amount: Math.floor(Math.random() * 10000) + 1000,
+    date: getRandomDate(new Date(new Date().setMonth(new Date().getMonth() - 6)), new Date()),
+    status: statuses[Math.floor(Math.random() * statuses.length)],
+    receiptUrl: Math.random() > 0.7 ? `receipt_${index}.pdf` : undefined,
+  }));
+};
+
+// Generate mock grades
+export const generateMockGrades = (count: number): Grade[] => {
+  const subjects = ['Mathématiques', 'Physique', 'Informatique', 'Droit', 'Économie', 'Anglais', 'Français'];
+  const terms = ['Premier semestre', 'Deuxième semestre', 'Rattrapage'];
+  
+  return Array.from({ length: count }).map((_, index) => ({
+    id: uuidv4(),
+    studentId: uuidv4(),
+    studentName: `Étudiant ${index + 1}`,
+    subject: subjects[Math.floor(Math.random() * subjects.length)],
+    score: Math.floor(Math.random() * 20) + 1,
+    maxScore: 20,
+    term: terms[Math.floor(Math.random() * terms.length)],
+    year: `${new Date().getFullYear() - Math.floor(Math.random() * 2)}/${new Date().getFullYear() - Math.floor(Math.random() * 2) + 1}`,
+  }));
+};
+
+// Generate mock messages
+export const generateMockMessages = (count: number): Message[] => {
+  return Array.from({ length: count }).map((_, index) => ({
+    id: uuidv4(),
+    sender: `expéditeur${index + 1}@example.com`,
+    recipient: `destinataire${index + 1}@example.com`,
+    subject: `Sujet du message ${index + 1}`,
+    content: `Contenu du message ${index + 1}. Ceci est un exemple de message.`,
+    read: Math.random() > 0.5,
+    createdAt: getRandomDate(new Date(new Date().setMonth(new Date().getMonth() - 1)), new Date()),
+  }));
+};
+
+// Export mock data
+export const mockUsers: User[] = generateMockUsers(50);
+export const mockEvents: Event[] = generateMockEvents(20);
+export const mockAttendance: Attendance[] = generateMockAttendance(100);
+export const mockPayments: Payment[] = generateMockPayments(50);
+export const mockGrades: Grade[] = generateMockGrades(100);
+export const mockMessages: Message[] = generateMockMessages(30);
