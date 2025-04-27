@@ -1,11 +1,10 @@
-
 import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Upload, Download, CreditCard, Building, Paypal } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Upload, Download, CreditCard, Building, Paypal, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -571,7 +570,7 @@ const PreEnrollmentPage: React.FC = () => {
                                 <span className="text-sm truncate">Document téléchargé</span>
                                 <div className="flex gap-2">
                                   <Button size="sm" variant="outline">
-                                    <eye className="h-4 w-4" />
+                                    <Eye className="h-4 w-4" />
                                   </Button>
                                   <Button 
                                     size="sm" 
@@ -607,7 +606,7 @@ const PreEnrollmentPage: React.FC = () => {
                                     <span className="text-sm truncate">Relevé #{index + 1}</span>
                                     <div className="flex gap-2">
                                       <Button size="sm" variant="outline">
-                                        <eye className="h-4 w-4" />
+                                        <Eye className="h-4 w-4" />
                                       </Button>
                                       <Button 
                                         size="sm" 
@@ -677,7 +676,7 @@ const PreEnrollmentPage: React.FC = () => {
                                 <span className="text-sm truncate">Document téléchargé</span>
                                 <div className="flex gap-2">
                                   <Button size="sm" variant="outline">
-                                    <eye className="h-4 w-4" />
+                                    <Eye className="h-4 w-4" />
                                   </Button>
                                   <Button 
                                     size="sm" 
@@ -716,7 +715,7 @@ const PreEnrollmentPage: React.FC = () => {
                                   <TooltipTrigger asChild>
                                     <Button type="button" variant="outline" size="icon">
                                       <span className="sr-only">Info</span>
-                                      <eye className="h-4 w-4" />
+                                      <Eye className="h-4 w-4" />
                                     </Button>
                                   </TooltipTrigger>
                                   <TooltipContent>
@@ -749,7 +748,7 @@ const PreEnrollmentPage: React.FC = () => {
                                   <span className="text-sm truncate">Document téléchargé</span>
                                   <div className="flex gap-2">
                                     <Button size="sm" variant="outline">
-                                      <eye className="h-4 w-4" />
+                                      <Eye className="h-4 w-4" />
                                     </Button>
                                     <Button 
                                       size="sm" 
@@ -875,154 +874,4 @@ const PreEnrollmentPage: React.FC = () => {
                                   variant="outline"
                                   onClick={() => handleFileUpload('paymentProof')}
                                   disabled={isUploading.paymentProof}
-                                  className="w-full"
-                                >
-                                  {isUploading.paymentProof ? (
-                                    <span>Téléchargement en cours...</span>
-                                  ) : (
-                                    <>
-                                      <Upload className="mr-2 h-4 w-4" />
-                                      <span>Télécharger la preuve de virement</span>
-                                    </>
-                                  )}
-                                </Button>
-                              ) : (
-                                <div className="flex items-center justify-between p-3 border rounded-md w-full">
-                                  <span className="text-sm truncate">Document téléchargé</span>
-                                  <div className="flex gap-2">
-                                    <Button size="sm" variant="outline">
-                                      <eye className="h-4 w-4" />
-                                    </Button>
-                                    <Button 
-                                      size="sm" 
-                                      variant="outline" 
-                                      className="text-red-500 hover:text-red-700"
-                                      onClick={() => handleRemoveFile('paymentProof')}
-                                    >
-                                      Supprimer
-                                    </Button>
-                                  </div>
-                                </div>
-                              )}
-                            </div>
-                            <FormDescription>
-                              Veuillez télécharger une capture d'écran ou PDF de votre virement
-                            </FormDescription>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    </div>
-                  )}
-                </form>
-              </Form>
-            )}
-            
-            {/* Payment Success */}
-            {currentStep === 3 && isPaymentComplete && (
-              <div className="space-y-6 text-center">
-                <div className="mx-auto w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
-                  <Check className="h-8 w-8 text-green-600" />
-                </div>
-                
-                <div>
-                  <h3 className="text-xl font-medium">Paiement effectué avec succès!</h3>
-                  <p className="mt-2 text-gray-500">
-                    Votre candidature a été soumise et est en cours d'examen. Vous recevrez un email de confirmation.
-                  </p>
-                </div>
-                
-                <div className="p-4 rounded-md bg-blue-50 text-left">
-                  <p className="text-sm text-blue-800">
-                    <strong>Prochaines étapes:</strong> Notre équipe d'admission examinera votre dossier et vous contactera sous 3 à 5 jours ouvrés.
-                  </p>
-                </div>
-              </div>
-            )}
-          </CardContent>
-          
-          <CardFooter className="flex justify-between">
-            {currentStep > 1 && !isPaymentComplete && (
-              <Button type="button" variant="outline" onClick={goBack}>
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Retour
-              </Button>
-            )}
-            
-            {currentStep === 1 && (
-              <Button 
-                type="button" 
-                className="ml-auto"
-                onClick={personalInfoForm.handleSubmit(handlePersonalInfoSubmit)}
-              >
-                Continuer
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            )}
-            
-            {currentStep === 2 && (
-              <Button 
-                type="button" 
-                className="ml-auto"
-                onClick={documentsForm.handleSubmit(handleDocumentsSubmit)}
-              >
-                Continuer
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            )}
-            
-            {currentStep === 3 && !isPaymentComplete && (
-              <>
-                {paymentForm.watch('paymentMethod') === 'bank_transfer' ? (
-                  <Button 
-                    type="button" 
-                    className="ml-auto"
-                    disabled={!paymentForm.watch('paymentProof')}
-                    onClick={paymentForm.handleSubmit(handlePaymentSubmit)}
-                  >
-                    {isSubmitting ? 'Traitement en cours...' : 'Soumettre la candidature'}
-                  </Button>
-                ) : (
-                  <Button 
-                    type="button" 
-                    className="ml-auto"
-                    disabled={!paymentForm.watch('paymentMethod') || isSubmitting}
-                    onClick={() => processPayment(paymentForm.getValues('paymentMethod')!)}
-                  >
-                    {isSubmitting ? 'Traitement en cours...' : 'Procéder au paiement'}
-                  </Button>
-                )}
-              </>
-            )}
-            
-            {currentStep === 3 && isPaymentComplete && (
-              <Button
-                type="button"
-                className="mx-auto"
-                variant="outline"
-                onClick={() => navigate('/')}
-              >
-                Retour à l'accueil
-              </Button>
-            )}
-          </CardFooter>
-        </Card>
-      </div>
-    </div>
-  );
-};
-
-// Styled label component for radio buttons
-const Label = React.forwardRef<
-  HTMLLabelElement,
-  React.LabelHTMLAttributes<HTMLLabelElement>
->(({ className, ...props }, ref) => (
-  <label
-    ref={ref}
-    className={cn("text-sm font-medium leading-none", className)}
-    {...props}
-  />
-));
-Label.displayName = "Label";
-
-export default PreEnrollmentPage;
+                                  className="
