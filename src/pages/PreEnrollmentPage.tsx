@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -40,6 +41,7 @@ import {
   TabsTrigger,
 } from '@/components/ui/tabs';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
 import { PreEnrollmentApplication, EducationLevel, PaymentMethod } from '@/types';
 
 // Schéma de validation pour étape 1 - Informations personnelles
@@ -874,4 +876,127 @@ const PreEnrollmentPage: React.FC = () => {
                                   variant="outline"
                                   onClick={() => handleFileUpload('paymentProof')}
                                   disabled={isUploading.paymentProof}
-                                  className="
+                                  className="w-full"
+                                >
+                                  {isUploading.paymentProof ? (
+                                    <span>Téléchargement en cours...</span>
+                                  ) : (
+                                    <>
+                                      <Upload className="mr-2 h-4 w-4" />
+                                      <span>Télécharger la preuve de paiement</span>
+                                    </>
+                                  )}
+                                </Button>
+                              ) : (
+                                <div className="flex items-center justify-between p-3 border rounded-md w-full">
+                                  <span className="text-sm truncate">Document téléchargé</span>
+                                  <div className="flex gap-2">
+                                    <Button size="sm" variant="outline">
+                                      <Eye className="h-4 w-4" />
+                                    </Button>
+                                    <Button 
+                                      size="sm" 
+                                      variant="outline" 
+                                      className="text-red-500 hover:text-red-700"
+                                      onClick={() => handleRemoveFile('paymentProof')}
+                                    >
+                                      Supprimer
+                                    </Button>
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                            <FormDescription>
+                              Formats acceptés: PDF, JPG, PNG (max 5MB)
+                            </FormDescription>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                  )}
+                </form>
+              </Form>
+            )}
+            
+            {/* Payment Completed */}
+            {currentStep === 3 && isPaymentComplete && (
+              <div className="text-center py-8">
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 mb-4">
+                  <Check className="h-8 w-8 text-green-600" />
+                </div>
+                <h3 className="text-lg font-medium mb-2">Paiement validé</h3>
+                <p className="text-gray-600 mb-4">
+                  Votre candidature est en cours de finalisation. Merci pour votre patience.
+                </p>
+              </div>
+            )}
+          </CardContent>
+          
+          <CardFooter className="flex justify-between">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={goBack}
+              disabled={currentStep === 1 || isSubmitting}
+              className="gap-2"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Précédent
+            </Button>
+            
+            {currentStep === 1 && (
+              <Button 
+                type="submit"
+                disabled={isSubmitting}
+                className="gap-2"
+                onClick={personalInfoForm.handleSubmit(handlePersonalInfoSubmit)}
+              >
+                Suivant
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            )}
+            
+            {currentStep === 2 && (
+              <Button 
+                type="submit"
+                disabled={isSubmitting}
+                className="gap-2"
+                onClick={documentsForm.handleSubmit(handleDocumentsSubmit)}
+              >
+                Suivant
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            )}
+            
+            {currentStep === 3 && !isPaymentComplete && paymentForm.watch('paymentMethod') === 'bank_transfer' && (
+              <Button 
+                type="submit"
+                disabled={isSubmitting || !paymentForm.watch('paymentProof')}
+                className="gap-2"
+                onClick={paymentForm.handleSubmit(handlePaymentSubmit)}
+              >
+                {isSubmitting ? 'Traitement en cours...' : 'Soumettre ma candidature'}
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            )}
+            
+            {currentStep === 3 && !isPaymentComplete && paymentForm.watch('paymentMethod') && paymentForm.watch('paymentMethod') !== 'bank_transfer' && (
+              <Button 
+                type="button"
+                disabled={isSubmitting}
+                className="gap-2"
+                onClick={() => processPayment(paymentForm.watch('paymentMethod') as PaymentMethod)}
+              >
+                Procéder au paiement
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            )}
+          </CardFooter>
+        </Card>
+      </div>
+    </div>
+  );
+};
+
+export default PreEnrollmentPage;
