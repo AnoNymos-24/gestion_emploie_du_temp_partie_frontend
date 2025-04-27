@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Upload, Download, CreditCard, Building, Paypal, Eye } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Upload, Download, CreditCard, Building, CreditCardIcon, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -824,7 +824,7 @@ const PreEnrollmentPage: React.FC = () => {
                                 className="flex flex-1 justify-between cursor-pointer"
                               >
                                 <div className="flex items-center">
-                                  <Paypal className="mr-2 h-5 w-5 text-muted-foreground" />
+                                  <CreditCardIcon className="mr-2 h-5 w-5 text-muted-foreground" />
                                   <span>PayPal</span>
                                 </div>
                                 <span className="text-sm text-muted-foreground">Paiement sécurisé</span>
@@ -919,77 +919,80 @@ const PreEnrollmentPage: React.FC = () => {
               </Form>
             )}
             
-            {/* Payment Completed */}
+            {/* Payment Success Message */}
             {currentStep === 3 && isPaymentComplete && (
-              <div className="text-center py-8">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 mb-4">
+              <div className="text-center py-4">
+                <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
                   <Check className="h-8 w-8 text-green-600" />
                 </div>
-                <h3 className="text-lg font-medium mb-2">Paiement validé</h3>
-                <p className="text-gray-600 mb-4">
-                  Votre candidature est en cours de finalisation. Merci pour votre patience.
+                <h3 className="text-xl font-bold">Paiement effectué avec succès!</h3>
+                <p className="mt-2 text-gray-600">
+                  Votre candidature est en cours de traitement. Vous allez être redirigé vers la page de confirmation.
                 </p>
+                <div className="mt-4">
+                  <div className="animate-pulse flex justify-center">
+                    <div className="h-2 w-2 bg-green-500 rounded-full mx-1"></div>
+                    <div className="h-2 w-2 bg-green-500 rounded-full mx-1 animate-delay-100"></div>
+                    <div className="h-2 w-2 bg-green-500 rounded-full mx-1 animate-delay-200"></div>
+                  </div>
+                </div>
               </div>
             )}
           </CardContent>
           
+          {/* Card Footer with Navigation Buttons */}
           <CardFooter className="flex justify-between">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={goBack}
-              disabled={currentStep === 1 || isSubmitting}
-              className="gap-2"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Précédent
-            </Button>
+            {currentStep > 1 && !isPaymentComplete && (
+              <Button 
+                type="button" 
+                variant="outline" 
+                onClick={goBack}
+              >
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Retour
+              </Button>
+            )}
             
             {currentStep === 1 && (
               <Button 
-                type="submit"
-                disabled={isSubmitting}
-                className="gap-2"
+                type="button" 
+                className="ml-auto"
                 onClick={personalInfoForm.handleSubmit(handlePersonalInfoSubmit)}
               >
                 Suivant
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             )}
             
             {currentStep === 2 && (
               <Button 
-                type="submit"
-                disabled={isSubmitting}
-                className="gap-2"
+                type="button" 
+                className="ml-auto"
                 onClick={documentsForm.handleSubmit(handleDocumentsSubmit)}
               >
                 Suivant
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             )}
             
-            {currentStep === 3 && !isPaymentComplete && paymentForm.watch('paymentMethod') === 'bank_transfer' && (
+            {currentStep === 3 && !isPaymentComplete && paymentForm.watch('paymentMethod') && (
               <Button 
-                type="submit"
-                disabled={isSubmitting || !paymentForm.watch('paymentProof')}
-                className="gap-2"
-                onClick={paymentForm.handleSubmit(handlePaymentSubmit)}
-              >
-                {isSubmitting ? 'Traitement en cours...' : 'Soumettre ma candidature'}
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            )}
-            
-            {currentStep === 3 && !isPaymentComplete && paymentForm.watch('paymentMethod') && paymentForm.watch('paymentMethod') !== 'bank_transfer' && (
-              <Button 
-                type="button"
+                type="button" 
+                className="ml-auto"
+                onClick={() => {
+                  if (paymentForm.watch('paymentMethod') === 'bank_transfer' && !paymentForm.getValues('paymentProof')) {
+                    paymentForm.setError('paymentProof', {
+                      type: 'manual',
+                      message: 'Veuillez télécharger une preuve de paiement',
+                    });
+                    return;
+                  }
+                  
+                  processPayment(paymentForm.getValues('paymentMethod') as PaymentMethod);
+                }}
                 disabled={isSubmitting}
-                className="gap-2"
-                onClick={() => processPayment(paymentForm.watch('paymentMethod') as PaymentMethod)}
               >
-                Procéder au paiement
-                <ArrowRight className="h-4 w-4" />
+                {isSubmitting ? 'Traitement en cours...' : 'Finaliser la candidature'}
               </Button>
             )}
           </CardFooter>
