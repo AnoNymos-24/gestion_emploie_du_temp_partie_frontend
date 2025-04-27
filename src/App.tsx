@@ -19,6 +19,9 @@ import EventRegistrationPage from "./pages/EventRegistrationPage";
 import ApplicationsReviewPage from "./pages/ApplicationsReviewPage";
 import PreEnrollmentPage from "./pages/PreEnrollmentPage";
 import PreEnrollmentSuccessPage from "./pages/PreEnrollmentSuccessPage";
+import UsersManagementPage from "./pages/UsersManagementPage";
+import UserFormPage from "./pages/UserFormPage";
+import UserDetailsPage from "./pages/UserDetailsPage";
 
 const queryClient = new QueryClient();
 
@@ -52,8 +55,13 @@ const App = () => (
               <Route path="/events" element={<EventsPage />} />
               <Route path="/applications-review" element={<ApplicationsReviewPage />} />
               
+              {/* User Management routes */}
+              <Route path="/users" element={<UsersManagementPage />} />
+              <Route path="/users/add" element={<UserFormPage />} />
+              <Route path="/users/edit/:id" element={<UserFormPage />} />
+              <Route path="/users/:id" element={<UserDetailsPage />} />
+              
               {/* Add other routes as they are implemented */}
-              <Route path="/users" element={<div className="p-4"><h1 className="text-2xl font-bold">Users Page</h1><p className="mt-2">This page is under development.</p></div>} />
               <Route path="/messages" element={<div className="p-4"><h1 className="text-2xl font-bold">Messages Page</h1><p className="mt-2">This page is under development.</p></div>} />
               <Route path="/social-media" element={<div className="p-4"><h1 className="text-2xl font-bold">Social Media Page</h1><p className="mt-2">This page is under development.</p></div>} />
               <Route path="/website-content" element={<div className="p-4"><h1 className="text-2xl font-bold">Website Content Page</h1><p className="mt-2">This page is under development.</p></div>} />

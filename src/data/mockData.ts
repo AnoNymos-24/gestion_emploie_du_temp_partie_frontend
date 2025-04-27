@@ -1,4 +1,3 @@
-
 import { 
   User, 
   Article, 
@@ -355,4 +354,80 @@ export const mockSiteContent: SiteContent = {
   secondaryColor: '#3B82F6',
   tertiaryColor: '#8B5CF6',
   socialMedia: mockSocialMedia
+};
+
+// Function to generate mock users
+export const generateMockUsers = (count: number) => {
+  const roles: Array<'admin' | 'student' | 'teacher' | 'parent'> = ['admin', 'student', 'teacher', 'parent'];
+  const users = [];
+  
+  for (let i = 0; i < count; i++) {
+    const role = roles[Math.floor(Math.random() * roles.length)];
+    const id = `user_${i + 1}`;
+    const firstName = `Prénom${i + 1}`;
+    const lastName = `Nom${i + 1}`;
+    const createdAt = new Date(Date.now() - Math.floor(Math.random() * 10000000000)).toISOString();
+    const isBlocked = Math.random() > 0.9;
+    
+    const commonFields = {
+      id,
+      email: `utilisateur${i + 1}@example.com`,
+      role,
+      firstName,
+      lastName,
+      name: `${firstName} ${lastName}`,
+      createdAt,
+      phone: `+33 ${Math.floor(Math.random() * 10)}${Math.floor(Math.random() * 10)} ${Math.floor(Math.random() * 10)}${Math.floor(Math.random() * 10)} ${Math.floor(Math.random() * 10)}${Math.floor(Math.random() * 10)} ${Math.floor(Math.random() * 10)}${Math.floor(Math.random() * 10)} ${Math.floor(Math.random() * 10)}${Math.floor(Math.random() * 10)}`,
+      avatar: Math.random() > 0.3 ? `https://randomuser.me/api/portraits/${Math.random() > 0.5 ? 'men' : 'women'}/${Math.floor(Math.random() * 100)}.jpg` : undefined,
+      address: `${Math.floor(Math.random() * 100)} Rue ${String.fromCharCode(65 + Math.floor(Math.random() * 26))}, ${10000 + Math.floor(Math.random() * 90000)} Ville ${String.fromCharCode(65 + Math.floor(Math.random() * 26))}`,
+      nationality: 'Française',
+      isBlocked,
+    };
+    
+    // Additional role-specific fields
+    if (role === 'student') {
+      const studentFields = {
+        ...commonFields,
+        dateOfBirth: new Date(Date.now() - (18 + Math.floor(Math.random() * 10)) * 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        studentCode: `ETU${2023000 + i}`,
+        cycle: ['Licence', 'Master', 'Ingénierie', 'Doctorat'][Math.floor(Math.random() * 4)],
+        filiere: ['Informatique', 'Droit', 'Économie', 'Langues', 'Sciences Politiques'][Math.floor(Math.random() * 5)],
+        classe: `${Math.floor(Math.random() * 3) + 1}ème Année ${['Informatique', 'Droit', 'Économie'][Math.floor(Math.random() * 3)]}`,
+        documents: {
+          diploma: Math.random() > 0.3 ? `document_diploma_${id}.pdf` : undefined,
+          transcripts: Math.random() > 0.3 ? [
+            `document_transcript1_${id}.pdf`,
+            Math.random() > 0.5 ? `document_transcript2_${id}.pdf` : undefined,
+          ].filter(Boolean) as string[] : [],
+          identityDocument: Math.random() > 0.3 ? `document_identity_${id}.pdf` : undefined,
+          registrationForm: Math.random() > 0.3 ? `document_registration_${id}.pdf` : undefined,
+        },
+      };
+      users.push(studentFields);
+    } else if (role === 'parent') {
+      const parentFields = {
+        ...commonFields,
+        relationshipType: ['Père', 'Mère', 'Tuteur', 'Autre'][Math.floor(Math.random() * 4)],
+        childrenIds: Array.from({ length: 1 + Math.floor(Math.random() * 3) }, (_, j) => `ETU${2023000 + j + 10}`),
+      };
+      users.push(parentFields);
+    } else if (role === 'teacher') {
+      const teacherFields = {
+        ...commonFields,
+        taughtSubjects: Array.from(
+          { length: 1 + Math.floor(Math.random() * 3) },
+          (_, j) => ['Mathématiques', 'Informatique', 'Droit', 'Économie', 'Langues', 'Physique', 'Chimie'][Math.floor(Math.random() * 7)]
+        ),
+        assignedClasses: Array.from(
+          { length: 1 + Math.floor(Math.random() * 3) },
+          (_, j) => `${Math.floor(Math.random() * 3) + 1}ème Année ${['Informatique', 'Droit', 'Économie'][Math.floor(Math.random() * 3)]}`
+        ),
+      };
+      users.push(teacherFields);
+    } else {
+      users.push(commonFields);
+    }
+  }
+  
+  return users;
 };

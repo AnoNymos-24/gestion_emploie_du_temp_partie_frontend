@@ -8,6 +8,34 @@ export interface User {
   role: Role;
   avatar?: string;
   createdAt: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  address: string;
+  nationality: string;
+  isBlocked?: boolean;
+  
+  // Fields specific to student
+  dateOfBirth?: string;
+  desiredLevel?: EducationLevel;
+  classe?: string;
+  cycle?: CycleType;
+  filiere?: string;
+  studentCode?: string;
+  documents?: {
+    diploma?: string;
+    transcripts?: string[];
+    identityDocument?: string;
+    registrationForm?: string;
+  };
+  
+  // Fields specific to parent
+  relationshipType?: 'Père' | 'Mère' | 'Tuteur' | 'Autre';
+  childrenIds?: string[];
+  
+  // Fields specific to teacher
+  taughtSubjects?: string[];
+  assignedClasses?: string[];
 }
 
 export interface Article {
@@ -143,6 +171,7 @@ export type WeekDay = 'Lundi' | 'Mardi' | 'Mercredi' | 'Jeudi' | 'Vendredi' | 'S
 
 export type ApplicationStatus = 'pending' | 'approved' | 'rejected';
 export type EducationLevel = 'Licence' | 'Master' | 'Ingénierie' | 'Doctorat';
+export type CycleType = 'Licence' | 'Master' | 'Prépas' | 'Ingénierie' | 'Doctorat';
 export type PaymentMethod = 'credit_card' | 'paypal' | 'bank_transfer';
 
 export interface PreEnrollmentApplication {
@@ -170,4 +199,9 @@ export interface PreEnrollmentApplication {
   submittedAt: string;
   reviewedAt?: string;
   completedStep: 1 | 2 | 3;
+}
+
+export interface UserFilterOptions {
+  role: Role | 'all';
+  searchQuery: string;
 }
