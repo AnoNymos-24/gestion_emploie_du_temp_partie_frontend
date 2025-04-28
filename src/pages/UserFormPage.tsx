@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -347,7 +346,7 @@ const UserFormPage: React.FC = () => {
             </TabsList>
             
             <TabsContent value="student">
-              <Form {...studentForm}>
+              <FormProvider {...studentForm}>
                 <form onSubmit={studentForm.handleSubmit((data) => {
                   console.log('Student form data:', data);
                   console.log('Uploaded files:', uploadedFiles);
@@ -666,11 +665,11 @@ const UserFormPage: React.FC = () => {
                     </Button>
                   </div>
                 </form>
-              </Form>
+              </FormProvider>
             </TabsContent>
             
             <TabsContent value="parent">
-              <Form {...parentForm}>
+              <FormProvider {...parentForm}>
                 <form onSubmit={parentForm.handleSubmit((data) => {
                   console.log('Parent form data:', data);
                   const successMessage = isEditMode 
@@ -860,11 +859,11 @@ const UserFormPage: React.FC = () => {
                     </Button>
                   </div>
                 </form>
-              </Form>
+              </FormProvider>
             </TabsContent>
             
             <TabsContent value="teacher">
-              <Form {...teacherForm}>
+              <FormProvider {...teacherForm}>
                 <form onSubmit={teacherForm.handleSubmit((data) => {
                   console.log('Teacher form data:', data);
                   const successMessage = isEditMode 
@@ -1083,7 +1082,7 @@ const UserFormPage: React.FC = () => {
                     </Button>
                   </div>
                 </form>
-              </Form>
+              </FormProvider>
             </TabsContent>
           </Tabs>
         </CardContent>
