@@ -57,6 +57,10 @@ const useFormField = () => {
   }
   
   const { getFieldState, formState } = useFormContext()
+  
+  if (!getFieldState || !formState) {
+    throw new Error("Form context is not available. Make sure to wrap your form with <Form>")
+  }
 
   const fieldState = getFieldState(fieldContext.name, formState)
 

@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/components/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { 
   Card, 
   CardContent, 
@@ -58,7 +57,19 @@ const LoginPage: React.FC = () => {
       const success = await login(values.email, values.password);
       if (success) {
         navigate('/dashboard');
+      } else {
+        toast({
+          variant: "destructive",
+          title: "Échec de la connexion",
+          description: "Email ou mot de passe incorrect"
+        });
       }
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Erreur",
+        description: "Une erreur est survenue lors de la connexion"
+      });
     } finally {
       setIsLoading(false);
     }
