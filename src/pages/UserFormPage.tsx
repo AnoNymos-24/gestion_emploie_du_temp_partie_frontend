@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
-import { toast } from '@/hooks/use-toast';
+import { useToast } from '@/hooks/use-toast';
 import { 
   ArrowLeft, 
   Upload, 
@@ -89,6 +89,7 @@ const teacherSchema = commonSchema.extend({
 const UserFormPage: React.FC = () => {
   const navigate = useNavigate();
   const { id } = useParams();
+  const { toast } = useToast();
   const isEditMode = !!id;
   const [role, setRole] = useState<Role>('student');
   const [userAvatar, setUserAvatar] = useState<string | null>(null);
@@ -200,7 +201,9 @@ const UserFormPage: React.FC = () => {
   const handleAvatarUpload = () => {
     setTimeout(() => {
       setUserAvatar(`https://randomuser.me/api/portraits/${Math.random() > 0.5 ? 'men' : 'women'}/${Math.floor(Math.random() * 100)}.jpg`);
-      toast.success('Photo de profil téléchargée');
+      toast({
+        title: 'Photo de profil téléchargée'
+      });
     }, 1000);
   };
   
@@ -210,7 +213,9 @@ const UserFormPage: React.FC = () => {
         ...prev,
         [documentType]: `document_${documentType}_${Date.now()}.pdf`
       }));
-      toast.success('Document téléchargé');
+      toast({
+        title: 'Document téléchargé'
+      });
     }, 1000);
   };
   
@@ -220,7 +225,9 @@ const UserFormPage: React.FC = () => {
       delete newFiles[documentType];
       return newFiles;
     });
-    toast.success('Document supprimé');
+    toast({
+      title: 'Document supprimé'
+    });
   };
   
   const handleAddDynamicField = (formType: 'parent' | 'teacher', field: string) => {
