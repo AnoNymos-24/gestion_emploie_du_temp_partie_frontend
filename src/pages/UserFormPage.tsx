@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm, FormProvider } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import * as z from 'zod';
-import { toast } from 'sonner';
+import { toast } from '@/hooks/use-toast';
 import { 
   ArrowLeft, 
   Upload, 
@@ -346,7 +346,7 @@ const UserFormPage: React.FC = () => {
             </TabsList>
             
             <TabsContent value="student">
-              <FormProvider {...studentForm}>
+              <Form {...studentForm}>
                 <form onSubmit={studentForm.handleSubmit((data) => {
                   console.log('Student form data:', data);
                   console.log('Uploaded files:', uploadedFiles);
@@ -355,7 +355,9 @@ const UserFormPage: React.FC = () => {
                     ? `Les informations de l'étudiant ont été mises à jour` 
                     : `Nouvel étudiant créé avec succès`;
                     
-                  toast.success(successMessage);
+                  toast({
+                    title: successMessage
+                  });
                   navigate('/users');
                 })} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -665,18 +667,20 @@ const UserFormPage: React.FC = () => {
                     </Button>
                   </div>
                 </form>
-              </FormProvider>
+              </Form>
             </TabsContent>
             
             <TabsContent value="parent">
-              <FormProvider {...parentForm}>
+              <Form {...parentForm}>
                 <form onSubmit={parentForm.handleSubmit((data) => {
                   console.log('Parent form data:', data);
                   const successMessage = isEditMode 
                     ? `Les informations du parent ont été mises à jour` 
                     : `Nouveau parent créé avec succès`;
                     
-                  toast.success(successMessage);
+                  toast({
+                    title: successMessage
+                  });
                   navigate('/users');
                 })} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -859,18 +863,20 @@ const UserFormPage: React.FC = () => {
                     </Button>
                   </div>
                 </form>
-              </FormProvider>
+              </Form>
             </TabsContent>
             
             <TabsContent value="teacher">
-              <FormProvider {...teacherForm}>
+              <Form {...teacherForm}>
                 <form onSubmit={teacherForm.handleSubmit((data) => {
                   console.log('Teacher form data:', data);
                   const successMessage = isEditMode 
                     ? `Les informations de l'enseignant ont été mises à jour` 
                     : `Nouvel enseignant créé avec succès`;
                     
-                  toast.success(successMessage);
+                  toast({
+                    title: successMessage
+                  });
                   navigate('/users');
                 })} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1082,7 +1088,7 @@ const UserFormPage: React.FC = () => {
                     </Button>
                   </div>
                 </form>
-              </FormProvider>
+              </Form>
             </TabsContent>
           </Tabs>
         </CardContent>
