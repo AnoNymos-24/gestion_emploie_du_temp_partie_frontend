@@ -43,8 +43,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       await new Promise(resolve => setTimeout(resolve, 1000));
       
+      console.log(`Login attempt: ${email}`);
       // Check if it's the admin account
       if (email === adminUser.email) {
+        console.log("Admin login successful");
         setUser(adminUser);
         setIsAuthenticated(true);
         localStorage.setItem('user', JSON.stringify(adminUser));
@@ -57,6 +59,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return true;
       }
       
+      console.log("Login failed: Invalid credentials");
       toast({
         title: "Échec de la connexion",
         description: "Email ou mot de passe incorrect",
@@ -65,6 +68,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return false;
       
     } catch (error) {
+      console.error("Login error:", error);
       toast({
         title: "Erreur de connexion",
         description: "Une erreur est survenue lors de la connexion",
@@ -79,8 +83,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsAuthenticated(false);
     localStorage.removeItem('user');
     toast({
-      title: "Logged out",
-      description: "You have been successfully logged out",
+      title: "Déconnexion réussie",
+      description: "Vous avez été déconnecté avec succès",
     });
   };
 

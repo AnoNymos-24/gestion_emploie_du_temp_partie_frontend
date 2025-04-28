@@ -54,6 +54,7 @@ const LoginPage: React.FC = () => {
     setIsLoading(true);
     
     try {
+      console.log("Attempting to log in with:", values.email);
       const success = await login(values.email, values.password);
       if (success) {
         navigate('/dashboard');
@@ -65,6 +66,7 @@ const LoginPage: React.FC = () => {
         });
       }
     } catch (error) {
+      console.error("Login error:", error);
       toast({
         variant: "destructive",
         title: "Erreur",
@@ -130,7 +132,7 @@ const LoginPage: React.FC = () => {
               </CardContent>
               <CardFooter>
                 <Button type="submit" className="w-full" disabled={isLoading}>
-                  {isLoading ? 'Logging in...' : 'Login'}
+                  {isLoading ? 'Connexion...' : 'Se connecter'}
                 </Button>
               </CardFooter>
             </form>
@@ -139,11 +141,10 @@ const LoginPage: React.FC = () => {
         
         <div className="mt-4 text-center text-sm text-muted-foreground">
           <p>
-            Demo users: <br />
-            admin@learnverse.com, teacher1@learnverse.com, <br />
-            student1@learnverse.com, parent1@learnverse.com
+            Utilisateur de démonstration: <br />
+            Email: <strong>admin@learnverse.com</strong> <br />
+            Mot de passe: <strong>n'importe quoi</strong> (n'importe quel mot de passe fonctionnera)
           </p>
-          <p className="mt-1">Any password will work for the demo.</p>
         </div>
       </div>
     </div>
