@@ -1,7 +1,8 @@
+
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm, FormProvider } from 'react-hook-form';
 import * as z from 'zod';
 import { toast } from 'sonner';
 import { 
@@ -320,12 +321,7 @@ const UserFormPage: React.FC = () => {
               ) : (
                 <Button 
                   variant="outline" 
-                  onClick={() => {
-                    setTimeout(() => {
-                      setUserAvatar(`https://randomuser.me/api/portraits/${Math.random() > 0.5 ? 'men' : 'women'}/${Math.floor(Math.random() * 100)}.jpg`);
-                      toast.success('Photo de profil téléchargée');
-                    }, 1000);
-                  }}
+                  onClick={handleAvatarUpload}
                 >
                   <Upload className="mr-2 h-4 w-4" />
                   Photo de profil
