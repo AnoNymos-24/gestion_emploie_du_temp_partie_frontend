@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
@@ -6,6 +7,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { LayoutDashboard, BookOpen, Users, FileText, MessageSquare, Calendar, Share2, CalendarDays, Settings, CreditCard, GraduationCap, FolderOpen, UserCheck, Menu, ChevronDown, ChevronRight, ClipboardList } from 'lucide-react';
 import { useAuth } from '../AuthContext';
 import { SidebarItem } from '@/types';
+
 const sidebarItems: SidebarItem[] = [{
   title: 'Tableau de Bord',
   icon: LayoutDashboard,
@@ -80,11 +82,13 @@ const sidebarItems: SidebarItem[] = [{
   icon: UserCheck,
   path: '/attendance'
 }];
+
 interface SidebarProps {
   isMobile: boolean;
   isCollapsed: boolean;
   setIsCollapsed: (value: boolean) => void;
 }
+
 const Sidebar: React.FC<SidebarProps> = ({
   isMobile,
   isCollapsed,
@@ -112,7 +116,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         {!isCollapsed && <h1 className="text-xl font-semibold">TIME UNIVERSITY</h1>}
       </div>
       
-      <ScrollArea className="flex-1">
+      <ScrollArea>
         <div className="space-y-1 py-2 bg-gray-800 px-[3px]">
           {sidebarItems.map(item => <div key={item.title}>
               {item.submenu ? <>
@@ -139,4 +143,5 @@ const Sidebar: React.FC<SidebarProps> = ({
       </ScrollArea>
     </div>;
 };
+
 export default Sidebar;

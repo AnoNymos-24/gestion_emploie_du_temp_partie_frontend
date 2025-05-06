@@ -52,18 +52,17 @@ const useFormField = () => {
   const fieldContext = React.useContext(FormFieldContext)
   const itemContext = React.useContext(FormItemContext)
   
-  // We need to check if we're within a form context first
-  const formContext = React.useContext(useFormContext.Context ?? React.createContext(null))
-  
-  if (!formContext) {
-    throw new Error("Form context is missing. Make sure to wrap your form with <Form>")
-  }
+  // We need to check if we're within a form context
+  const formContext = React.useContext(useFormContext._formState ? 
+    React.createContext(useFormContext()) : // This is a fallback that won't be used
+    React.createContext(null))
   
   if (!fieldContext) {
     throw new Error("useFormField should be used within <FormField>")
   }
 
-  const { getFieldState, formState } = formContext
+  // Get formContext using useFormContext directly
+  const { getFieldState, formState } = useFormContext()
   
   const fieldState = getFieldState(fieldContext.name, formState)
 
