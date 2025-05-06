@@ -119,7 +119,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                   <Button variant="ghost" className={cn("w-full justify-start", location.pathname.startsWith(item.path) && "bg-muted")} onClick={() => toggleSubmenu(item.title)}>
                     <item.icon className="h-5 w-5 mr-3" />
                     {!isCollapsed && <>
-                        <span className="flex-1 text-left text-gray-200">{item.title}</span>
+                        <span className="flex-1 text-left text-gray-300">{item.title}</span>
                         {openSubmenus[item.title] ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
                       </>}
                   </Button>
