@@ -40,29 +40,17 @@ const FormField = <
   )
 }
 
-type FormItemContextValue = {
-  id: string
-}
-
-const FormItemContext = React.createContext<FormItemContextValue>(
-  {} as FormItemContextValue
-)
-
 const useFormField = () => {
   const fieldContext = React.useContext(FormFieldContext)
   const itemContext = React.useContext(FormItemContext)
   
-  // We need to check if we're within a form context
-  const formContext = React.useContext(useFormContext._formState ? 
-    React.createContext(useFormContext()) : // This is a fallback that won't be used
-    React.createContext(null))
+  const formContext = useFormContext()
   
   if (!fieldContext) {
     throw new Error("useFormField should be used within <FormField>")
   }
 
-  // Get formContext using useFormContext directly
-  const { getFieldState, formState } = useFormContext()
+  const { getFieldState, formState } = formContext
   
   const fieldState = getFieldState(fieldContext.name, formState)
 
@@ -75,6 +63,14 @@ const useFormField = () => {
     ...fieldState,
   }
 }
+
+type FormItemContextValue = {
+  id: string
+}
+
+const FormItemContext = React.createContext<FormItemContextValue>(
+  {} as FormItemContextValue
+)
 
 const FormItem = React.forwardRef<
   HTMLDivElement,
