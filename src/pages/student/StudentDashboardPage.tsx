@@ -14,9 +14,7 @@ import {
   GraduationCap, 
   CreditCard, 
   CalendarDays, 
-  ChevronRight,
-  UserCheck,
-  FileText
+  ChevronRight 
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -35,10 +33,7 @@ const StudentDashboardPage: React.FC = () => {
     averageGrade: 15.7,
     attendance: 92,
     paymentProgress: 67, // pourcentage payé
-    nextPaymentDate: '15/06/2025',
-    email: 'moussa.keita@example.com',
-    phone: '+221 76 123 45 67',
-    address: 'Dakar, Sénégal'
+    nextPaymentDate: '15/06/2025'
   };
 
   const upcomingCourses = [
@@ -50,352 +45,381 @@ const StudentDashboardPage: React.FC = () => {
   const recentNotifications = [
     { id: 1, title: 'Nouvelle note disponible', message: 'Mathématiques: 16/20', time: 'Il y a 2h' },
     { id: 2, title: 'Rappel de paiement', message: '2ème tranche des frais de scolarité', time: 'Il y a 1j' },
+    { id: 3, title: 'Nouveau cours', message: 'Ajout d\'un cours d\'Économie', time: 'Il y a 3j' },
   ];
 
   const upcomingEvents = [
     { id: 1, title: 'Examen d\'Algorithmes', date: '20/05/2025', location: 'Salle 101' },
     { id: 2, title: 'Tournoi sportif', date: '25/05/2025', location: 'Terrain de sport' },
-  ];
-
-  const subjects = [
-    { name: 'Algorithmes', grade: 17 },
-    { name: 'Mathématiques', grade: 16 },
-    { name: 'Bases de données', grade: 14 },
-    { name: 'Réseaux', grade: 15 },
+    { id: 3, title: 'Conférence', date: '01/06/2025', location: 'Amphithéâtre A' },
   ];
 
   return (
-    <div className="space-y-4 pb-6">
-      {/* En-tête avec profil simplifié */}
-      <Card className="border-0 shadow-none bg-gradient-to-r from-blue-600 to-blue-700 text-white">
-        <CardContent className="p-4">
-          <div className="flex items-center gap-3">
-            <Avatar className="h-16 w-16 border-2 border-white">
-              <AvatarImage src={student.avatar} alt={student.name} />
-              <AvatarFallback className="bg-blue-200 text-blue-700">MK</AvatarFallback>
-            </Avatar>
-            <div>
-              <h2 className="text-xl font-bold">{student.name}</h2>
-              <p className="text-sm opacity-90">{student.classe} - {student.filiere}</p>
-              <p className="text-sm opacity-90">Matricule: {student.matricule}</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+    <div className="space-y-6 animate-in fade-in-50 slide-in-from-bottom-6 duration-500">
+      {/* En-tête */}
+      <div>
+        <h1 className="text-3xl font-bold">Bienvenue, {student.name}!</h1>
+        <p className="text-muted-foreground">Voici le résumé de votre situation académique</p>
+      </div>
       
-      {/* Statistiques principales */}
-      <div className="grid grid-cols-3 gap-2">
-        <Card className="border shadow-sm">
-          <CardContent className="p-3">
-            <div className="flex flex-col items-center">
-              <div className="p-2 bg-blue-100 rounded-full mb-1">
+      {/* Statistiques */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <Card className="hover:shadow-md transition-shadow">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between space-y-0">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">Moyenne générale</p>
+                <div className="flex items-end gap-1">
+                  <p className="text-3xl font-bold">{student.averageGrade}</p>
+                  <span className="text-sm text-muted-foreground mb-1">/20</span>
+                </div>
+              </div>
+              <div className="p-2 bg-blue-100 rounded-full">
                 <GraduationCap className="h-5 w-5 text-blue-700" />
               </div>
-              <p className="text-lg font-bold text-center">{student.averageGrade}</p>
-              <p className="text-xs text-center text-muted-foreground">Moyenne</p>
+            </div>
+            <div className="mt-3">
+              <Progress value={student.averageGrade * 5} className="h-2" />
             </div>
           </CardContent>
         </Card>
         
-        <Card className="border shadow-sm">
-          <CardContent className="p-3">
-            <div className="flex flex-col items-center">
-              <div className="p-2 bg-green-100 rounded-full mb-1">
-                <UserCheck className="h-5 w-5 text-green-700" />
+        <Card className="hover:shadow-md transition-shadow">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between space-y-0">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">Taux de présence</p>
+                <div className="flex items-end gap-1">
+                  <p className="text-3xl font-bold">{student.attendance}%</p>
+                </div>
               </div>
-              <p className="text-lg font-bold text-center">{student.attendance}%</p>
-              <p className="text-xs text-center text-muted-foreground">Présence</p>
+              <div className="p-2 bg-green-100 rounded-full">
+                <Calendar className="h-5 w-5 text-green-700" />
+              </div>
+            </div>
+            <div className="mt-3">
+              <Progress value={student.attendance} className="h-2 bg-gray-200">
+                <div className="h-full bg-green-500 rounded-full" />
+              </Progress>
             </div>
           </CardContent>
         </Card>
         
-        <Card className="border shadow-sm">
-          <CardContent className="p-3">
-            <div className="flex flex-col items-center">
-              <div className="p-2 bg-orange-100 rounded-full mb-1">
+        <Card className="hover:shadow-md transition-shadow">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between space-y-0">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">Paiement des frais</p>
+                <div className="flex items-end gap-1">
+                  <p className="text-3xl font-bold">{student.paymentProgress}%</p>
+                </div>
+              </div>
+              <div className="p-2 bg-orange-100 rounded-full">
                 <CreditCard className="h-5 w-5 text-orange-700" />
               </div>
-              <p className="text-lg font-bold text-center">{student.paymentProgress}%</p>
-              <p className="text-xs text-center text-muted-foreground">Payé</p>
+            </div>
+            <div className="mt-3">
+              <Progress value={student.paymentProgress} className="h-2 bg-gray-200">
+                <div className={`h-full rounded-full ${
+                  student.paymentProgress > 80 ? 'bg-green-500' : 
+                  student.paymentProgress > 50 ? 'bg-yellow-500' : 'bg-red-500'
+                }`} />
+              </Progress>
+              <p className="text-xs text-muted-foreground mt-2">
+                Prochaine échéance: {student.nextPaymentDate}
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+        
+        <Card className="hover:shadow-md transition-shadow">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between space-y-0">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">Ressources disponibles</p>
+                <div className="flex items-end gap-1">
+                  <p className="text-3xl font-bold">24</p>
+                </div>
+              </div>
+              <div className="p-2 bg-purple-100 rounded-full">
+                <BookOpen className="h-5 w-5 text-purple-700" />
+              </div>
+            </div>
+            <div className="flex justify-between text-xs text-muted-foreground mt-3">
+              <span>12 cours</span>
+              <span>8 TP</span>
+              <span>4 examens</span>
             </div>
           </CardContent>
         </Card>
       </div>
       
-      {/* Onglets pour l'information principale */}
-      <Tabs defaultValue="calendar" className="w-full">
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="calendar">
-            <Calendar className="h-4 w-4" />
-            <span className="sr-only sm:not-sr-only sm:ml-2 sm:text-xs">Cours</span>
-          </TabsTrigger>
-          <TabsTrigger value="notifications">
-            <Bell className="h-4 w-4" />
-            <span className="sr-only sm:not-sr-only sm:ml-2 sm:text-xs">Notifications</span>
-          </TabsTrigger>
-          <TabsTrigger value="results">
-            <FileText className="h-4 w-4" />
-            <span className="sr-only sm:not-sr-only sm:ml-2 sm:text-xs">Résultats</span>
-          </TabsTrigger>
-          <TabsTrigger value="payments">
-            <CreditCard className="h-4 w-4" />
-            <span className="sr-only sm:not-sr-only sm:ml-2 sm:text-xs">Paiements</span>
-          </TabsTrigger>
-        </TabsList>
+      {/* Contenu principal */}
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {/* Emploi du temps */}
+        <Card className="col-span-full lg:col-span-1 hover:shadow-md transition-shadow">
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <div>
+              <CardTitle>Prochains cours</CardTitle>
+              <CardDescription>Votre emploi du temps pour aujourd'hui</CardDescription>
+            </div>
+            <Button variant="ghost" size="sm" className="text-blue-600">
+              <Calendar className="h-4 w-4 mr-1" />
+              Voir tout
+            </Button>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {upcomingCourses.map(course => (
+                <div key={course.id} className="flex justify-between items-center p-3 border rounded-lg hover:bg-blue-50 transition-colors cursor-pointer">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                      <CalendarDays className="h-5 w-5 text-blue-700" />
+                    </div>
+                    <div>
+                      <h4 className="font-medium">{course.subject}</h4>
+                      <p className="text-sm text-muted-foreground">{course.teacher}</p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-medium">{course.time}</p>
+                    <p className="text-sm text-muted-foreground">{course.day}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
         
-        {/* Onglet Emploi du temps */}
-        <TabsContent value="calendar" className="mt-2">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-base">Prochains cours</CardTitle>
-            </CardHeader>
-            <CardContent className="p-0">
-              <div className="divide-y">
-                {upcomingCourses.map(course => (
-                  <div key={course.id} className="flex justify-between items-center p-3 hover:bg-blue-50">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
-                        <CalendarDays className="h-4 w-4 text-blue-700" />
+        {/* Notifications et événements */}
+        <Card className="col-span-full lg:col-span-1 hover:shadow-md transition-shadow">
+          <CardHeader className="pb-2">
+            <CardTitle>Dernières informations</CardTitle>
+            <CardDescription>Notifications et événements importants</CardDescription>
+          </CardHeader>
+          <CardContent className="p-0">
+            <Tabs defaultValue="notifications">
+              <div className="px-6">
+                <TabsList className="w-full">
+                  <TabsTrigger value="notifications" className="flex-1">Notifications</TabsTrigger>
+                  <TabsTrigger value="events" className="flex-1">Événements</TabsTrigger>
+                </TabsList>
+              </div>
+              
+              <TabsContent value="notifications" className="m-0 pt-2">
+                <div className="space-y-1">
+                  {recentNotifications.map(notification => (
+                    <div 
+                      key={notification.id} 
+                      className="flex items-start gap-3 p-4 hover:bg-blue-50 transition-colors cursor-pointer border-b"
+                    >
+                      <div className="bg-blue-100 rounded-full p-2 mt-1">
+                        <Bell className="h-4 w-4 text-blue-700" />
                       </div>
-                      <div>
-                        <h4 className="font-medium text-sm">{course.subject}</h4>
-                        <p className="text-xs text-muted-foreground">{course.teacher}</p>
+                      <div className="flex-1">
+                        <h4 className="font-medium">{notification.title}</h4>
+                        <p className="text-sm text-muted-foreground">{notification.message}</p>
+                        <p className="text-xs text-muted-foreground mt-1">{notification.time}</p>
                       </div>
+                      <ChevronRight className="h-4 w-4 text-muted-foreground mt-1" />
                     </div>
-                    <div className="text-right">
-                      <p className="font-medium text-sm">{course.time}</p>
-                      <p className="text-xs text-muted-foreground">{course.day}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div className="p-3 text-center">
-                <Button variant="ghost" size="sm" className="text-blue-600 text-xs">
-                  Voir l'emploi du temps complet
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-        
-        {/* Onglet Notifications */}
-        <TabsContent value="notifications" className="mt-2">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-base">Notifications récentes</CardTitle>
-            </CardHeader>
-            <CardContent className="p-0">
-              <div className="divide-y">
-                {recentNotifications.map(notification => (
-                  <div 
-                    key={notification.id} 
-                    className="flex items-start gap-3 p-3 hover:bg-blue-50"
-                  >
-                    <div className="bg-blue-100 rounded-full p-1 mt-1">
-                      <Bell className="h-4 w-4 text-blue-700" />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-medium text-sm">{notification.title}</h4>
-                      <p className="text-xs text-muted-foreground">{notification.message}</p>
-                      <p className="text-xs text-muted-foreground mt-1">{notification.time}</p>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-muted-foreground mt-1" />
-                  </div>
-                ))}
-              </div>
-              <div className="p-3 text-center">
-                <Button variant="ghost" size="sm" className="text-blue-600 text-xs">
-                  Toutes les notifications
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-          
-          <Card className="mt-2">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-base">Événements à venir</CardTitle>
-            </CardHeader>
-            <CardContent className="p-0">
-              <div className="divide-y">
-                {upcomingEvents.map(event => (
-                  <div 
-                    key={event.id} 
-                    className="flex items-start gap-3 p-3 hover:bg-blue-50"
-                  >
-                    <div className="bg-orange-100 rounded-full p-1 mt-1">
-                      <CalendarDays className="h-4 w-4 text-orange-700" />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-medium text-sm">{event.title}</h4>
-                      <p className="text-xs text-muted-foreground">{event.location}</p>
-                      <p className="text-xs text-muted-foreground mt-1">{event.date}</p>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-muted-foreground mt-1" />
-                  </div>
-                ))}
-              </div>
-              <div className="p-3 text-center">
-                <Button variant="ghost" size="sm" className="text-blue-600 text-xs">
-                  Tous les événements
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-        
-        {/* Onglet Résultats */}
-        <TabsContent value="results" className="mt-2">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-base">Résultats académiques</CardTitle>
-              <CardDescription className="text-xs">Performance par matière</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {subjects.map(subject => (
-                  <div key={subject.name}>
-                    <div className="flex justify-between text-sm mb-1">
-                      <span className="text-sm">{subject.name}</span>
-                      <span className="font-medium text-sm">{subject.grade}/20</span>
-                    </div>
-                    <Progress value={subject.grade * 5} className="h-2" />
-                  </div>
-                ))}
-                <div className="mt-2 flex justify-between items-center">
-                  <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-200">Semestre 1</Badge>
-                  <Button variant="ghost" size="sm" className="text-blue-600 text-xs">
-                    Voir tous les résultats
+                  ))}
+                </div>
+                <div className="p-4 text-center">
+                  <Button variant="ghost" size="sm" className="text-blue-600">
+                    Voir toutes les notifications
                   </Button>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
+              </TabsContent>
+              
+              <TabsContent value="events" className="m-0 pt-2">
+                <div className="space-y-1">
+                  {upcomingEvents.map(event => (
+                    <div 
+                      key={event.id} 
+                      className="flex items-start gap-3 p-4 hover:bg-blue-50 transition-colors cursor-pointer border-b"
+                    >
+                      <div className="bg-orange-100 rounded-full p-2 mt-1">
+                        <CalendarDays className="h-4 w-4 text-orange-700" />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-medium">{event.title}</h4>
+                        <p className="text-sm text-muted-foreground">{event.location}</p>
+                        <p className="text-xs text-muted-foreground mt-1">{event.date}</p>
+                      </div>
+                      <ChevronRight className="h-4 w-4 text-muted-foreground mt-1" />
+                    </div>
+                  ))}
+                </div>
+                <div className="p-4 text-center">
+                  <Button variant="ghost" size="sm" className="text-blue-600">
+                    Voir tous les événements
+                  </Button>
+                </div>
+              </TabsContent>
+            </Tabs>
+          </CardContent>
+        </Card>
         
-        {/* Onglet Paiements */}
-        <TabsContent value="payments" className="mt-2">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-base">Paiements des frais de scolarité</CardTitle>
-              <CardDescription className="text-xs">État d'avancement</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="flex justify-center my-2">
-                <div className="relative w-32 h-32 flex items-center justify-center">
-                  <svg className="w-full h-full" viewBox="0 0 36 36">
-                    <path
-                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                      fill="none"
-                      stroke="#eee"
-                      strokeWidth="3"
-                    />
-                    <path
-                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                      fill="none"
-                      stroke="url(#gradient)"
-                      strokeWidth="3"
-                      strokeDasharray={`${student.paymentProgress}, 100`}
-                      strokeLinecap="round"
-                    />
-                    <defs>
-                      <linearGradient id="gradient">
-                        <stop offset="0%" stopColor="#4ade80" />
-                        <stop offset="50%" stopColor="#facc15" />
-                        <stop offset="100%" stopColor="#ef4444" />
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-2xl font-bold">{student.paymentProgress}%</span>
-                    <span className="text-xs text-muted-foreground">payé</span>
+        {/* Dernières activités et ressources */}
+        <Card className="col-span-full lg:col-span-1 hover:shadow-md transition-shadow">
+          <CardHeader className="pb-2">
+            <CardTitle>Activités récentes</CardTitle>
+            <CardDescription>Dernières contributions et ressources</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div className="p-3 border rounded-lg hover:bg-blue-50 transition-colors cursor-pointer">
+                <div className="flex items-center gap-3">
+                  <Avatar className="h-9 w-9">
+                    <AvatarImage src="/teacher-avatar.jpg" />
+                    <AvatarFallback>PD</AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <h4 className="font-medium">Dr. Diallo a ajouté un nouveau cours</h4>
+                    <p className="text-sm text-muted-foreground">Algorithmes avancés - PDF, 2.3MB</p>
+                    <p className="text-xs text-muted-foreground mt-1">Il y a 3 heures</p>
                   </div>
                 </div>
               </div>
               
-              <div className="space-y-2 mt-2">
-                <div className="flex justify-between items-center">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                    <span className="text-sm">1ère tranche</span>
+              <div className="p-3 border rounded-lg hover:bg-blue-50 transition-colors cursor-pointer">
+                <div className="flex items-center gap-3">
+                  <Avatar className="h-9 w-9">
+                    <AvatarImage src="/teacher-avatar2.jpg" />
+                    <AvatarFallback>PS</AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <h4 className="font-medium">Prof. Sow a ajouté un TP</h4>
+                    <p className="text-sm text-muted-foreground">Bases de données - SQL</p>
+                    <p className="text-xs text-muted-foreground mt-1">Il y a 1 jour</p>
                   </div>
-                  <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200 text-xs">
-                    Payé - 15/01/2025
-                  </Badge>
-                </div>
-                
-                <div className="flex justify-between items-center">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                    <span className="text-sm">2ème tranche</span>
-                  </div>
-                  <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200 text-xs">
-                    En attente - 15/06/2025
-                  </Badge>
-                </div>
-                
-                <div className="flex justify-between items-center">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                    <span className="text-sm">3ème tranche</span>
-                  </div>
-                  <Badge variant="outline" className="bg-gray-50 text-gray-700 border-gray-200 text-xs">
-                    À venir - 15/09/2025
-                  </Badge>
-                </div>
-                
-                <Button variant="outline" size="sm" className="w-full mt-2 text-xs">
-                  Détails et reçus
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
-      
-      {/* Ressources pédagogiques */}
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-base">Ressources pédagogiques</CardTitle>
-        </CardHeader>
-        <CardContent className="p-0">
-          <div className="divide-y">
-            <div className="p-3 flex items-center justify-between hover:bg-blue-50">
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-purple-100 rounded-full">
-                  <BookOpen className="h-4 w-4 text-purple-700" />
-                </div>
-                <div>
-                  <h4 className="font-medium text-sm">Algorithmes avancés</h4>
-                  <p className="text-xs text-muted-foreground">PDF, 2.3MB</p>
                 </div>
               </div>
-              <Button variant="ghost" size="icon" className="h-8 w-8">
-                <ChevronRight className="h-4 w-4" />
+              
+              <div className="p-3 border rounded-lg hover:bg-blue-50 transition-colors cursor-pointer">
+                <div className="flex items-center gap-3">
+                  <div className="h-9 w-9 rounded-full bg-green-100 flex items-center justify-center">
+                    <GraduationCap className="h-5 w-5 text-green-700" />
+                  </div>
+                  <div>
+                    <h4 className="font-medium">Note attribuée</h4>
+                    <p className="text-sm text-muted-foreground">Mathématiques: 16/20</p>
+                    <p className="text-xs text-muted-foreground mt-1">Il y a 2 jours</p>
+                  </div>
+                </div>
+              </div>
+              
+              <Button variant="outline" className="w-full">
+                Toutes les activités
               </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+      
+      {/* Graphiques et statistiques scolaires */}
+      <div className="grid gap-6 md:grid-cols-2">
+        <Card className="hover:shadow-md transition-shadow">
+          <CardHeader>
+            <CardTitle>Résultats académiques</CardTitle>
+            <CardDescription>Performance par matière</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div>
+                <div className="flex justify-between text-sm mb-1">
+                  <span>Algorithmes</span>
+                  <span className="font-medium">17/20</span>
+                </div>
+                <Progress value={85} className="h-2" />
+              </div>
+              <div>
+                <div className="flex justify-between text-sm mb-1">
+                  <span>Mathématiques</span>
+                  <span className="font-medium">16/20</span>
+                </div>
+                <Progress value={80} className="h-2" />
+              </div>
+              <div>
+                <div className="flex justify-between text-sm mb-1">
+                  <span>Bases de données</span>
+                  <span className="font-medium">14/20</span>
+                </div>
+                <Progress value={70} className="h-2" />
+              </div>
+              <div>
+                <div className="flex justify-between text-sm mb-1">
+                  <span>Réseaux</span>
+                  <span className="font-medium">15/20</span>
+                </div>
+                <Progress value={75} className="h-2" />
+              </div>
+              <div>
+                <div className="flex justify-between text-sm mb-1">
+                  <span>Anglais</span>
+                  <span className="font-medium">13/20</span>
+                </div>
+                <Progress value={65} className="h-2" />
+              </div>
             </div>
             
-            <div className="p-3 flex items-center justify-between hover:bg-blue-50">
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-purple-100 rounded-full">
-                  <BookOpen className="h-4 w-4 text-purple-700" />
-                </div>
-                <div>
-                  <h4 className="font-medium text-sm">Bases de données - TP</h4>
-                  <p className="text-xs text-muted-foreground">SQL, 1.1MB</p>
+            <div className="mt-6 flex justify-center">
+              <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-200">Semestre 1</Badge>
+            </div>
+          </CardContent>
+        </Card>
+        
+        <Card className="hover:shadow-md transition-shadow">
+          <CardHeader>
+            <CardTitle>Paiements des frais de scolarité</CardTitle>
+            <CardDescription>Statut des paiements par tranche</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="h-[180px] flex items-center justify-center p-4">
+              <div className="w-40 h-40 rounded-full border-8 border-gray-100 relative flex items-center justify-center">
+                <div className="absolute inset-0 rounded-full border-8 border-green-500 border-r-yellow-500 border-b-red-500"></div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold">67%</div>
+                  <div className="text-sm text-muted-foreground">payé</div>
                 </div>
               </div>
-              <Button variant="ghost" size="icon" className="h-8 w-8">
-                <ChevronRight className="h-4 w-4" />
-              </Button>
             </div>
-          </div>
-          <div className="p-3 text-center">
-            <Button variant="ghost" size="sm" className="text-blue-600 text-xs">
-              Toutes les ressources
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+            
+            <div className="space-y-4 mt-4">
+              <div className="flex justify-between items-center">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                  <span>1ère tranche</span>
+                </div>
+                <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                  Payé - 15/01/2025
+                </Badge>
+              </div>
+              
+              <div className="flex justify-between items-center">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                  <span>2ème tranche</span>
+                </div>
+                <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200">
+                  En attente - 15/06/2025
+                </Badge>
+              </div>
+              
+              <div className="flex justify-between items-center">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                  <span>3ème tranche</span>
+                </div>
+                <Badge variant="outline" className="bg-gray-50 text-gray-700 border-gray-200">
+                  À venir - 15/09/2025
+                </Badge>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 };

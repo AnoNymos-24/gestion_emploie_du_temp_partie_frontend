@@ -1,10 +1,11 @@
+
 import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
-import { useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Upload, Download, CreditCard, Building, CreditCardIcon, Eye, Home } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Check, Upload, Download, CreditCard, Building, CreditCardIcon, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -291,52 +292,38 @@ const PreEnrollmentPage: React.FC = () => {
   };
   
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-800 via-blue-600 to-blue-500">
-      {/* Header Bar */}
-      <header className="bg-blue-900 text-white shadow-md py-3 px-6 flex justify-between items-center">
-        <div className="flex items-center space-x-2">
-          <h1 className="text-xl font-bold">TIME UNIVERSITY</h1>
-          <span className="hidden md:inline">| Formulaire de Pré-inscription</span>
-        </div>
-        <Button variant="ghost" className="text-white hover:bg-blue-800" asChild>
-          <Link to="/">
-            <Home className="mr-2 h-5 w-5" />
-            Accueil
-          </Link>
-        </Button>
-      </header>
-      
-      <div className="w-full mx-auto px-4 py-8 min-h-[calc(100vh-70px)]">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-white">Pré-inscription</h1>
-          <p className="mt-2 text-blue-100">Complétez tous les champs requis pour soumettre votre candidature</p>
+    <div className="min-h-screen bg-gray-50 py-12">
+      <div className="container max-w-4xl mx-auto px-4 space-y-8">
+        <div className="text-center">
+          <h1 className="text-3xl font-bold">Pré-inscription - TIME UNIVERSITY</h1>
+          <p className="mt-2 text-gray-600">Complétez tous les champs requis pour soumettre votre candidature</p>
         </div>
         
-        <div className="space-y-4 max-w-5xl mx-auto">
-          <Progress value={progress} className="h-2 bg-blue-300" />
+        <div className="space-y-4">
+          <Progress value={progress} className="h-2" />
           
           <div className="flex justify-between text-sm">
-            <div className={`${currentStep >= 1 ? 'text-white' : 'text-blue-200'}`}>
+            <div className={`${currentStep >= 1 ? 'text-primary' : 'text-gray-400'}`}>
               <div className="flex items-center">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center mr-2 ${currentStep >= 1 ? 'bg-orange-500 text-white' : 'bg-blue-300 bg-opacity-50'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center mr-2 ${currentStep >= 1 ? 'bg-primary text-white' : 'bg-gray-200'}`}>
                   {currentStep > 1 ? <Check className="h-5 w-5" /> : '1'}
                 </div>
                 <span>Informations personnelles</span>
               </div>
             </div>
             
-            <div className={`${currentStep >= 2 ? 'text-white' : 'text-blue-200'}`}>
+            <div className={`${currentStep >= 2 ? 'text-primary' : 'text-gray-400'}`}>
               <div className="flex items-center">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center mr-2 ${currentStep >= 2 ? 'bg-orange-500 text-white' : 'bg-blue-300 bg-opacity-50'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center mr-2 ${currentStep >= 2 ? 'bg-primary text-white' : 'bg-gray-200'}`}>
                   {currentStep > 2 ? <Check className="h-5 w-5" /> : '2'}
                 </div>
                 <span>Documents requis</span>
               </div>
             </div>
             
-            <div className={`${currentStep >= 3 ? 'text-white' : 'text-blue-200'}`}>
+            <div className={`${currentStep >= 3 ? 'text-primary' : 'text-gray-400'}`}>
               <div className="flex items-center">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center mr-2 ${currentStep >= 3 ? 'bg-orange-500 text-white' : 'bg-blue-300 bg-opacity-50'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center mr-2 ${currentStep >= 3 ? 'bg-primary text-white' : 'bg-gray-200'}`}>
                   {currentStep > 3 ? <Check className="h-5 w-5" /> : '3'}
                 </div>
                 <span>Paiement</span>
@@ -345,21 +332,21 @@ const PreEnrollmentPage: React.FC = () => {
           </div>
         </div>
         
-        <Card className="bg-white shadow-xl border-0 max-w-5xl mx-auto mt-6 animate-fadeIn">
-          <CardHeader className="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-t-lg">
+        <Card className="bg-white shadow-lg">
+          <CardHeader>
             <CardTitle>
               {currentStep === 1 && "Étape 1: Informations personnelles"}
               {currentStep === 2 && "Étape 2: Documents requis"}
               {currentStep === 3 && "Étape 3: Frais de dossier"}
             </CardTitle>
-            <CardDescription className="text-blue-100">
+            <CardDescription>
               {currentStep === 1 && "Veuillez remplir tous les champs obligatoires ci-dessous"}
               {currentStep === 2 && "Téléchargez tous les documents requis pour votre candidature"}
               {currentStep === 3 && "Payez les frais de dossier pour finaliser votre candidature"}
             </CardDescription>
           </CardHeader>
           
-          <CardContent className="px-6 py-8">
+          <CardContent>
             {/* Step 1: Personal Information */}
             {currentStep === 1 && (
               <Form {...personalInfoForm}>
@@ -954,13 +941,12 @@ const PreEnrollmentPage: React.FC = () => {
           </CardContent>
           
           {/* Card Footer with Navigation Buttons */}
-          <CardFooter className="flex justify-between bg-gray-50 rounded-b-lg p-6">
+          <CardFooter className="flex justify-between">
             {currentStep > 1 && !isPaymentComplete && (
               <Button 
                 type="button" 
                 variant="outline" 
                 onClick={goBack}
-                className="border-blue-300 text-blue-700 hover:bg-blue-50"
               >
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Retour
@@ -970,7 +956,7 @@ const PreEnrollmentPage: React.FC = () => {
             {currentStep === 1 && (
               <Button 
                 type="button" 
-                className="ml-auto bg-orange-500 hover:bg-orange-600"
+                className="ml-auto"
                 onClick={personalInfoForm.handleSubmit(handlePersonalInfoSubmit)}
               >
                 Suivant
@@ -981,7 +967,7 @@ const PreEnrollmentPage: React.FC = () => {
             {currentStep === 2 && (
               <Button 
                 type="button" 
-                className="ml-auto bg-orange-500 hover:bg-orange-600"
+                className="ml-auto"
                 onClick={documentsForm.handleSubmit(handleDocumentsSubmit)}
               >
                 Suivant
@@ -992,7 +978,7 @@ const PreEnrollmentPage: React.FC = () => {
             {currentStep === 3 && !isPaymentComplete && paymentForm.watch('paymentMethod') && (
               <Button 
                 type="button" 
-                className="ml-auto bg-orange-500 hover:bg-orange-600"
+                className="ml-auto"
                 onClick={() => {
                   if (paymentForm.watch('paymentMethod') === 'bank_transfer' && !paymentForm.getValues('paymentProof')) {
                     paymentForm.setError('paymentProof', {
