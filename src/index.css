@@ -73,6 +73,19 @@
   }
   body {
     @apply bg-background text-foreground;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Optimisation mobile - éviter les problèmes de taille sur mobile */
+  html, body {
+    height: 100%;
+    overflow-x: hidden;
+  }
+  
+  /* Améliorer l'expérience tactile */
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 }
 
@@ -90,5 +103,23 @@
       opacity: 1;
       transform: translateY(0);
     }
+  }
+  
+  /* Animations pour améliorer l'expérience mobile */
+  .animate-scale {
+    transition: transform 0.2s ease;
+  }
+  
+  .animate-scale:active {
+    transform: scale(0.95);
+  }
+  
+  /* Amélioration du toucher pour les cartes sur mobile */
+  .touch-card {
+    @apply transition-colors duration-200;
+  }
+  
+  .touch-card:active {
+    @apply bg-gray-100;
   }
 }
