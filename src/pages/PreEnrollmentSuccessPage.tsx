@@ -1,13 +1,10 @@
-
 import React from 'react';
 import { CheckCircle, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Link } from 'react-router-dom';
-
 const PreEnrollmentSuccessPage: React.FC = () => {
-  return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4">
+  return <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4">
       <Card className="max-w-lg w-full">
         <CardContent className="pt-6 text-center">
           <div className="mx-auto w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mb-6">
@@ -51,8 +48,6 @@ const PreEnrollmentSuccessPage: React.FC = () => {
           </Button>
         </CardFooter>
       </Card>
-    </div>
-  );
+    </div>;
 };
-
 export default PreEnrollmentSuccessPage;
