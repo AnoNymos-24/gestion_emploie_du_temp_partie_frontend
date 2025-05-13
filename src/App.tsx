@@ -6,8 +6,13 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./components/AuthContext";
 import Layout from "./components/layout/Layout";
+import StudentLayout from "./components/layout/StudentLayout";
 import LoginPage from "./pages/LoginPage";
+import StudentLoginPage from "./pages/StudentLoginPage";
 import DashboardPage from "./pages/DashboardPage";
+import StudentDashboardPage from "./pages/student/StudentDashboardPage";
+import StudentProfilePage from "./pages/student/StudentProfilePage";
+import StudentTimetablePage from "./pages/student/StudentTimetablePage";
 import AcademicProgramsPage from "./pages/AcademicProgramsPage";
 import LearningResourcesPage from "./pages/LearningResourcesPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -43,8 +48,23 @@ const App = () => (
             
             {/* Auth routes */}
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/student/login" element={<StudentLoginPage />} />
             
-            {/* Protected routes */}
+            {/* Student routes */}
+            <Route element={<StudentLayout />}>
+              <Route path="/student/dashboard" element={<StudentDashboardPage />} />
+              <Route path="/student/profile" element={<StudentProfilePage />} />
+              <Route path="/student/timetable" element={<StudentTimetablePage />} />
+              <Route path="/student/notifications" element={<div className="p-4"><h1 className="text-2xl font-bold">Notifications</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+              <Route path="/student/events" element={<div className="p-4"><h1 className="text-2xl font-bold">Événements</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+              <Route path="/student/grades" element={<div className="p-4"><h1 className="text-2xl font-bold">Résultats Académiques</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+              <Route path="/student/attendance" element={<div className="p-4"><h1 className="text-2xl font-bold">Fiche de Présence</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+              <Route path="/student/payments" element={<div className="p-4"><h1 className="text-2xl font-bold">Paiements</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+              <Route path="/student/resources" element={<div className="p-4"><h1 className="text-2xl font-bold">Ressources Pédagogiques</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+              <Route path="/student/reports" element={<div className="p-4"><h1 className="text-2xl font-bold">Bulletins</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+            </Route>
+            
+            {/* Admin Protected routes */}
             <Route element={<Layout />}>
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/academic-programs" element={<AcademicProgramsPage />} />
