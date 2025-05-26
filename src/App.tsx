@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -27,6 +26,7 @@ import PreEnrollmentSuccessPage from "./pages/PreEnrollmentSuccessPage";
 import UsersManagementPage from "./pages/UsersManagementPage";
 import UserFormPage from "./pages/UserFormPage";
 import UserDetailsPage from "./pages/UserDetailsPage";
+import MessagesPage from "./pages/MessagesPage";
 
 const queryClient = new QueryClient();
 
@@ -81,8 +81,10 @@ const App = () => (
               <Route path="/users/edit/:id" element={<UserFormPage />} />
               <Route path="/users/:id" element={<UserDetailsPage />} />
               
+              {/* Messages route */}
+              <Route path="/messages" element={<MessagesPage />} />
+              
               {/* Add other routes as they are implemented */}
-              <Route path="/messages" element={<div className="p-4"><h1 className="text-2xl font-bold">Messages Page</h1><p className="mt-2">This page is under development.</p></div>} />
               <Route path="/social-media" element={<div className="p-4"><h1 className="text-2xl font-bold">Social Media Page</h1><p className="mt-2">This page is under development.</p></div>} />
               <Route path="/website-content" element={<div className="p-4"><h1 className="text-2xl font-bold">Website Content Page</h1><p className="mt-2">This page is under development.</p></div>} />
               <Route path="/payments" element={<div className="p-4"><h1 className="text-2xl font-bold">Payments Page</h1><p className="mt-2">This page is under development.</p></div>} />
