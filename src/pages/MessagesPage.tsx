@@ -1,280 +1,317 @@
-
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Badge } from '@/components/ui/badge';
-import { Plus, Mail, MessageSquare, Send, Users, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { useToast } from '@/hooks/use-toast';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Plus, Search, Mail, MessageSquare, Send, Users, Filter, MoreVertical, Reply, Forward, Trash2, Archive, Star, StarOff } from 'lucide-react';
 import MessageComposer from '@/components/messaging/MessageComposer';
-import MessageList from '@/components/messaging/MessageList';
 import MessageView from '@/components/messaging/MessageView';
-import { MessageItem, MessageThread } from '@/types/messaging';
+import { ComposeMessage, InternalMessage, MessageStatus } from '@/types/messaging';
 import { mockUsers } from '@/data/mockData';
+import { useToast } from '@/hooks/use-toast';
 
-// Mock data pour la démonstration
-const mockMessages: MessageItem[] = [
-  {
-    id: '1',
-    type: 'internal',
-    senderId: 'user-1',
-    senderName: 'Jean Dupont',
-    senderRole: 'teacher',
-    recipientId: 'admin-1',
-    recipientName: 'Admin Principal',
-    recipientRole: 'admin',
-    subject: 'Question sur les notes du semestre',
-    content: 'Bonjour, j\'aimerais avoir des précisions sur la saisie des notes pour le prochain semestre.',
-    status: 'delivered',
-    createdAt: '2024-05-26T10:30:00Z',
-    attachments: []
-  },
-  {
-    id: '2',
-    type: 'email',
-    senderEmail: 'parent@example.com',
-    senderName: 'Marie Martin',
-    recipientEmail: 'admin@timeuniversity.com',
-    recipientName: 'Admin Principal',
-    subject: 'Absence de mon enfant',
-    content: 'Bonjour, mon enfant Pierre Martin sera absent demain pour raisons médicales.',
-    status: 'read',
-    createdAt: '2024-05-26T09:15:00Z',
-    readAt: '2024-05-26T09:30:00Z',
-    attachments: []
-  },
-  {
-    id: '3',
-    type: 'internal',
-    senderId: 'admin-1',
-    senderName: 'Admin Principal',
-    senderRole: 'admin',
-    recipientId: 'student-1',
-    recipientName: 'Pierre Martin',
-    recipientRole: 'student',
-    subject: 'Convocation bureau du directeur',
-    content: 'Bonjour Pierre, vous êtes convoqué demain à 14h en salle d\'administration.',
-    status: 'sent',
-    createdAt: '2024-05-26T08:45:00Z',
-    attachments: []
-  }
-];
+interface MessagesPageProps {
+}
 
-const MessagesPage: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'inbox' | 'sent' | 'compose'>('inbox');
-  const [selectedMessage, setSelectedMessage] = useState<MessageItem | null>(null);
-  const [messages, setMessages] = useState<MessageItem[]>(mockMessages);
+const MessagesPage: React.FC<MessagesPageProps> = () => {
+  const [isComposeOpen, setIsComposeOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [showComposer, setShowComposer] = useState(false);
+  const [messages, setMessages] = useState<InternalMessage[]>([]);
+  const [selectedMessage, setSelectedMessage] = useState<InternalMessage | null>(null);
+  const [isMessageViewOpen, setIsMessageViewOpen] = useState(false);
   const { toast } = useToast();
 
-  const inboxMessages = messages.filter(msg => 
-    (msg.type === 'internal' && msg.recipientId === 'admin-1') ||
-    (msg.type === 'email' && msg.recipientEmail === 'admin@timeuniversity.com')
-  );
+  useEffect(() => {
+    // Simuler le chargement des messages depuis une source de données
+    const initialMessages: InternalMessage[] = [
+      {
+        id: '1',
+        senderId: 'user1',
+        senderName: 'Alice Dubois',
+        recipientId: 'user2',
+        recipientName: 'Bob Martin',
+        subject: 'Réunion importante',
+        content: 'Bonjour Bob, n\'oubliez pas notre réunion demain à 10h.',
+        status: 'unread',
+        createdAt: '2024-07-28T09:00:00Z',
+        isEmail: false,
+      },
+      {
+        id: '2',
+        senderId: 'user3',
+        senderName: 'Charlie Dupont',
+        recipientId: 'user1',
+        recipientName: 'Alice Dubois',
+        subject: 'Projet urgent',
+        content: 'Alice, peux-tu me fournir les derniers chiffres pour le projet X ?',
+        status: 'read',
+        createdAt: '2024-07-27T15:30:00Z',
+        readAt: '2024-07-27T16:00:00Z',
+        isEmail: false,
+      },
+      {
+        id: '3',
+        senderId: 'user1',
+        senderName: 'Alice Dubois',
+        recipientId: 'user4',
+        recipientName: 'David Leclerc',
+        subject: 'Feedback sur la présentation',
+        content: 'David, voici mes commentaires sur ta présentation. Globalement, c\'est excellent !',
+        status: 'sent',
+        createdAt: '2024-07-26T11:45:00Z',
+        isEmail: false,
+      },
+      {
+        id: '4',
+        senderId: 'user4',
+        senderName: 'David Leclerc',
+        recipientId: 'user1',
+        recipientName: 'Alice Dubois',
+        subject: 'Invitation à la conférence',
+        content: 'Alice, je t\'invite à la conférence sur l\'IA qui aura lieu la semaine prochaine.',
+        status: 'delivered',
+        createdAt: '2024-07-25T17:00:00Z',
+        isEmail: false,
+      },
+    ];
+    setMessages(initialMessages);
+  }, []);
 
-  const sentMessages = messages.filter(msg => 
-    (msg.type === 'internal' && msg.senderId === 'admin-1') ||
-    (msg.type === 'email' && msg.senderEmail === 'admin@timeuniversity.com')
-  );
+  const handleComposeOpen = () => {
+    setIsComposeOpen(true);
+  };
 
-  const filteredInboxMessages = inboxMessages.filter(msg =>
-    msg.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    (msg.type === 'internal' ? msg.senderName : msg.senderName).toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const handleComposeClose = () => {
+    setIsComposeOpen(false);
+  };
 
-  const filteredSentMessages = sentMessages.filter(msg =>
-    msg.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    (msg.type === 'internal' ? msg.recipientName : msg.recipientName).toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  const unreadCount = inboxMessages.filter(msg => msg.status !== 'read').length;
-
-  const handleSendMessage = (messageData: any) => {
-    // Simulation d'envoi de message
-    const newMessage: MessageItem = {
-      id: `msg-${Date.now()}`,
-      type: messageData.sendAsEmail ? 'email' : 'internal',
-      senderId: 'admin-1',
-      senderName: 'Admin Principal',
-      senderRole: 'admin',
-      recipientId: messageData.recipientIds[0],
-      recipientName: messageData.recipientNames?.[0] || 'Destinataire',
-      recipientRole: 'student',
-      subject: messageData.subject,
-      content: messageData.content,
-      status: 'sent',
-      createdAt: new Date().toISOString(),
-      attachments: messageData.attachments?.map((file: File) => file.name) || []
-    } as MessageItem;
-
-    setMessages(prev => [...prev, newMessage]);
-    setShowComposer(false);
-    
+  const handleSendMessage = (message: ComposeMessage) => {
+    // Simuler l'envoi du message
+    console.log('Message envoyé:', message);
     toast({
       title: "Message envoyé",
-      description: `Votre message a été envoyé ${messageData.sendAsEmail ? 'par email' : 'en interne'} avec succès.`,
+      description: "Votre message a été envoyé avec succès."
+    });
+    setIsComposeOpen(false);
+  };
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(e.target.value);
+  };
+
+  const filteredMessages = messages.filter(msg =>
+    msg.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    msg.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    msg.senderName.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const handleViewMessage = (message: InternalMessage) => {
+    setSelectedMessage(message);
+    setIsMessageViewOpen(true);
+  };
+
+  const handleCloseMessageView = () => {
+    setIsMessageViewOpen(false);
+    setSelectedMessage(null);
+  };
+
+  const handleReplyMessage = (message: InternalMessage) => {
+    // Logique pour répondre au message
+    console.log('Répondre au message:', message);
+    toast({
+      title: "Répondre",
+      description: `Vous répondez au message de ${message.senderName}.`
     });
   };
 
-  const handleMarkAsRead = (messageId: string) => {
-    setMessages(prev => 
-      prev.map(msg => 
-        msg.id === messageId 
-          ? { ...msg, status: 'read' as MessageStatus, readAt: new Date().toISOString() }
-          : msg
-      )
-    );
+  const handleForwardMessage = (message: InternalMessage) => {
+    // Logique pour transférer le message
+    console.log('Transférer le message:', message);
+    toast({
+      title: "Transferer",
+      description: `Vous transférez le message de ${message.senderName}.`
+    });
+  };
+
+  const handleDeleteMessage = (message: InternalMessage) => {
+    // Logique pour supprimer le message
+    console.log('Supprimer le message:', message);
+    setMessages(messages.filter(msg => msg.id !== message.id));
+    toast({
+      title: "Supprimer",
+      description: `Vous avez supprimé le message de ${message.senderName}.`
+    });
+    setIsMessageViewOpen(false);
+    setSelectedMessage(null);
+  };
+
+  const handleArchiveMessage = (message: InternalMessage) => {
+    // Logique pour archiver le message
+    console.log('Archiver le message:', message);
+    toast({
+      title: "Archiver",
+      description: `Vous avez archiver le message de ${message.senderName}.`
+    });
+  };
+
+  const handleToggleFavorite = (message: InternalMessage) => {
+    // Logique pour marquer/démarquer comme favori
+    console.log('Marquer/démarquer comme favori:', message);
+    toast({
+      title: "Favoris",
+      description: `Vous avez marquer/démarquer comme favoris le message de ${message.senderName}.`
+    });
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-3xl font-bold">Messages</h1>
-          <p className="text-muted-foreground">
-            Gérez vos messages internes et emails
-          </p>
-        </div>
-        <Button onClick={() => setShowComposer(true)} className="flex items-center gap-2">
-          <Plus className="h-4 w-4" />
-          Nouveau message
-        </Button>
-      </div>
-
-      {/* Statistiques rapides */}
-      <div className="grid gap-4 md:grid-cols-4">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Messages non lus</CardTitle>
-            <Mail className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{unreadCount}</div>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Messages internes</CardTitle>
-            <MessageSquare className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {messages.filter(m => m.type === 'internal').length}
+    <div>
+      <Card>
+        <CardHeader>
+          <div className="flex justify-between items-center">
+            <CardTitle>Messages</CardTitle>
+            <div className="space-x-2">
+              <Button onClick={handleComposeOpen}>
+                <Plus className="h-4 w-4 mr-2" />
+                Nouveau
+              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="sm">
+                    <Filter className="h-4 w-4 mr-2" />
+                    Filtrer
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem>Non lus</DropdownMenuItem>
+                  <DropdownMenuItem>Importants</DropdownMenuItem>
+                  <DropdownMenuItem>Archivés</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Emails</CardTitle>
-            <Mail className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {messages.filter(m => m.type === 'email').length}
-            </div>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Étudiants actifs</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {mockUsers.filter(u => u.role === 'student').length}
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-3">
-        {/* Liste des messages */}
-        <div className="lg:col-span-1">
-          <Card>
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <CardTitle>Messages</CardTitle>
-                <div className="flex items-center gap-2">
-                  <Search className="h-4 w-4 text-muted-foreground" />
-                  <Input
-                    placeholder="Rechercher..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-40"
-                  />
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as any)}>
-                <TabsList className="grid w-full grid-cols-2">
-                  <TabsTrigger value="inbox" className="flex items-center gap-2">
-                    Reçus
-                    {unreadCount > 0 && (
-                      <Badge variant="destructive" className="ml-1">
-                        {unreadCount}
-                      </Badge>
-                    )}
-                  </TabsTrigger>
-                  <TabsTrigger value="sent">Envoyés</TabsTrigger>
-                </TabsList>
-                
-                <TabsContent value="inbox">
-                  <MessageList 
-                    messages={filteredInboxMessages}
-                    onSelectMessage={setSelectedMessage}
-                    selectedMessage={selectedMessage}
-                    onMarkAsRead={handleMarkAsRead}
-                  />
-                </TabsContent>
-                
-                <TabsContent value="sent">
-                  <MessageList 
-                    messages={filteredSentMessages}
-                    onSelectMessage={setSelectedMessage}
-                    selectedMessage={selectedMessage}
-                    onMarkAsRead={handleMarkAsRead}
-                  />
-                </TabsContent>
-              </Tabs>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Vue du message sélectionné */}
-        <div className="lg:col-span-2">
-          {selectedMessage ? (
-            <MessageView 
-              message={selectedMessage}
-              onReply={(replyData) => handleSendMessage(replyData)}
+          </div>
+          <CardDescription>Consultez et gérez vos messages</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="mb-4">
+            <Input
+              type="search"
+              placeholder="Rechercher un message..."
+              value={searchQuery}
+              onChange={handleSearchChange}
             />
-          ) : (
-            <Card>
-              <CardContent className="flex items-center justify-center h-96">
-                <div className="text-center">
-                  <MessageSquare className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <p className="text-muted-foreground">
-                    Sélectionnez un message pour le lire
-                  </p>
+          </div>
+          <Tabs defaultValue="inbox" className="space-y-4">
+            <TabsList>
+              <TabsTrigger value="inbox" className="relative">
+                Boîte de réception
+                <Badge className="absolute -top-1 -right-1 rounded-full px-2 py-0.5 text-xs">
+                  {messages.filter(msg => msg.status === 'unread').length}
+                </Badge>
+              </TabsTrigger>
+              <TabsTrigger value="sent">Envoyés</TabsTrigger>
+              <TabsTrigger value="archived">Archivés</TabsTrigger>
+            </TabsList>
+            <TabsContent value="inbox">
+              {filteredMessages.map(message => (
+                <div
+                  key={message.id}
+                  className="border rounded-md p-4 mb-2 cursor-pointer hover:bg-gray-50"
+                  onClick={() => handleViewMessage(message)}
+                >
+                  <div className="flex justify-between items-center">
+                    <div className="font-semibold">{message.subject}</div>
+                    <div className="text-sm text-gray-500">{message.createdAt}</div>
+                  </div>
+                  <div className="text-gray-600">{message.senderName}</div>
+                  {message.status === 'unread' && (
+                    <Badge variant="secondary">Non lu</Badge>
+                  )}
                 </div>
-              </CardContent>
-            </Card>
-          )}
-        </div>
-      </div>
+              ))}
+            </TabsContent>
+            <TabsContent value="sent">
+              {/* Contenu des messages envoyés */}
+              <p>Aucun message envoyé.</p>
+            </TabsContent>
+            <TabsContent value="archived">
+              {/* Contenu des messages archivés */}
+              <p>Aucun message archivé.</p>
+            </TabsContent>
+          </Tabs>
+        </CardContent>
+      </Card>
 
-      {/* Compositeur de message */}
-      {showComposer && (
-        <MessageComposer
-          onSend={handleSendMessage}
-          onCancel={() => setShowComposer(false)}
-        />
-      )}
+      {/* Message Composer Dialog */}
+      <Dialog open={isComposeOpen} onOpenChange={setIsComposeOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Nouveau Message</DialogTitle>
+          </DialogHeader>
+          <MessageComposer onSend={handleSendMessage} onCancel={handleComposeClose} />
+        </DialogContent>
+      </Dialog>
+
+      {/* Message View Dialog */}
+      <Dialog open={isMessageViewOpen} onOpenChange={setIsMessageViewOpen}>
+        <DialogContent>
+          {selectedMessage && (
+            <>
+              <DialogHeader>
+                <DialogTitle>{selectedMessage.subject}</DialogTitle>
+              </DialogHeader>
+              <MessageView message={selectedMessage} />
+              <div className="flex justify-end space-x-2">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="sm">
+                      <MoreVertical className="h-4 w-4 mr-2" />
+                      Plus
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem onClick={() => handleReplyMessage(selectedMessage)}>
+                      <Reply className="h-4 w-4 mr-2" />
+                      Répondre
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => handleForwardMessage(selectedMessage)}>
+                      <Forward className="h-4 w-4 mr-2" />
+                      Transférer
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => handleArchiveMessage(selectedMessage)}>
+                      <Archive className="h-4 w-4 mr-2" />
+                      Archiver
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => handleToggleFavorite(selectedMessage)}>
+                      {/* Utiliser Star et StarOff pour l'état favori */}
+                      {true ? (
+                        <>
+                          <StarOff className="h-4 w-4 mr-2" />
+                          Retirer des favoris
+                        </>
+                      ) : (
+                        <>
+                          <Star className="h-4 w-4 mr-2" />
+                          Ajouter aux favoris
+                        </>
+                      )}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => handleDeleteMessage(selectedMessage)}>
+                      <Trash2 className="h-4 w-4 mr-2" />
+                      Supprimer
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+                <Button variant="secondary" size="sm" onClick={handleCloseMessageView}>
+                  Fermer
+                </Button>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

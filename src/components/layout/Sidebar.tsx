@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
@@ -134,21 +133,21 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
       isCollapsed ? "w-[80px]" : "w-[250px]",
       isMobile && isCollapsed && "hidden"
     )}>
-      <div className="flex h-16 items-center border-b px-4 bg-gray-800">
+      <div className="flex h-16 items-center border-b px-4 bg-primary">
         <Button
           variant="ghost"
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="mr-2 px-2 text-gray-300"
+          className="mr-2 px-2 text-white hover:bg-primary/80"
         >
           <Menu className="h-5 w-5" />
         </Button>
         {!isCollapsed && (
-          <h1 className="text-xl font-semibold text-gray-100">TIME UNIVERSITY</h1>
+          <h1 className="text-xl font-semibold text-white">TIME UNIVERSITY</h1>
         )}
       </div>
 
       <ScrollArea className="flex-1">
-        <div className="space-y-1 py-2 bg-gray-800 px-[3px]">
+        <div className="space-y-1 py-2 bg-primary px-[3px]">
           {sidebarItems.map((item) => (
             <div key={item.title}>
               {item.submenu ? (
@@ -156,28 +155,19 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                   <Button
                     variant="ghost"
                     className={cn(
-                      "w-full justify-start",
-                      location.pathname.startsWith(item.path) ? "text-black" : "text-gray-300"
+                      "w-full justify-start text-white hover:bg-primary/80",
+                      location.pathname.startsWith(item.path) && "bg-accent text-accent-foreground hover:bg-accent/80"
                     )}
                     onClick={() => toggleSubmenu(item.title)}
                   >
-                    <item.icon className={cn(
-                      "h-5 w-5 mr-3",
-                      location.pathname.startsWith(item.path) ? "text-black" : "text-gray-300"
-                    )} />
+                    <item.icon className="h-5 w-5 mr-3" />
                     {!isCollapsed && (
                       <>
                         <span className="flex-1 text-left">{item.title}</span>
                         {openSubmenus[item.title] ? (
-                          <ChevronDown className={cn(
-                            "h-4 w-4",
-                            location.pathname.startsWith(item.path) ? "text-black" : "text-gray-300"
-                          )} />
+                          <ChevronDown className="h-4 w-4" />
                         ) : (
-                          <ChevronRight className={cn(
-                            "h-4 w-4",
-                            location.pathname.startsWith(item.path) ? "text-black" : "text-gray-300"
-                          )} />
+                          <ChevronRight className="h-4 w-4" />
                         )}
                       </>
                     )}
@@ -189,8 +179,8 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                           key={subItem.path}
                           variant="ghost"
                           className={cn(
-                            "w-full justify-start",
-                            location.pathname === subItem.path ? "text-black" : "text-gray-300"
+                            "w-full justify-start text-white hover:bg-primary/80",
+                            location.pathname === subItem.path && "bg-accent text-accent-foreground hover:bg-accent/80"
                           )}
                           asChild
                         >
@@ -206,16 +196,15 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                 <Button
                   variant="ghost"
                   className={cn(
-                    "w-full justify-start",
-                    location.pathname === item.path ? "text-black" : "text-gray-300"
+                    "w-full justify-start text-white hover:bg-primary/80",
+                    location.pathname === item.path && "bg-accent text-accent-foreground hover:bg-accent/80"
                   )}
                   asChild
                 >
                   <Link to={item.path}>
                     <item.icon className={cn(
                       "h-5 w-5",
-                      isCollapsed ? "" : "mr-3",
-                      location.pathname === item.path ? "text-black" : "text-gray-300"
+                      isCollapsed ? "" : "mr-3"
                     )} />
                     {!isCollapsed && <span>{item.title}</span>}
                   </Link>

@@ -18,8 +18,8 @@ const Header: React.FC<HeaderProps> = ({
     logout
   } = useAuth();
 
-  return <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b px-4 sm:px-6 bg-gray-800">
-      <Button variant="ghost" size="icon" className="md:hidden text-white" onClick={toggleSidebar}>
+  return <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b px-4 sm:px-6 bg-primary">
+      <Button variant="ghost" size="icon" className="md:hidden text-white hover:bg-primary/80" onClick={toggleSidebar}>
         <Menu className="h-6 w-6" />
         <span className="sr-only">Basculer menu</span>
       </Button>
@@ -27,22 +27,22 @@ const Header: React.FC<HeaderProps> = ({
       <div className="flex-1" />
       
       <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" className="text-white">
+        <Button variant="ghost" size="icon" className="text-white hover:bg-primary/80">
           <Bell className="h-5 w-5" />
           <span className="sr-only">Notifications</span>
         </Button>
         
-        <Button variant="ghost" size="icon" className="text-white">
+        <Button variant="ghost" size="icon" className="text-white hover:bg-primary/80">
           <Mail className="h-5 w-5" />
           <span className="sr-only">Messages</span>
         </Button>
         
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="rounded-full">
+            <Button variant="ghost" size="icon" className="rounded-full hover:bg-primary/80">
               <Avatar className="h-8 w-8">
                 <AvatarImage src={user?.avatar} alt={user?.name} />
-                <AvatarFallback>{user?.name.charAt(0)}</AvatarFallback>
+                <AvatarFallback className="bg-accent text-accent-foreground">{user?.name.charAt(0)}</AvatarFallback>
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
