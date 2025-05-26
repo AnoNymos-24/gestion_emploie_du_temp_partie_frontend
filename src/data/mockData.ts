@@ -1,4 +1,3 @@
-
 import { v4 as uuidv4 } from 'uuid';
 import { 
   User, 
@@ -99,17 +98,48 @@ export const generateMockUsers = (count: number): User[] => {
 };
 
 // Generate mock articles
-export const generateMockArticles = (count: number): Article[] => {
-  return Array.from({ length: count }).map((_, index) => ({
-    id: uuidv4(),
-    title: `Article Title ${index + 1}`,
-    content: `This is the content for article ${index + 1}...`,
-    author: `Author ${index + 1}`,
-    createdAt: getRandomDate(new Date(2023, 0, 1), new Date()),
-    updatedAt: getRandomDate(new Date(2023, 0, 1), new Date()),
-    image: Math.random() > 0.5 ? `https://picsum.photos/seed/article${index}/800/450` : undefined,
-  }));
-};
+export const mockArticles: Article[] = [
+  {
+    id: '1',
+    title: 'Welcome to TIME University',
+    content: 'We are excited to welcome all our new students to TIME University. This academic year promises to be filled with exciting opportunities for learning and growth.',
+    author: 'Admin User',
+    createdAt: '2024-05-20',
+    updatedAt: '2024-05-20',
+    image: '/placeholder.svg',
+    category: 'information'
+  },
+  {
+    id: '2',
+    title: 'New Computer Science Lab Opens',
+    content: 'Our state-of-the-art computer science laboratory is now open for student use. The lab features the latest hardware and software for programming and development.',
+    author: 'Dr. Tech',
+    createdAt: '2024-05-19',
+    updatedAt: '2024-05-19',
+    image: '/placeholder.svg',
+    category: 'actualité'
+  },
+  {
+    id: '3',
+    title: 'Sports Day Registration',
+    content: 'Register now for our annual sports day! Various competitions and fun activities are planned for all students.',
+    author: 'Sports Coordinator',
+    createdAt: '2024-05-18',
+    updatedAt: '2024-05-18',
+    image: '/placeholder.svg',
+    category: 'activité extrascolaire'
+  },
+  {
+    id: '4',
+    title: 'Programming Club Meeting',
+    content: 'Join us for our weekly programming club meeting. We will be discussing latest trends in web development.',
+    author: 'Club President',
+    createdAt: '2024-05-17',
+    updatedAt: '2024-05-17',
+    image: '/placeholder.svg',
+    category: 'club de développement'
+  }
+];
 
 // Generate mock events
 export const generateMockEvents = (count: number): Event[] => {
@@ -265,7 +295,7 @@ export const mockAttendance = generateMockAttendance(100);
 export const mockPayments = generateMockPayments(50);
 export const mockGrades = generateMockGrades(100);
 export const mockMessages = generateMockMessages(30);
-export const mockArticles = generateMockArticles(15);
+export const mockArticles = mockArticles;
 export const mockLearningResources = generateMockLearningResources(30);
 export const mockAcademicPrograms = generateMockAcademicPrograms(8);
 export const mockPreEnrollmentApplications = generateMockPreEnrollmentApplications(20);
