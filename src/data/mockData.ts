@@ -1,3 +1,4 @@
+
 import { v4 as uuidv4 } from 'uuid';
 import { 
   User, 
@@ -97,8 +98,8 @@ export const generateMockUsers = (count: number): User[] => {
   });
 };
 
-// Generate mock articles
-export const mockArticles: Article[] = [
+// Mock articles data
+const mockArticlesData: Article[] = [
   {
     id: '1',
     title: 'Welcome to TIME University',
@@ -295,7 +296,7 @@ export const mockAttendance = generateMockAttendance(100);
 export const mockPayments = generateMockPayments(50);
 export const mockGrades = generateMockGrades(100);
 export const mockMessages = generateMockMessages(30);
-export const mockArticles = mockArticles;
+export const mockArticles = mockArticlesData;
 export const mockLearningResources = generateMockLearningResources(30);
 export const mockAcademicPrograms = generateMockAcademicPrograms(8);
 export const mockPreEnrollmentApplications = generateMockPreEnrollmentApplications(20);
