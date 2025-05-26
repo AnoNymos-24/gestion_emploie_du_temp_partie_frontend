@@ -1,4 +1,3 @@
-
 export type Role = 'admin' | 'teacher' | 'student' | 'parent';
 
 export interface User {
@@ -46,6 +45,13 @@ export interface Article {
   createdAt: string;
   updatedAt: string;
   image?: string;
+  category: string;
+}
+
+export interface ArticleCategory {
+  id: string;
+  name: string;
+  isDefault: boolean;
 }
 
 export interface LearningResource {
