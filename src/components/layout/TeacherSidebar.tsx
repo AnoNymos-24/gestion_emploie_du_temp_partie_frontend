@@ -16,8 +16,6 @@ import {
   BookOpen,
   BarChart3,
   Menu, 
-  ChevronDown, 
-  ChevronRight,
   X
 } from 'lucide-react';
 import { useAuth } from '../AuthContext';
@@ -26,7 +24,6 @@ interface SidebarItem {
   title: string;
   icon: React.ComponentType<{ className?: string }>;
   path: string;
-  submenu?: { title: string; path: string; }[];
 }
 
 const sidebarItems: SidebarItem[] = [
@@ -43,12 +40,7 @@ const sidebarItems: SidebarItem[] = [
   {
     title: 'Planification',
     icon: ClipboardList,
-    path: '/teacher/planning',
-    submenu: [
-      { title: 'Devoirs & TD', path: '/teacher/assignments' },
-      { title: 'Travaux Pratiques', path: '/teacher/practicals' },
-      { title: 'Rattrapages', path: '/teacher/makeup-exams' }
-    ]
+    path: '/teacher/planning'
   },
   {
     title: 'Messagerie',
@@ -96,14 +88,6 @@ interface TeacherSidebarProps {
 const TeacherSidebar: React.FC<TeacherSidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed }) => {
   const location = useLocation();
   const { user } = useAuth();
-  const [openSubmenus, setOpenSubmenus] = useState<Record<string, boolean>>({});
-
-  const toggleSubmenu = (title: string) => {
-    setOpenSubmenus(prev => ({
-      ...prev,
-      [title]: !prev[title]
-    }));
-  };
 
   if (!user) {
     return null;
@@ -165,67 +149,21 @@ const TeacherSidebar: React.FC<TeacherSidebarProps> = ({ isMobile, isCollapsed, 
         <ScrollArea className="flex-1">
           <div className="space-y-1 py-2 px-2">
             {sidebarItems.map((item) => (
-              <div key={item.title}>
-                {item.submenu ? (
-                  <>
-                    <Button
-                      variant="ghost"
-                      className={cn(
-                        "w-full justify-start text-blue-100 hover:bg-blue-700 hover:text-white text-sm md:text-base",
-                        location.pathname.startsWith(item.path) && "bg-blue-700 text-white"
-                      )}
-                      onClick={() => toggleSubmenu(item.title)}
-                    >
-                      <item.icon className="h-5 w-5 mr-3 flex-shrink-0" />
-                      {(!isCollapsed || isMobile) && (
-                        <>
-                          <span className="flex-1 text-left truncate">{item.title}</span>
-                          {openSubmenus[item.title] ? (
-                            <ChevronDown className="h-4 w-4 flex-shrink-0" />
-                          ) : (
-                            <ChevronRight className="h-4 w-4 flex-shrink-0" />
-                          )}
-                        </>
-                      )}
-                    </Button>
-                    {(!isCollapsed || isMobile) && openSubmenus[item.title] && (
-                      <div className="pl-6 space-y-1 mt-1">
-                        {item.submenu.map((subItem) => (
-                          <Button
-                            key={subItem.path}
-                            variant="ghost"
-                            className={cn(
-                              "w-full justify-start text-blue-200 hover:bg-blue-700 hover:text-white text-sm",
-                              location.pathname === subItem.path && "bg-blue-700 text-white"
-                            )}
-                            asChild
-                            onClick={() => isMobile && setIsCollapsed(true)}
-                          >
-                            <Link to={subItem.path}>
-                              <span className="truncate">{subItem.title}</span>
-                            </Link>
-                          </Button>
-                        ))}
-                      </div>
-                    )}
-                  </>
-                ) : (
-                  <Button
-                    variant="ghost"
-                    className={cn(
-                      "w-full justify-start text-blue-100 hover:bg-blue-700 hover:text-white text-sm md:text-base",
-                      location.pathname === item.path && "bg-blue-700 text-white"
-                    )}
-                    asChild
-                    onClick={() => isMobile && setIsCollapsed(true)}
-                  >
-                    <Link to={item.path}>
-                      <item.icon className="h-5 w-5 mr-3 flex-shrink-0" />
-                      {(!isCollapsed || isMobile) && <span className="truncate">{item.title}</span>}
-                    </Link>
-                  </Button>
+              <Button
+                key={item.title}
+                variant="ghost"
+                className={cn(
+                  "w-full justify-start text-blue-100 hover:bg-blue-700 hover:text-white text-sm md:text-base",
+                  location.pathname === item.path && "bg-blue-700 text-white"
                 )}
-              </div>
+                asChild
+                onClick={() => isMobile && setIsCollapsed(true)}
+              >
+                <Link to={item.path}>
+                  <item.icon className="h-5 w-5 mr-3 flex-shrink-0" />
+                  {(!isCollapsed || isMobile) && <span className="truncate">{item.title}</span>}
+                </Link>
+              </Button>
             ))}
           </div>
         </ScrollArea>

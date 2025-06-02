@@ -36,6 +36,11 @@ import NotFoundPage from './pages/NotFoundPage';
 import TeacherLoginPage from './pages/teacher/TeacherLoginPage';
 import TeacherDashboardPage from './pages/teacher/TeacherDashboardPage';
 import TeacherStudentsPage from './pages/teacher/TeacherStudentsPage';
+import TeacherPlanningPage from './pages/teacher/TeacherPlanningPage';
+import TeacherMessagesPage from './pages/teacher/TeacherMessagesPage';
+import TeacherResourcesPage from './pages/teacher/TeacherResourcesPage';
+import TeacherSchedulePage from './pages/teacher/TeacherSchedulePage';
+import TeacherAttendancePage from './pages/teacher/TeacherAttendancePage';
 
 // Import des pages étudiant
 import StudentLoginPage from './pages/StudentLoginPage';
@@ -61,6 +66,11 @@ function App() {
             <Route path="/teacher" element={<TeacherLayout />}>
               <Route path="dashboard" element={<TeacherDashboardPage />} />
               <Route path="students" element={<TeacherStudentsPage />} />
+              <Route path="planning" element={<TeacherPlanningPage />} />
+              <Route path="messages" element={<TeacherMessagesPage />} />
+              <Route path="resources" element={<TeacherResourcesPage />} />
+              <Route path="schedule" element={<TeacherSchedulePage />} />
+              <Route path="attendance" element={<TeacherAttendancePage />} />
             </Route>
             
             {/* Routes étudiant */}
