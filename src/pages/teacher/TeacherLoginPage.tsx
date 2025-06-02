@@ -40,10 +40,10 @@ const TeacherLoginPage: React.FC = () => {
     setIsLoading(true);
     
     try {
-      // Simulate teacher login (replace with actual API call)
-      setTimeout(() => {
+      const success = await login(values.email, values.password);
+      if (success) {
         navigate('/teacher/dashboard');
-      }, 1000);
+      }
     } catch (error) {
       console.error("Login error:", error);
       toast({

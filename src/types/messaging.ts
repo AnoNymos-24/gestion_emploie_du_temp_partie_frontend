@@ -1,56 +1,60 @@
 
-export type MessageType = 'internal' | 'email';
-export type MessageStatus = 'draft' | 'sent' | 'delivered' | 'read';
-export type RecipientType = 'student' | 'teacher' | 'parent' | 'admin';
-
-export interface InternalMessage {
+export interface Message {
   id: string;
-  type: 'internal';
   senderId: string;
   senderName: string;
-  senderRole: string;
-  recipientId: string;
-  recipientName: string;
-  recipientRole: string;
+  senderRole: 'admin' | 'teacher' | 'student' | 'parent';
+  recipientId?: string;
+  recipientName?: string;
+  recipientRole?: 'admin' | 'teacher' | 'student' | 'parent';
+  recipientType: 'individual' | 'class' | 'all_students' | 'all_teachers' | 'all_parents';
+  classId?: string;
+  className?: string;
   subject: string;
   content: string;
+  type: 'internal' | 'email';
   status: MessageStatus;
-  createdAt: string;
+  priority: 'low' | 'normal' | 'high' | 'urgent';
+  attachments?: MessageAttachment[];
+  sentAt: string;
   readAt?: string;
-  attachments?: string[];
+  deliveredAt?: string;
+  isRead: boolean;
+  parentMessageId?: string;
+  threadId?: string;
 }
 
-export interface EmailMessage {
+export type MessageStatus = 'draft' | 'sent' | 'delivered' | 'read' | 'failed';
+
+export interface MessageAttachment {
   id: string;
-  type: 'email';
-  senderEmail: string;
-  senderName: string;
-  recipientEmail: string;
-  recipientName: string;
-  subject: string;
-  content: string;
-  status: MessageStatus;
-  createdAt: string;
-  readAt?: string;
-  attachments?: string[];
+  name: string;
+  type: string;
+  size: number;
+  url: string;
 }
-
-export type MessageItem = InternalMessage | EmailMessage;
 
 export interface MessageThread {
   id: string;
   subject: string;
-  participants: string[];
-  lastMessage: MessageItem;
-  messageCount: number;
+  participants: MessageParticipant[];
+  lastMessage: Message;
   unreadCount: number;
+  createdAt: string;
+  updatedAt: string;
 }
 
-export interface ComposeMessage {
-  recipientType: RecipientType;
-  recipientIds: string[];
-  subject: string;
-  content: string;
-  sendAsEmail: boolean;
-  attachments: File[];
+export interface MessageParticipant {
+  id: string;
+  name: string;
+  role: 'admin' | 'teacher' | 'student' | 'parent';
+  avatar?: string;
+}
+
+export interface MessageStats {
+  totalSent: number;
+  totalReceived: number;
+  unreadCount: number;
+  todaySent: number;
+  todayReceived: number;
 }
