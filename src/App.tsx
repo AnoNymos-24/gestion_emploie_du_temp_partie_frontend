@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -6,12 +7,15 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./components/AuthContext";
 import Layout from "./components/layout/Layout";
 import StudentLayout from "./components/layout/StudentLayout";
+import TeacherLayout from "./components/layout/TeacherLayout";
 import LoginPage from "./pages/LoginPage";
 import StudentLoginPage from "./pages/StudentLoginPage";
+import TeacherLoginPage from "./pages/teacher/TeacherLoginPage";
 import DashboardPage from "./pages/DashboardPage";
 import StudentDashboardPage from "./pages/student/StudentDashboardPage";
 import StudentProfilePage from "./pages/student/StudentProfilePage";
 import StudentTimetablePage from "./pages/student/StudentTimetablePage";
+import TeacherDashboardPage from "./pages/teacher/TeacherDashboardPage";
 import AcademicProgramsPage from "./pages/AcademicProgramsPage";
 import LearningResourcesPage from "./pages/LearningResourcesPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -49,6 +53,23 @@ const App = () => (
             {/* Auth routes */}
             <Route path="/login" element={<LoginPage />} />
             <Route path="/student/login" element={<StudentLoginPage />} />
+            <Route path="/teacher/login" element={<TeacherLoginPage />} />
+            
+            {/* Teacher routes */}
+            <Route element={<TeacherLayout />}>
+              <Route path="/teacher/dashboard" element={<TeacherDashboardPage />} />
+              <Route path="/teacher/students" element={<div className="p-4"><h1 className="text-2xl font-bold">Mes Étudiants</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+              <Route path="/teacher/assignments" element={<div className="p-4"><h1 className="text-2xl font-bold">Devoirs & TD</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+              <Route path="/teacher/practicals" element={<div className="p-4"><h1 className="text-2xl font-bold">Travaux Pratiques</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+              <Route path="/teacher/makeup-exams" element={<div className="p-4"><h1 className="text-2xl font-bold">Rattrapages</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+              <Route path="/teacher/messages" element={<div className="p-4"><h1 className="text-2xl font-bold">Messagerie</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+              <Route path="/teacher/resources" element={<div className="p-4"><h1 className="text-2xl font-bold">Ressources</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+              <Route path="/teacher/schedule" element={<div className="p-4"><h1 className="text-2xl font-bold">Emploi du Temps</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+              <Route path="/teacher/attendance" element={<div className="p-4"><h1 className="text-2xl font-bold">Présences</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+              <Route path="/teacher/grades" element={<div className="p-4"><h1 className="text-2xl font-bold">Notes</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+              <Route path="/teacher/curriculum" element={<div className="p-4"><h1 className="text-2xl font-bold">Programme</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+              <Route path="/teacher/statistics" element={<div className="p-4"><h1 className="text-2xl font-bold">Statistiques</h1><p className="mt-2">Cette page est en cours de développement.</p></div>} />
+            </Route>
             
             {/* Student routes */}
             <Route element={<StudentLayout />}>
