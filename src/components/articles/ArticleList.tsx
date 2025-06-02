@@ -2,6 +2,7 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { Edit, Trash2 } from 'lucide-react';
@@ -17,20 +18,23 @@ const mockArticles = [
     title: "Introduction à l'Université TIME",
     content: "TIME University est une institution d'enseignement supérieur...",
     date: new Date(),
-    imageUrl: "/placeholder.svg"
+    imageUrl: "/placeholder.svg",
+    category: "Information"
   },
   {
     id: '2',
     title: "Nouveaux Programmes 2024",
     content: "Découvrez nos nouveaux programmes pour l'année académique...",
     date: new Date(),
-    imageUrl: "/placeholder.svg"
+    imageUrl: "/placeholder.svg",
+    category: "Actualité"
   }
 ];
 
 export const ArticleList: React.FC<ArticleListProps> = ({ searchQuery }) => {
   const filteredArticles = mockArticles.filter(article =>
-    article.title.toLowerCase().includes(searchQuery.toLowerCase())
+    article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    article.category.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
@@ -39,7 +43,10 @@ export const ArticleList: React.FC<ArticleListProps> = ({ searchQuery }) => {
         <Card key={article.id} className="overflow-hidden transition-all hover:shadow-lg">
           <CardHeader className="space-y-4">
             <div className="flex justify-between items-start">
-              <CardTitle className="text-xl font-semibold">{article.title}</CardTitle>
+              <div className="space-y-2">
+                <CardTitle className="text-xl font-semibold">{article.title}</CardTitle>
+                <Badge variant="secondary">{article.category}</Badge>
+              </div>
               <div className="flex gap-2">
                 <Button variant="ghost" size="icon">
                   <Edit className="h-4 w-4" />

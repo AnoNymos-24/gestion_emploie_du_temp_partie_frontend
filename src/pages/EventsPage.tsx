@@ -55,20 +55,33 @@ const EventsPage: React.FC = () => {
     // Load events and remove expired ones
     const currentDate = new Date();
     const filteredEvents = mockEvents.filter(event => new Date(event.endDate) >= currentDate);
-    setEvents(filteredEvents);
+    
+    // S'assurer que tous les événements nécessitant une inscription ont un lien valide
+    const eventsWithLinks = filteredEvents.map(event => {
+      if (event.requiresRegistration && (!event.registrationLink || event.registrationLink === '')) {
+        return {
+          ...event,
+          registrationLink: `/register/${event.id}`
+        };
+      }
+      return event;
+    });
+    
+    setEvents(eventsWithLinks);
     setClassesFilieres(mockClasseFilieres);
   }, []);
 
   const handleCreateEvent = (event: Omit<Event, 'id'>) => {
+    const newId = `event-${Date.now()}`;
     const newEvent: Event = {
       ...event,
-      id: `event-${Date.now()}`,
+      id: newId,
       registrations: 0
     };
     
-    // Add registration link if event requires registration
+    // Ajouter un lien d'inscription si l'événement nécessite une inscription
     if (newEvent.requiresRegistration) {
-      newEvent.registrationLink = `/register/${newEvent.id}`;
+      newEvent.registrationLink = `/register/${newId}`;
     }
     
     setEvents(prev => [...prev, newEvent]);
@@ -80,8 +93,8 @@ const EventsPage: React.FC = () => {
   };
 
   const handleEditEvent = (updatedEvent: Event) => {
-    // Ensure registration link is set if event requires registration
-    if (updatedEvent.requiresRegistration && !updatedEvent.registrationLink) {
+    // S'assurer que le lien d'inscription est défini si l'événement nécessite une inscription
+    if (updatedEvent.requiresRegistration && (!updatedEvent.registrationLink || updatedEvent.registrationLink === '')) {
       updatedEvent.registrationLink = `/register/${updatedEvent.id}`;
     } else if (!updatedEvent.requiresRegistration) {
       updatedEvent.registrationLink = undefined;
@@ -194,19 +207,21 @@ const EventsPage: React.FC = () => {
           return <span className="text-muted-foreground">Non applicable</span>;
         }
         
+        // S'assurer qu'un lien est toujours disponible pour les événements nécessitant une inscription
+        const registrationLink = item.registrationLink || `/register/${item.id}`;
+        
         return (
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
               size="sm"
-              onClick={() => handleCopyRegistrationLink(item.registrationLink || "")}
-              disabled={!item.registrationLink}
+              onClick={() => handleCopyRegistrationLink(registrationLink)}
             >
               <Link className="h-4 w-4 mr-1" />
               Copier le lien
             </Button>
             <a
-              href={item.registrationLink}
+              href={registrationLink}
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary underline hover:text-primary/80"

@@ -1,3 +1,6 @@
-import { useToast, toast } from "@/hooks/use-toast";
 
-export { useToast, toast };
+// This file re-exports the toast from the hooks directory
+import { useToast as useToastHook, toast as toastHook } from "@/hooks/use-toast";
+
+export const useToast = useToastHook;
+export const toast = toastHook;

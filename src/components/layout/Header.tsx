@@ -3,25 +3,23 @@ import React from 'react';
 import { Bell, Mail, User, LogOut, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useAuth } from '../AuthContext';
 
 interface HeaderProps {
   toggleSidebar: () => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
-  const { user, logout } = useAuth();
+const Header: React.FC<HeaderProps> = ({
+  toggleSidebar
+}) => {
+  const {
+    user,
+    logout
+  } = useAuth();
 
-  return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background px-4 sm:px-6">
-      <Button variant="ghost" size="icon" className="md:hidden" onClick={toggleSidebar}>
+  return <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b px-4 sm:px-6 bg-gray-800">
+      <Button variant="ghost" size="icon" className="md:hidden text-white" onClick={toggleSidebar}>
         <Menu className="h-6 w-6" />
         <span className="sr-only">Basculer menu</span>
       </Button>
@@ -29,12 +27,12 @@ const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
       <div className="flex-1" />
       
       <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon">
+        <Button variant="ghost" size="icon" className="text-white">
           <Bell className="h-5 w-5" />
           <span className="sr-only">Notifications</span>
         </Button>
         
-        <Button variant="ghost" size="icon">
+        <Button variant="ghost" size="icon" className="text-white">
           <Mail className="h-5 w-5" />
           <span className="sr-only">Messages</span>
         </Button>
@@ -61,8 +59,7 @@ const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-    </header>
-  );
+    </header>;
 };
 
 export default Header;
