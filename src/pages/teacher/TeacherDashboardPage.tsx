@@ -97,30 +97,30 @@ const TeacherDashboardPage: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6 max-w-7xl mx-auto">
       {/* Welcome Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-800 rounded-lg p-6 text-white">
-        <h1 className="text-2xl font-bold mb-2">Bienvenue, Professeur Martin</h1>
-        <p className="text-blue-100">Voici un aperçu de votre journée d'enseignement</p>
+      <div className="bg-gradient-to-r from-blue-600 to-blue-800 rounded-lg p-4 md:p-6 text-white">
+        <h1 className="text-xl md:text-2xl font-bold mb-2">Bienvenue, Professeur Martin</h1>
+        <p className="text-blue-100 text-sm md:text-base">Voici un aperçu de votre journée d'enseignement</p>
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
         {stats.map((stat, index) => (
           <Card key={index} className="hover:shadow-lg transition-shadow">
-            <CardContent className="p-6">
+            <CardContent className="p-3 md:p-6">
               <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-muted-foreground">
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs md:text-sm font-medium text-muted-foreground truncate">
                     {stat.title}
                   </p>
-                  <p className="text-2xl font-bold">{stat.value}</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-lg md:text-2xl font-bold">{stat.value}</p>
+                  <p className="text-xs text-muted-foreground truncate">
                     {stat.subtitle}
                   </p>
                 </div>
-                <div className={`p-3 rounded-full ${stat.color}`}>
-                  <stat.icon className="h-6 w-6 text-white" />
+                <div className={`p-2 md:p-3 rounded-full ${stat.color} flex-shrink-0`}>
+                  <stat.icon className="h-4 w-4 md:h-6 md:w-6 text-white" />
                 </div>
               </div>
             </CardContent>
@@ -128,37 +128,35 @@ const TeacherDashboardPage: React.FC = () => {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 md:gap-6">
         {/* Upcoming Classes */}
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Calendar className="h-5 w-5 text-blue-600" />
+          <CardHeader className="pb-2 md:pb-4">
+            <CardTitle className="flex items-center gap-2 text-base md:text-lg">
+              <Calendar className="h-4 w-4 md:h-5 md:w-5 text-blue-600" />
               Prochains Cours
             </CardTitle>
-            <CardDescription>
+            <CardDescription className="text-sm">
               Vos cours programmés pour les prochains jours
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {upcomingClasses.map((course, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
-                  <div className="flex-1">
-                    <h4 className="font-medium text-sm">{course.subject}</h4>
-                    <p className="text-xs text-muted-foreground">{course.class}</p>
-                    <p className="text-xs text-blue-600">{course.room}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-sm font-medium">{course.time}</p>
-                    <Badge variant="outline" className="text-xs">
-                      {course.date}
-                    </Badge>
-                  </div>
+          <CardContent className="space-y-3 md:space-y-4">
+            {upcomingClasses.map((course, index) => (
+              <div key={index} className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+                <div className="flex-1 min-w-0">
+                  <h4 className="font-medium text-sm truncate">{course.subject}</h4>
+                  <p className="text-xs text-muted-foreground truncate">{course.class}</p>
+                  <p className="text-xs text-blue-600 truncate">{course.room}</p>
                 </div>
-              ))}
-            </div>
-            <Button className="w-full mt-4 bg-blue-600 hover:bg-blue-700">
+                <div className="text-right flex-shrink-0 ml-2">
+                  <p className="text-xs md:text-sm font-medium">{course.time}</p>
+                  <Badge variant="outline" className="text-xs">
+                    {course.date}
+                  </Badge>
+                </div>
+              </div>
+            ))}
+            <Button className="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-sm">
               Voir tout l'emploi du temps
             </Button>
           </CardContent>
@@ -166,41 +164,39 @@ const TeacherDashboardPage: React.FC = () => {
 
         {/* Recent Activities */}
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-orange-500" />
+          <CardHeader className="pb-2 md:pb-4">
+            <CardTitle className="flex items-center gap-2 text-base md:text-lg">
+              <TrendingUp className="h-4 w-4 md:h-5 md:w-5 text-orange-500" />
               Activités Récentes
             </CardTitle>
-            <CardDescription>
+            <CardDescription className="text-sm">
               Vos dernières actions pédagogiques
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {recentActivities.map((activity, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-1">
-                      <Badge 
-                        variant={activity.status === 'new' ? 'default' : 'secondary'}
-                        className={`text-xs ${
-                          activity.status === 'new' ? 'bg-orange-500' : 
-                          activity.status === 'pending' ? 'bg-yellow-500' : 'bg-green-500'
-                        }`}
-                      >
-                        {activity.type}
-                      </Badge>
-                    </div>
-                    <h4 className="font-medium text-sm">{activity.title}</h4>
-                    <p className="text-xs text-muted-foreground">{activity.class}</p>
+          <CardContent className="space-y-3 md:space-y-4">
+            {recentActivities.map((activity, index) => (
+              <div key={index} className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Badge 
+                      variant={activity.status === 'new' ? 'default' : 'secondary'}
+                      className={`text-xs ${
+                        activity.status === 'new' ? 'bg-orange-500' : 
+                        activity.status === 'pending' ? 'bg-yellow-500' : 'bg-green-500'
+                      }`}
+                    >
+                      {activity.type}
+                    </Badge>
                   </div>
-                  <div className="text-right">
-                    <p className="text-xs text-muted-foreground">{activity.time}</p>
-                  </div>
+                  <h4 className="font-medium text-sm truncate">{activity.title}</h4>
+                  <p className="text-xs text-muted-foreground truncate">{activity.class}</p>
                 </div>
-              ))}
-            </div>
-            <Button variant="outline" className="w-full mt-4">
+                <div className="text-right flex-shrink-0 ml-2">
+                  <p className="text-xs text-muted-foreground">{activity.time}</p>
+                </div>
+              </div>
+            ))}
+            <Button variant="outline" className="w-full mt-4 text-sm">
               Voir toutes les activités
             </Button>
           </CardContent>
@@ -209,63 +205,63 @@ const TeacherDashboardPage: React.FC = () => {
 
       {/* Quick Actions */}
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <ClipboardList className="h-5 w-5 text-blue-600" />
+        <CardHeader className="pb-2 md:pb-4">
+          <CardTitle className="flex items-center gap-2 text-base md:text-lg">
+            <ClipboardList className="h-4 w-4 md:h-5 md:w-5 text-blue-600" />
             Actions Rapides
           </CardTitle>
-          <CardDescription>
+          <CardDescription className="text-sm">
             Accès direct aux fonctionnalités principales
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <Button className="h-20 flex flex-col gap-2 bg-blue-600 hover:bg-blue-700">
-              <ClipboardList className="h-6 w-6" />
-              <span className="text-xs">Créer un Devoir</span>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+            <Button className="h-16 md:h-20 flex flex-col gap-1 md:gap-2 bg-blue-600 hover:bg-blue-700 text-xs md:text-sm">
+              <ClipboardList className="h-4 w-4 md:h-6 md:w-6" />
+              <span>Créer un Devoir</span>
             </Button>
-            <Button className="h-20 flex flex-col gap-2 bg-orange-500 hover:bg-orange-600">
-              <UserCheck className="h-6 w-6" />
-              <span className="text-xs">Prendre Présence</span>
+            <Button className="h-16 md:h-20 flex flex-col gap-1 md:gap-2 bg-orange-500 hover:bg-orange-600 text-xs md:text-sm">
+              <UserCheck className="h-4 w-4 md:h-6 md:w-6" />
+              <span>Prendre Présence</span>
             </Button>
-            <Button className="h-20 flex flex-col gap-2 bg-blue-700 hover:bg-blue-800">
-              <GraduationCap className="h-6 w-6" />
-              <span className="text-xs">Saisir Notes</span>
+            <Button className="h-16 md:h-20 flex flex-col gap-1 md:gap-2 bg-blue-700 hover:bg-blue-800 text-xs md:text-sm">
+              <GraduationCap className="h-4 w-4 md:h-6 md:w-6" />
+              <span>Saisir Notes</span>
             </Button>
-            <Button className="h-20 flex flex-col gap-2 bg-orange-600 hover:bg-orange-700">
-              <MessageSquare className="h-6 w-6" />
-              <span className="text-xs">Envoyer Message</span>
+            <Button className="h-16 md:h-20 flex flex-col gap-1 md:gap-2 bg-orange-600 hover:bg-orange-700 text-xs md:text-sm">
+              <MessageSquare className="h-4 w-4 md:h-6 md:w-6" />
+              <span>Envoyer Message</span>
             </Button>
           </div>
         </CardContent>
       </Card>
 
       {/* Progress Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
         <Card>
-          <CardHeader>
-            <CardTitle>Progression Cours</CardTitle>
-            <CardDescription>Avancement du programme par matière</CardDescription>
+          <CardHeader className="pb-2 md:pb-4">
+            <CardTitle className="text-base md:text-lg">Progression Cours</CardTitle>
+            <CardDescription className="text-sm">Avancement du programme par matière</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-3 md:space-y-4">
             <div>
               <div className="flex justify-between text-sm mb-2">
-                <span>Mathématiques L2</span>
-                <span>75%</span>
+                <span className="truncate">Mathématiques L2</span>
+                <span className="flex-shrink-0 ml-2">75%</span>
               </div>
               <Progress value={75} className="h-2" />
             </div>
             <div>
               <div className="flex justify-between text-sm mb-2">
-                <span>Programmation L3</span>
-                <span>60%</span>
+                <span className="truncate">Programmation L3</span>
+                <span className="flex-shrink-0 ml-2">60%</span>
               </div>
               <Progress value={60} className="h-2" />
             </div>
             <div>
               <div className="flex justify-between text-sm mb-2">
-                <span>Physique L1</span>
-                <span>85%</span>
+                <span className="truncate">Physique L1</span>
+                <span className="flex-shrink-0 ml-2">85%</span>
               </div>
               <Progress value={85} className="h-2" />
             </div>
@@ -273,13 +269,13 @@ const TeacherDashboardPage: React.FC = () => {
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle>Heures d'Enseignement</CardTitle>
-            <CardDescription>Suivi des heures cette semaine</CardDescription>
+          <CardHeader className="pb-2 md:pb-4">
+            <CardTitle className="text-base md:text-lg">Heures d'Enseignement</CardTitle>
+            <CardDescription className="text-sm">Suivi des heures cette semaine</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-center space-y-4">
-              <div className="text-3xl font-bold text-blue-600">18h</div>
+            <div className="text-center space-y-3 md:space-y-4">
+              <div className="text-2xl md:text-3xl font-bold text-blue-600">18h</div>
               <div className="text-sm text-muted-foreground">sur 20h prévues</div>
               <Progress value={90} className="h-3" />
               <div className="text-xs text-muted-foreground">

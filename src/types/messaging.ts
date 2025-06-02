@@ -58,3 +58,27 @@ export interface MessageStats {
   todaySent: number;
   todayReceived: number;
 }
+
+export interface MessageItem {
+  id: string;
+  sender: string;
+  subject: string;
+  preview: string;
+  timestamp: string;
+  isRead: boolean;
+  priority: 'low' | 'normal' | 'high' | 'urgent';
+  type: 'internal' | 'email';
+}
+
+export type RecipientType = 'individual' | 'class' | 'all_students' | 'all_teachers' | 'all_parents';
+
+export interface ComposeMessage {
+  recipientType: RecipientType;
+  recipientId?: string;
+  classId?: string;
+  subject: string;
+  content: string;
+  priority: 'low' | 'normal' | 'high' | 'urgent';
+  type: 'internal' | 'email';
+  attachments?: File[];
+}
