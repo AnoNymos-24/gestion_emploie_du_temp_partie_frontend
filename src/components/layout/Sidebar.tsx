@@ -1,108 +1,104 @@
+
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { LayoutDashboard, BookOpen, Users, FileText, MessageSquare, Calendar, Share2, CalendarDays, Settings, CreditCard, GraduationCap, FolderOpen, UserCheck, Menu, ChevronDown, ChevronRight, ClipboardList } from 'lucide-react';
+import { 
+  LayoutDashboard, 
+  BookOpen, 
+  Users, 
+  FileText, 
+  MessageSquare, 
+  Calendar, 
+  Share2, 
+  CalendarDays, 
+  Settings, 
+  CreditCard, 
+  GraduationCap, 
+  FolderOpen, 
+  UserCheck,
+  Menu,
+  ChevronDown,
+  ChevronRight
+} from 'lucide-react';
 import { useAuth } from '../AuthContext';
 import { SidebarItem } from '@/types';
 
 const sidebarItems: SidebarItem[] = [
-  {
-    title: 'Tableau de Bord',
-    icon: LayoutDashboard,
-    path: '/dashboard'
+  { 
+    title: 'Tableau de Bord', 
+    icon: LayoutDashboard, 
+    path: '/dashboard' 
   },
-  {
-    title: 'Programmes Académiques',
-    icon: BookOpen,
+  { 
+    title: 'Programmes Académiques', 
+    icon: BookOpen, 
     path: '/academic-programs',
     submenu: [
-      {
-        title: 'Programmes',
-        path: '/academic-programs'
-      },
-      {
-        title: 'Ressources Pédagogiques',
-        path: '/learning-resources'
-      }
+      { title: 'Programmes', path: '/academic-programs' },
+      { title: 'Ressources Pédagogiques', path: '/learning-resources' },
     ]
   },
-  {
-    title: 'Utilisateurs',
-    icon: Users,
-    path: '/users',
-    submenu: [
-      {
-        title: 'Gestion des Utilisateurs',
-        path: '/users'
-      },
-      {
-        title: 'Revue des Candidatures',
-        path: '/applications-review'
-      }
-    ]
+  { 
+    title: 'Utilisateurs', 
+    icon: Users, 
+    path: '/users' 
   },
-  {
-    title: 'Articles',
-    icon: FileText,
-    path: '/articles'
+  { 
+    title: 'Articles', 
+    icon: FileText, 
+    path: '/articles' 
   },
-  {
-    title: 'Messages',
-    icon: MessageSquare,
-    path: '/messages'
+  { 
+    title: 'Messages', 
+    icon: MessageSquare, 
+    path: '/messages' 
   },
-  {
-    title: 'Emplois du Temps',
-    icon: Calendar,
-    path: '/timetables'
+  { 
+    title: 'Emplois du Temps', 
+    icon: Calendar, 
+    path: '/timetables' 
   },
-  {
-    title: 'Réseaux Sociaux',
-    icon: Share2,
-    path: '/social-media'
+  { 
+    title: 'Réseaux Sociaux', 
+    icon: Share2, 
+    path: '/social-media' 
   },
-  {
-    title: 'Événements',
-    icon: CalendarDays,
-    path: '/events'
+  { 
+    title: 'Événements', 
+    icon: CalendarDays, 
+    path: '/events' 
   },
-  {
-    title: 'Contenu du Site',
-    icon: Settings,
+  { 
+    title: 'Contenu du Site', 
+    icon: Settings, 
     path: '/website-content',
     submenu: [
-      {
-        title: 'Classes Filières',
-        path: '/website-content/classes'
-      },
-      {
-        title: 'Configuration',
-        path: '/website-content'
-      }
+      { title: 'Classes Filières', path: '/website-content/classes' },
+      { title: 'Configuration', path: '/website-content' }
     ]
   },
-  {
-    title: 'Paiements',
-    icon: CreditCard,
-    path: '/payments'
+  { 
+    title: 'Paiements', 
+    icon: CreditCard, 
+    path: '/payments' 
   },
-  {
-    title: 'Notes',
-    icon: GraduationCap,
-    path: '/grades'
+  { 
+    title: 'Notes', 
+    icon: GraduationCap, 
+    path: '/grades' 
   },
-  {
-    title: 'Fichiers',
-    icon: FolderOpen,
-    path: '/files'
+  { 
+    title: 'Fichiers', 
+    icon: FolderOpen, 
+    path: '/files' 
   },
-  {
-    title: 'Présence',
-    icon: UserCheck,
-    path: '/attendance'
-  }
+  { 
+    title: 'Présence', 
+    icon: UserCheck, 
+    path: '/attendance' 
+  },
 ];
 
 interface SidebarProps {
@@ -111,7 +107,11 @@ interface SidebarProps {
   setIsCollapsed: (value: boolean) => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed }) => {
+const Sidebar: React.FC<SidebarProps> = ({ 
+  isMobile,
+  isCollapsed, 
+  setIsCollapsed 
+}) => {
   const location = useLocation();
   const { user } = useAuth();
   const [openSubmenus, setOpenSubmenus] = useState<Record<string, boolean>>({});
@@ -128,26 +128,28 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
   }
 
   return (
-    <div className={cn(
-      "fixed inset-y-0 left-0 z-50 flex flex-col bg-white border-r shadow-sm transition-all duration-300",
-      isCollapsed ? "w-[80px]" : "w-[250px]",
-      isMobile && isCollapsed && "hidden"
-    )}>
-      <div className="flex h-16 items-center border-b px-4 bg-primary">
-        <Button
-          variant="ghost"
+    <div
+      className={cn(
+        "fixed inset-y-0 left-0 z-50 flex flex-col bg-white border-r shadow-sm transition-all duration-300",
+        isCollapsed ? "w-[80px]" : "w-[250px]",
+        isMobile && isCollapsed && "hidden"
+      )}
+    >
+      <div className="flex h-16 items-center border-b px-4">
+        <Button 
+          variant="ghost" 
+          className="mr-2 px-2"
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="mr-2 px-2 text-white hover:bg-primary/80"
         >
           <Menu className="h-5 w-5" />
         </Button>
         {!isCollapsed && (
-          <h1 className="text-xl font-semibold text-white">TIME UNIVERSITY</h1>
+          <h1 className="text-xl font-semibold">TIME UNIVERSITY</h1>
         )}
       </div>
-
+      
       <ScrollArea className="flex-1">
-        <div className="space-y-1 py-2 bg-primary px-[3px]">
+        <div className="space-y-1 py-2 px-3">
           {sidebarItems.map((item) => (
             <div key={item.title}>
               {item.submenu ? (
@@ -155,8 +157,8 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                   <Button
                     variant="ghost"
                     className={cn(
-                      "w-full justify-start text-white hover:bg-primary/80",
-                      location.pathname.startsWith(item.path) && "bg-accent text-accent-foreground hover:bg-accent/80"
+                      "w-full justify-start",
+                      location.pathname.startsWith(item.path) && "bg-muted"
                     )}
                     onClick={() => toggleSubmenu(item.title)}
                   >
@@ -179,14 +181,12 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                           key={subItem.path}
                           variant="ghost"
                           className={cn(
-                            "w-full justify-start text-white hover:bg-primary/80",
-                            location.pathname === subItem.path && "bg-accent text-accent-foreground hover:bg-accent/80"
+                            "w-full justify-start",
+                            location.pathname === subItem.path && "bg-muted"
                           )}
                           asChild
                         >
-                          <Link to={subItem.path}>
-                            {subItem.title}
-                          </Link>
+                          <Link to={subItem.path}>{subItem.title}</Link>
                         </Button>
                       ))}
                     </div>
@@ -196,16 +196,13 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                 <Button
                   variant="ghost"
                   className={cn(
-                    "w-full justify-start text-white hover:bg-primary/80",
-                    location.pathname === item.path && "bg-accent text-accent-foreground hover:bg-accent/80"
+                    "w-full justify-start",
+                    location.pathname === item.path && "bg-muted"
                   )}
                   asChild
                 >
                   <Link to={item.path}>
-                    <item.icon className={cn(
-                      "h-5 w-5",
-                      isCollapsed ? "" : "mr-3"
-                    )} />
+                    <item.icon className={cn("h-5 w-5", isCollapsed ? "" : "mr-3")} />
                     {!isCollapsed && <span>{item.title}</span>}
                   </Link>
                 </Button>

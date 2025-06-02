@@ -17,11 +17,11 @@ function Calendar({
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
-      className={cn("p-3 bg-white rounded-lg pointer-events-auto", className)} // Ajout de pointer-events-auto
+      className={cn("p-3 bg-white rounded-lg", className)} // Added white background and rounded corners
       classNames={{
         ...classNames,
-        month: cn("space-y-4 bg-white", classNames?.month),
-        table: "w-full border-collapse space-y-1 bg-white",
+        month: cn("space-y-4 bg-white", classNames?.month), // Ensure month has white background
+        table: "w-full border-collapse space-y-1 bg-white", // White background for table
         day: cn(
           buttonVariants({ variant: "ghost" }),
           "h-9 w-9 p-0 font-normal aria-selected:opacity-100 hover:bg-accent hover:text-accent-foreground"

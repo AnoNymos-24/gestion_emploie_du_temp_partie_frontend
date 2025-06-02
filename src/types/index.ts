@@ -1,3 +1,4 @@
+
 export type Role = 'admin' | 'teacher' | 'student' | 'parent';
 
 export interface User {
@@ -7,34 +8,6 @@ export interface User {
   role: Role;
   avatar?: string;
   createdAt: string;
-  firstName: string;
-  lastName: string;
-  phone: string;
-  address: string;
-  nationality: string;
-  isBlocked?: boolean;
-  
-  // Fields specific to student
-  dateOfBirth?: string;
-  desiredLevel?: EducationLevel;
-  classe?: string;
-  cycle?: CycleType;
-  filiere?: string;
-  studentCode?: string;
-  documents?: {
-    diploma?: string;
-    transcripts?: string[];
-    identityDocument?: string;
-    registrationForm?: string;
-  };
-  
-  // Fields specific to parent
-  relationshipType?: 'Père' | 'Mère' | 'Tuteur' | 'Autre';
-  childrenIds?: string[];
-  
-  // Fields specific to teacher
-  taughtSubjects?: string[];
-  assignedClasses?: string[];
 }
 
 export interface Article {
@@ -45,13 +18,6 @@ export interface Article {
   createdAt: string;
   updatedAt: string;
   image?: string;
-  category: string;
-}
-
-export interface ArticleCategory {
-  id: string;
-  name: string;
-  isDefault: boolean;
 }
 
 export interface LearningResource {
@@ -174,40 +140,3 @@ export interface ClasseFiliere {
 }
 
 export type WeekDay = 'Lundi' | 'Mardi' | 'Mercredi' | 'Jeudi' | 'Vendredi' | 'Samedi' | 'Dimanche';
-
-export type ApplicationStatus = 'pending' | 'approved' | 'rejected';
-export type EducationLevel = 'Licence' | 'Master' | 'Ingénierie' | 'Doctorat';
-export type CycleType = 'Licence' | 'Master' | 'Prépas' | 'Ingénierie' | 'Doctorat';
-export type PaymentMethod = 'credit_card' | 'paypal' | 'bank_transfer';
-
-export interface PreEnrollmentApplication {
-  id: string;
-  firstName: string;
-  lastName: string;
-  dateOfBirth: string;
-  placeOfBirth: string;
-  nationality: string;
-  email: string;
-  phone: string;
-  address: string;
-  desiredLevel: EducationLevel;
-  desiredProgram: string;
-  documents: {
-    diploma: string;
-    transcripts: string[];
-    identityDocument: string;
-    applicationForm: string;
-    paymentProof?: string;
-  };
-  paymentMethod?: PaymentMethod;
-  paymentStatus: 'pending' | 'completed';
-  applicationStatus: ApplicationStatus;
-  submittedAt: string;
-  reviewedAt?: string;
-  completedStep: 1 | 2 | 3;
-}
-
-export interface UserFilterOptions {
-  role: Role | 'all';
-  searchQuery: string;
-}

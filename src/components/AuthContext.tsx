@@ -1,6 +1,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User } from '../types';
+import { mockUsers } from '../data/mockData';
 import { useToast } from '@/components/ui/use-toast';
 
 interface AuthContextProps {
@@ -11,19 +12,6 @@ interface AuthContextProps {
 }
 
 const AuthContext = createContext<AuthContextProps | undefined>(undefined);
-
-const adminUser: User = {
-  id: 'admin-1',
-  name: 'Admin Principal',
-  firstName: 'Admin',
-  lastName: 'Principal',
-  email: 'admin@learnverse.com',
-  role: 'admin',
-  phone: '+33 1 23 45 67 89',
-  address: 'Paris, France',
-  nationality: 'Française',
-  createdAt: new Date().toISOString(),
-};
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
@@ -40,38 +28,38 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const login = async (email: string, password: string): Promise<boolean> => {
+    // In a real app, this would make an API call
     try {
+      // Simulate API delay
       await new Promise(resolve => setTimeout(resolve, 1000));
       
-      console.log(`Login attempt: ${email}`);
-      // Check if it's the admin account
-      if (email === adminUser.email) {
-        console.log("Admin login successful");
-        setUser(adminUser);
+      // For demo purposes, just check if the email exists in our mock data
+      // and use any password (in a real app, you'd verify against a hashed password)
+      const foundUser = mockUsers.find(u => u.email === email);
+      
+      if (foundUser) {
+        setUser(foundUser);
         setIsAuthenticated(true);
-        localStorage.setItem('user', JSON.stringify(adminUser));
+        localStorage.setItem('user', JSON.stringify(foundUser));
         
         toast({
-          title: "Connexion réussie",
-          description: `Bienvenue, ${adminUser.firstName}!`,
+          title: "Login successful",
+          description: `Welcome back, ${foundUser.name}!`,
         });
         
         return true;
+      } else {
+        toast({
+          title: "Login failed",
+          description: "Invalid email or password",
+          variant: "destructive"
+        });
+        return false;
       }
-      
-      console.log("Login failed: Invalid credentials");
-      toast({
-        title: "Échec de la connexion",
-        description: "Email ou mot de passe incorrect",
-        variant: "destructive"
-      });
-      return false;
-      
     } catch (error) {
-      console.error("Login error:", error);
       toast({
-        title: "Erreur de connexion",
-        description: "Une erreur est survenue lors de la connexion",
+        title: "Login error",
+        description: "An error occurred during login",
         variant: "destructive"
       });
       return false;
@@ -83,8 +71,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsAuthenticated(false);
     localStorage.removeItem('user');
     toast({
-      title: "Déconnexion réussie",
-      description: "Vous avez été déconnecté avec succès",
+      title: "Logged out",
+      description: "You have been successfully logged out",
     });
   };
 
