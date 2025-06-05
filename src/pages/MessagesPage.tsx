@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,7 +9,7 @@ import { useToast } from '@/hooks/use-toast';
 import MessageComposer from '@/components/messaging/MessageComposer';
 import MessageList from '@/components/messaging/MessageList';
 import MessageView from '@/components/messaging/MessageView';
-import { MessageItem, MessageThread } from '@/types/messaging';
+import { MessageItem, MessageThread, MessageStatus } from '@/types/messaging';
 import { mockUsers } from '@/data/mockData';
 
 // Mock data pour la démonstration
@@ -24,24 +23,37 @@ const mockMessages: MessageItem[] = [
     recipientId: 'admin-1',
     recipientName: 'Admin Principal',
     recipientRole: 'admin',
+    sender: 'Jean Dupont',
     subject: 'Question sur les notes du semestre',
+    preview: 'Bonjour, j\'aimerais avoir des précisions...',
     content: 'Bonjour, j\'aimerais avoir des précisions sur la saisie des notes pour le prochain semestre.',
     status: 'delivered',
+    priority: 'normal',
+    timestamp: '2024-05-26T10:30:00Z',
     createdAt: '2024-05-26T10:30:00Z',
+    isRead: false,
     attachments: []
   },
   {
     id: '2',
     type: 'email',
+    senderId: 'parent-1',
     senderEmail: 'parent@example.com',
     senderName: 'Marie Martin',
+    senderRole: 'parent',
     recipientEmail: 'admin@timeuniversity.com',
     recipientName: 'Admin Principal',
+    recipientRole: 'admin',
+    sender: 'Marie Martin',
     subject: 'Absence de mon enfant',
+    preview: 'Bonjour, mon enfant Pierre Martin...',
     content: 'Bonjour, mon enfant Pierre Martin sera absent demain pour raisons médicales.',
     status: 'read',
+    priority: 'normal',
+    timestamp: '2024-05-26T09:15:00Z',
     createdAt: '2024-05-26T09:15:00Z',
     readAt: '2024-05-26T09:30:00Z',
+    isRead: true,
     attachments: []
   },
   {
@@ -53,10 +65,15 @@ const mockMessages: MessageItem[] = [
     recipientId: 'student-1',
     recipientName: 'Pierre Martin',
     recipientRole: 'student',
+    sender: 'Admin Principal',
     subject: 'Convocation bureau du directeur',
+    preview: 'Bonjour Pierre, vous êtes convoqué...',
     content: 'Bonjour Pierre, vous êtes convoqué demain à 14h en salle d\'administration.',
     status: 'sent',
+    priority: 'high',
+    timestamp: '2024-05-26T08:45:00Z',
     createdAt: '2024-05-26T08:45:00Z',
+    isRead: false,
     attachments: []
   }
 ];
@@ -81,12 +98,12 @@ const MessagesPage: React.FC = () => {
 
   const filteredInboxMessages = inboxMessages.filter(msg =>
     msg.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    (msg.type === 'internal' ? msg.senderName : msg.senderName).toLowerCase().includes(searchQuery.toLowerCase())
+    msg.senderName.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   const filteredSentMessages = sentMessages.filter(msg =>
     msg.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    (msg.type === 'internal' ? msg.recipientName : msg.recipientName).toLowerCase().includes(searchQuery.toLowerCase())
+    (msg.recipientName || '').toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   const unreadCount = inboxMessages.filter(msg => msg.status !== 'read').length;
@@ -102,12 +119,23 @@ const MessagesPage: React.FC = () => {
       recipientId: messageData.recipientIds[0],
       recipientName: messageData.recipientNames?.[0] || 'Destinataire',
       recipientRole: 'student',
+      sender: 'Admin Principal',
       subject: messageData.subject,
+      preview: messageData.content.substring(0, 50) + '...',
       content: messageData.content,
       status: 'sent',
+      priority: 'normal',
+      timestamp: new Date().toISOString(),
       createdAt: new Date().toISOString(),
-      attachments: messageData.attachments?.map((file: File) => file.name) || []
-    } as MessageItem;
+      isRead: false,
+      attachments: messageData.attachments?.map((file: File) => ({
+        id: `att-${Date.now()}`,
+        name: file.name,
+        type: file.type,
+        size: file.size,
+        url: URL.createObjectURL(file)
+      })) || []
+    };
 
     setMessages(prev => [...prev, newMessage]);
     setShowComposer(false);
@@ -122,7 +150,7 @@ const MessagesPage: React.FC = () => {
     setMessages(prev => 
       prev.map(msg => 
         msg.id === messageId 
-          ? { ...msg, status: 'read' as MessageStatus, readAt: new Date().toISOString() }
+          ? { ...msg, status: 'read' as MessageStatus, readAt: new Date().toISOString(), isRead: true }
           : msg
       )
     );

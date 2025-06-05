@@ -50,6 +50,10 @@ import StudentLoginPage from './pages/StudentLoginPage';
 import StudentDashboardPage from './pages/student/StudentDashboardPage';
 import StudentProfilePage from './pages/student/StudentProfilePage';
 import StudentTimetablePage from './pages/student/StudentTimetablePage';
+import StudentNotificationsPage from './pages/student/StudentNotificationsPage';
+import StudentGradesPage from './pages/student/StudentGradesPage';
+import StudentPaymentsPage from './pages/student/StudentPaymentsPage';
+import StudentResourcesPage from './pages/student/StudentResourcesPage';
 
 function App() {
   return (
@@ -85,6 +89,10 @@ function App() {
               <Route path="dashboard" element={<StudentDashboardPage />} />
               <Route path="profile" element={<StudentProfilePage />} />
               <Route path="timetable" element={<StudentTimetablePage />} />
+              <Route path="notifications" element={<StudentNotificationsPage />} />
+              <Route path="grades" element={<StudentGradesPage />} />
+              <Route path="payments" element={<StudentPaymentsPage />} />
+              <Route path="resources" element={<StudentResourcesPage />} />
             </Route>
             
             {/* Routes admin avec layout */}
