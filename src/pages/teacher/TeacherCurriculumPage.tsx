@@ -28,7 +28,7 @@ interface Class {
 
 const TeacherCurriculumPage: React.FC = () => {
   const [selectedSubject, setSelectedSubject] = useState<string>('');
-  const [selectedClass, setSelectedClass] = useState<string>('');
+  const [selectedClass, setSelectedClass] = useState<string>('all');
 
   // Mock data - would come from API
   const teacherSubjects: Subject[] = [
@@ -120,7 +120,7 @@ const TeacherCurriculumPage: React.FC = () => {
                 <SelectValue placeholder="Sélectionner une classe" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">Toutes les classes</SelectItem>
+                <SelectItem value="all">Toutes les classes</SelectItem>
                 {availableClasses.map((classe) => (
                   <SelectItem key={classe.id} value={classe.id}>
                     {classe.name}
