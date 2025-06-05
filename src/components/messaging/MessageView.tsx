@@ -127,7 +127,7 @@ const MessageView: React.FC<MessageViewProps> = ({ message, onReply }) => {
                       className="flex items-center gap-2 p-2 border rounded bg-muted/50"
                     >
                       <Paperclip className="h-4 w-4" />
-                      <span className="text-sm">{attachment}</span>
+                      <span className="text-sm">{attachment.name}</span>
                       <Button variant="ghost" size="sm">
                         <Download className="h-3 w-3" />
                       </Button>
