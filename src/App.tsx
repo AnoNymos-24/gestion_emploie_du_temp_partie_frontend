@@ -41,6 +41,9 @@ import TeacherMessagesPage from './pages/teacher/TeacherMessagesPage';
 import TeacherResourcesPage from './pages/teacher/TeacherResourcesPage';
 import TeacherSchedulePage from './pages/teacher/TeacherSchedulePage';
 import TeacherAttendancePage from './pages/teacher/TeacherAttendancePage';
+import TeacherGradesPage from './pages/teacher/TeacherGradesPage';
+import TeacherCurriculumPage from './pages/teacher/TeacherCurriculumPage';
+import TeacherStatisticsPage from './pages/teacher/TeacherStatisticsPage';
 
 // Import des pages étudiant
 import StudentLoginPage from './pages/StudentLoginPage';
@@ -71,6 +74,9 @@ function App() {
               <Route path="resources" element={<TeacherResourcesPage />} />
               <Route path="schedule" element={<TeacherSchedulePage />} />
               <Route path="attendance" element={<TeacherAttendancePage />} />
+              <Route path="grades" element={<TeacherGradesPage />} />
+              <Route path="curriculum" element={<TeacherCurriculumPage />} />
+              <Route path="statistics" element={<TeacherStatisticsPage />} />
             </Route>
             
             {/* Routes étudiant */}
