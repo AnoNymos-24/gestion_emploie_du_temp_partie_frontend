@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Search, Plus, Edit, Eye } from 'lucide-react';
+import { Search, Plus, Edit, Eye, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface Student {
@@ -32,36 +32,39 @@ interface Grade {
   maxGrade: number;
   date: string;
   remarks?: string;
+  gradeNumber: 1 | 2 | 3; // Numéro de la note (1, 2 ou 3)
+}
+
+interface SubjectGrades {
+  studentId: string;
+  subject: string;
+  grades: Grade[];
+  average: number;
 }
 
 const TeacherGradesPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedClass, setSelectedClass] = useState<string>('all');
   const [selectedSubject, setSelectedSubject] = useState<string>('all');
-  const [selectedAssignment, setSelectedAssignment] = useState<string>('');
   const [isAddGradeOpen, setIsAddGradeOpen] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
+  const [selectedGradeNumber, setSelectedGradeNumber] = useState<1 | 2 | 3>(1);
 
-  // Mock data - would come from API
+  // Mock data
   const teacherClasses = [
     { id: '1', name: 'L1 Info A', subject: 'Mathématiques' },
     { id: '2', name: 'L2 Info B', subject: 'Algorithmique' },
     { id: '3', name: 'M1 Info', subject: 'Bases de données' }
   ];
 
-  const assignments = [
-    { id: '1', title: 'Devoir 1 - Mathématiques', type: 'homework', classId: '1' },
-    { id: '2', title: 'TP 1 - Algorithmique', type: 'tp', classId: '2' },
-    { id: '3', title: 'TD 1 - Bases de données', type: 'td', classId: '3' }
-  ];
-
   const students: Student[] = [
     { id: '1', name: 'Ahmed Ben Ali', studentCode: 'STU001', classId: '1', className: 'L1 Info A' },
     { id: '2', name: 'Fatima Zahra', studentCode: 'STU002', classId: '1', className: 'L1 Info A' },
-    { id: '3', name: 'Mohamed Bennani', studentCode: 'STU003', classId: '2', className: 'L2 Info B' }
+    { id: '3', name: 'Mohamed Bennani', studentCode: 'STU003', classId: '2', className: 'L2 Info B' },
+    { id: '4', name: 'Aisha Diallo', studentCode: 'STU004', classId: '2', className: 'L2 Info B' }
   ];
 
-  const grades: Grade[] = [
+  const [grades, setGrades] = useState<Grade[]>([
     {
       id: '1',
       studentId: '1',
@@ -69,13 +72,42 @@ const TeacherGradesPage: React.FC = () => {
       classId: '1',
       className: 'L1 Info A',
       subject: 'Mathématiques',
-      assignmentTitle: 'Devoir 1',
+      assignmentTitle: 'Note 1',
       grade: 15,
       maxGrade: 20,
       date: '2024-01-15',
-      remarks: 'Bon travail'
+      remarks: 'Bon travail',
+      gradeNumber: 1
+    },
+    {
+      id: '2',
+      studentId: '1',
+      studentName: 'Ahmed Ben Ali',
+      classId: '1',
+      className: 'L1 Info A',
+      subject: 'Mathématiques',
+      assignmentTitle: 'Note 2',
+      grade: 12,
+      maxGrade: 20,
+      date: '2024-02-15',
+      remarks: 'Peut mieux faire',
+      gradeNumber: 2
+    },
+    {
+      id: '3',
+      studentId: '2',
+      studentName: 'Fatima Zahra',
+      classId: '1',
+      className: 'L1 Info A',
+      subject: 'Mathématiques',
+      assignmentTitle: 'Note 1',
+      grade: 18,
+      maxGrade: 20,
+      date: '2024-01-15',
+      remarks: 'Excellent',
+      gradeNumber: 1
     }
-  ];
+  ]);
 
   const filteredStudents = students.filter(student => {
     const matchesSearch = student.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -84,17 +116,74 @@ const TeacherGradesPage: React.FC = () => {
     return matchesSearch && matchesClass;
   });
 
-  const handleAddGrade = (studentId: string, grade: number, maxGrade: number, remarks: string) => {
-    if (!selectedAssignment) {
-      toast.error('Veuillez sélectionner un devoir');
-      return;
+  // Calculer les moyennes par étudiant et par matière
+  const getSubjectGrades = (): SubjectGrades[] => {
+    const subjectGradesMap = new Map<string, SubjectGrades>();
+    
+    filteredStudents.forEach(student => {
+      const studentGrades = grades.filter(g => 
+        g.studentId === student.id && 
+        (selectedSubject === 'all' || g.subject === selectedSubject)
+      );
+      
+      // Grouper par matière
+      const subjectMap = new Map<string, Grade[]>();
+      studentGrades.forEach(grade => {
+        const key = grade.subject;
+        if (!subjectMap.has(key)) {
+          subjectMap.set(key, []);
+        }
+        subjectMap.get(key)!.push(grade);
+      });
+      
+      subjectMap.forEach((gradeList, subject) => {
+        const key = `${student.id}-${subject}`;
+        const average = gradeList.length > 0 
+          ? gradeList.reduce((sum, g) => sum + (g.grade / g.maxGrade * 20), 0) / gradeList.length 
+          : 0;
+        
+        subjectGradesMap.set(key, {
+          studentId: student.id,
+          subject,
+          grades: gradeList.sort((a, b) => a.gradeNumber - b.gradeNumber),
+          average
+        });
+      });
+    });
+    
+    return Array.from(subjectGradesMap.values());
+  };
+
+  const getStudentGrade = (studentId: string, subject: string, gradeNumber: 1 | 2 | 3): Grade | undefined => {
+    return grades.find(g => 
+      g.studentId === studentId && 
+      g.subject === subject && 
+      g.gradeNumber === gradeNumber
+    );
+  };
+
+  const getAvailableGradeNumber = (studentId: string, subject: string): 1 | 2 | 3 | null => {
+    const existingGrades = grades.filter(g => g.studentId === studentId && g.subject === subject);
+    const usedNumbers = existingGrades.map(g => g.gradeNumber);
+    
+    for (let i = 1; i <= 3; i++) {
+      if (!usedNumbers.includes(i as 1 | 2 | 3)) {
+        return i as 1 | 2 | 3;
+      }
     }
+    return null;
+  };
 
-    const assignment = assignments.find(a => a.id === selectedAssignment);
-    if (!assignment) return;
-
+  const handleAddGrade = (studentId: string, subject: string, grade: number, maxGrade: number, remarks: string, gradeNumber: 1 | 2 | 3) => {
     const student = students.find(s => s.id === studentId);
     if (!student) return;
+
+    // Vérifier si la note existe déjà
+    const existingGrade = getStudentGrade(studentId, subject, gradeNumber);
+    if (existingGrade) {
+      toast.error(`La note ${gradeNumber} existe déjà pour cette matière`);
+      return;
+    }
 
     const newGrade: Grade = {
       id: Date.now().toString(),
@@ -102,26 +191,34 @@ const TeacherGradesPage: React.FC = () => {
       studentName: student.name,
       classId: student.classId,
       className: student.className,
-      subject: teacherClasses.find(c => c.id === student.classId)?.subject || '',
-      assignmentTitle: assignment.title,
+      subject,
+      assignmentTitle: `Note ${gradeNumber}`,
       grade,
       maxGrade,
       date: new Date().toISOString().split('T')[0],
-      remarks
+      remarks,
+      gradeNumber
     };
 
-    console.log('Adding grade:', newGrade);
-    toast.success('Note ajoutée avec succès');
+    setGrades(prev => [...prev, newGrade]);
+    toast.success(`Note ${gradeNumber} ajoutée avec succès`);
     setIsAddGradeOpen(false);
     setSelectedStudent(null);
   };
+
+  const handleDeleteGrade = (gradeId: string) => {
+    setGrades(prev => prev.filter(g => g.id !== gradeId));
+    toast.success('Note supprimée avec succès');
+  };
+
+  const subjectGrades = getSubjectGrades();
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Gestion des Notes</h1>
-          <p className="text-gray-600">Attribution et suivi des notes des étudiants</p>
+          <p className="text-gray-600">Attribution et suivi des notes des étudiants (3 notes maximum par matière)</p>
         </div>
       </div>
 
@@ -131,7 +228,7 @@ const TeacherGradesPage: React.FC = () => {
           <CardTitle>Filtres</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="relative">
               <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
               <Input
@@ -160,31 +257,19 @@ const TeacherGradesPage: React.FC = () => {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Toutes les matières</SelectItem>
-                <SelectItem value="math">Mathématiques</SelectItem>
-                <SelectItem value="algo">Algorithmique</SelectItem>
-                <SelectItem value="db">Bases de données</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select value={selectedAssignment} onValueChange={setSelectedAssignment}>
-              <SelectTrigger>
-                <SelectValue placeholder="Sélectionner un devoir" />
-              </SelectTrigger>
-              <SelectContent>
-                {assignments.map((assignment) => (
-                  <SelectItem key={assignment.id} value={assignment.id}>
-                    {assignment.title}
-                  </SelectItem>
-                ))}
+                <SelectItem value="Mathématiques">Mathématiques</SelectItem>
+                <SelectItem value="Algorithmique">Algorithmique</SelectItem>
+                <SelectItem value="Bases de données">Bases de données</SelectItem>
               </SelectContent>
             </Select>
           </div>
         </CardContent>
       </Card>
 
-      {/* Students List */}
+      {/* Grades Overview */}
       <Card>
         <CardHeader>
-          <CardTitle>Liste des Étudiants</CardTitle>
+          <CardTitle>Relevé des Notes par Matière</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
@@ -192,58 +277,124 @@ const TeacherGradesPage: React.FC = () => {
               <TableHeader>
                 <TableRow>
                   <TableHead>Étudiant</TableHead>
-                  <TableHead>Code</TableHead>
-                  <TableHead>Classe</TableHead>
-                  <TableHead>Dernière note</TableHead>
+                  <TableHead>Matière</TableHead>
+                  <TableHead>Note 1</TableHead>
+                  <TableHead>Note 2</TableHead>
+                  <TableHead>Note 3</TableHead>
+                  <TableHead>Moyenne</TableHead>
                   <TableHead>Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filteredStudents.map((student) => {
-                  const lastGrade = grades.find(g => g.studentId === student.id);
+                {subjectGrades.map((sg, index) => {
+                  const student = students.find(s => s.id === sg.studentId);
+                  const grade1 = getStudentGrade(sg.studentId, sg.subject, 1);
+                  const grade2 = getStudentGrade(sg.studentId, sg.subject, 2);
+                  const grade3 = getStudentGrade(sg.studentId, sg.subject, 3);
+                  const availableGradeNumber = getAvailableGradeNumber(sg.studentId, sg.subject);
+                  
                   return (
-                    <TableRow key={student.id}>
-                      <TableCell className="font-medium">{student.name}</TableCell>
-                      <TableCell>{student.studentCode}</TableCell>
+                    <TableRow key={index}>
+                      <TableCell className="font-medium">{student?.name}</TableCell>
                       <TableCell>
-                        <Badge variant="outline">{student.className}</Badge>
+                        <Badge variant="outline">{sg.subject}</Badge>
                       </TableCell>
                       <TableCell>
-                        {lastGrade ? (
-                          <span className="text-sm">
-                            {lastGrade.grade}/{lastGrade.maxGrade}
-                          </span>
+                        {grade1 ? (
+                          <div className="flex items-center gap-2">
+                            <span className="font-semibold">
+                              {grade1.grade}/{grade1.maxGrade}
+                            </span>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handleDeleteGrade(grade1.id)}
+                            >
+                              <Trash2 className="h-3 w-3" />
+                            </Button>
+                          </div>
                         ) : (
-                          <span className="text-gray-400">Aucune note</span>
+                          <span className="text-gray-400">-</span>
                         )}
                       </TableCell>
                       <TableCell>
-                        <div className="flex items-center gap-2">
+                        {grade2 ? (
+                          <div className="flex items-center gap-2">
+                            <span className="font-semibold">
+                              {grade2.grade}/{grade2.maxGrade}
+                            </span>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handleDeleteGrade(grade2.id)}
+                            >
+                              <Trash2 className="h-3 w-3" />
+                            </Button>
+                          </div>
+                        ) : (
+                          <span className="text-gray-400">-</span>
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        {grade3 ? (
+                          <div className="flex items-center gap-2">
+                            <span className="font-semibold">
+                              {grade3.grade}/{grade3.maxGrade}
+                            </span>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handleDeleteGrade(grade3.id)}
+                            >
+                              <Trash2 className="h-3 w-3" />
+                            </Button>
+                          </div>
+                        ) : (
+                          <span className="text-gray-400">-</span>
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        <span className={`font-bold ${sg.average >= 16 ? 'text-green-600' : sg.average >= 12 ? 'text-blue-600' : sg.average >= 8 ? 'text-orange-600' : 'text-red-600'}`}>
+                          {sg.average.toFixed(1)}/20
+                        </span>
+                      </TableCell>
+                      <TableCell>
+                        {availableGradeNumber && (
                           <Dialog>
                             <DialogTrigger asChild>
-                              <Button 
-                                variant="outline" 
+                              <Button
+                                variant="outline"
                                 size="sm"
-                                onClick={() => setSelectedStudent(student)}
+                                onClick={() => {
+                                  setSelectedStudent(student || null);
+                                  setSelectedGradeNumber(availableGradeNumber);
+                                }}
                               >
                                 <Plus className="h-4 w-4" />
                               </Button>
                             </DialogTrigger>
                             <DialogContent>
                               <DialogHeader>
-                                <DialogTitle>Ajouter une note - {student.name}</DialogTitle>
+                                <DialogTitle>
+                                  Ajouter Note {availableGradeNumber} - {student?.name} - {sg.subject}
+                                </DialogTitle>
                               </DialogHeader>
-                              <AddGradeForm 
-                                student={student}
-                                onSubmit={handleAddGrade}
-                                assignments={assignments.filter(a => a.classId === student.classId)}
+                              <AddGradeForm
+                                student={student!}
+                                subject={sg.subject}
+                                gradeNumber={availableGradeNumber}
+                                onSubmit={(studentId, subject, grade, maxGrade, remarks) => 
+                                  handleAddGrade(studentId, subject, grade, maxGrade, remarks, availableGradeNumber)
+                                }
                               />
                             </DialogContent>
                           </Dialog>
-                          <Button variant="outline" size="sm">
-                            <Eye className="h-4 w-4" />
-                          </Button>
-                        </div>
+                        )}
+                        {!availableGradeNumber && (
+                          <Badge variant="secondary" className="text-xs">
+                            Complet
+                          </Badge>
+                        )}
                       </TableCell>
                     </TableRow>
                   );
@@ -254,10 +405,10 @@ const TeacherGradesPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      {/* Grades History */}
+      {/* Students without any grades */}
       <Card>
         <CardHeader>
-          <CardTitle>Historique des Notes</CardTitle>
+          <CardTitle>Étudiants sans notes</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
@@ -265,38 +416,50 @@ const TeacherGradesPage: React.FC = () => {
               <TableHeader>
                 <TableRow>
                   <TableHead>Étudiant</TableHead>
+                  <TableHead>Code</TableHead>
                   <TableHead>Classe</TableHead>
-                  <TableHead>Devoir</TableHead>
-                  <TableHead>Note</TableHead>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Remarques</TableHead>
                   <TableHead>Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {grades.map((grade) => (
-                  <TableRow key={grade.id}>
-                    <TableCell className="font-medium">{grade.studentName}</TableCell>
-                    <TableCell>
-                      <Badge variant="outline">{grade.className}</Badge>
-                    </TableCell>
-                    <TableCell>{grade.assignmentTitle}</TableCell>
-                    <TableCell>
-                      <span className="font-semibold">
-                        {grade.grade}/{grade.maxGrade}
-                      </span>
-                    </TableCell>
-                    <TableCell>{new Date(grade.date).toLocaleDateString('fr-FR')}</TableCell>
-                    <TableCell className="max-w-xs truncate">
-                      {grade.remarks || '-'}
-                    </TableCell>
-                    <TableCell>
-                      <Button variant="outline" size="sm">
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
+                {filteredStudents
+                  .filter(student => !grades.some(g => g.studentId === student.id))
+                  .map((student) => (
+                    <TableRow key={student.id}>
+                      <TableCell className="font-medium">{student.name}</TableCell>
+                      <TableCell>{student.studentCode}</TableCell>
+                      <TableCell>
+                        <Badge variant="outline">{student.className}</Badge>
+                      </TableCell>
+                      <TableCell>
+                        <Dialog>
+                          <DialogTrigger asChild>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => {
+                                setSelectedStudent(student);
+                                setSelectedGradeNumber(1);
+                              }}
+                            >
+                              <Plus className="h-4 w-4" />
+                            </Button>
+                          </DialogTrigger>
+                          <DialogContent>
+                            <DialogHeader>
+                              <DialogTitle>Ajouter première note - {student.name}</DialogTitle>
+                            </DialogHeader>
+                            <AddGradeFormWithSubject
+                              student={student}
+                              onSubmit={(studentId, subject, grade, maxGrade, remarks) => 
+                                handleAddGrade(studentId, subject, grade, maxGrade, remarks, 1)
+                              }
+                            />
+                          </DialogContent>
+                        </Dialog>
+                      </TableCell>
+                    </TableRow>
+                  ))}
               </TableBody>
             </Table>
           </div>
@@ -308,18 +471,19 @@ const TeacherGradesPage: React.FC = () => {
 
 interface AddGradeFormProps {
   student: Student;
-  onSubmit: (studentId: string, grade: number, maxGrade: number, remarks: string) => void;
-  assignments: Array<{ id: string; title: string; type: string; classId: string }>;
+  subject: string;
+  gradeNumber: 1 | 2 | 3;
+  onSubmit: (studentId: string, subject: string, grade: number, maxGrade: number, remarks: string) => void;
 }
 
-const AddGradeForm: React.FC<AddGradeFormProps> = ({ student, onSubmit, assignments }) => {
+const AddGradeForm: React.FC<AddGradeFormProps> = ({ student, subject, gradeNumber, onSubmit }) => {
   const [grade, setGrade] = useState<number>(0);
   const [maxGrade, setMaxGrade] = useState<number>(20);
   const [remarks, setRemarks] = useState<string>('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onSubmit(student.id, grade, maxGrade, remarks);
+    onSubmit(student.id, subject, grade, maxGrade, remarks);
   };
 
   return (
@@ -359,7 +523,87 @@ const AddGradeForm: React.FC<AddGradeFormProps> = ({ student, onSubmit, assignme
         />
       </div>
       <Button type="submit" className="w-full">
-        Ajouter la note
+        Ajouter la note {gradeNumber}
+      </Button>
+    </form>
+  );
+};
+
+interface AddGradeFormWithSubjectProps {
+  student: Student;
+  onSubmit: (studentId: string, subject: string, grade: number, maxGrade: number, remarks: string) => void;
+}
+
+const AddGradeFormWithSubject: React.FC<AddGradeFormWithSubjectProps> = ({ student, onSubmit }) => {
+  const [grade, setGrade] = useState<number>(0);
+  const [maxGrade, setMaxGrade] = useState<number>(20);
+  const [remarks, setRemarks] = useState<string>('');
+  const [subject, setSubject] = useState<string>('');
+
+  const subjects = ['Mathématiques', 'Algorithmique', 'Bases de données'];
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!subject) {
+      toast.error('Veuillez sélectionner une matière');
+      return;
+    }
+    onSubmit(student.id, subject, grade, maxGrade, remarks);
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div>
+        <Label htmlFor="subject">Matière</Label>
+        <Select value={subject} onValueChange={setSubject}>
+          <SelectTrigger>
+            <SelectValue placeholder="Sélectionner une matière" />
+          </SelectTrigger>
+          <SelectContent>
+            {subjects.map((subj) => (
+              <SelectItem key={subj} value={subj}>
+                {subj}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        <div>
+          <Label htmlFor="grade">Note obtenue</Label>
+          <Input
+            id="grade"
+            type="number"
+            min="0"
+            max={maxGrade}
+            value={grade}
+            onChange={(e) => setGrade(Number(e.target.value))}
+            required
+          />
+        </div>
+        <div>
+          <Label htmlFor="maxGrade">Note maximale</Label>
+          <Input
+            id="maxGrade"
+            type="number"
+            min="1"
+            value={maxGrade}
+            onChange={(e) => setMaxGrade(Number(e.target.value))}
+            required
+          />
+        </div>
+      </div>
+      <div>
+        <Label htmlFor="remarks">Remarques (optionnel)</Label>
+        <Textarea
+          id="remarks"
+          value={remarks}
+          onChange={(e) => setRemarks(e.target.value)}
+          placeholder="Commentaires sur la performance..."
+        />
+      </div>
+      <Button type="submit" className="w-full">
+        Ajouter la première note
       </Button>
     </form>
   );
