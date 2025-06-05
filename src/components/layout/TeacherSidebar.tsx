@@ -4,7 +4,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Badge } from '@/components/ui/badge';
 import { 
   LayoutDashboard, 
   Users, 
@@ -25,69 +24,58 @@ interface SidebarItem {
   title: string;
   icon: React.ComponentType<{ className?: string }>;
   path: string;
-  notification?: number;
 }
 
 const sidebarItems: SidebarItem[] = [
   {
     title: 'Tableau de Bord',
     icon: LayoutDashboard,
-    path: '/teacher/dashboard',
-    notification: 0
+    path: '/teacher/dashboard'
   },
   {
     title: 'Mes Étudiants',
     icon: Users,
-    path: '/teacher/students',
-    notification: 0
+    path: '/teacher/students'
   },
   {
     title: 'Planification',
     icon: ClipboardList,
-    path: '/teacher/planning',
-    notification: 2
+    path: '/teacher/planning'
   },
   {
     title: 'Messagerie',
     icon: MessageSquare,
-    path: '/teacher/messages',
-    notification: 5
+    path: '/teacher/messages'
   },
   {
     title: 'Ressources',
     icon: FolderOpen,
-    path: '/teacher/resources',
-    notification: 0
+    path: '/teacher/resources'
   },
   {
     title: 'Emploi du Temps',
     icon: Calendar,
-    path: '/teacher/schedule',
-    notification: 1
+    path: '/teacher/schedule'
   },
   {
     title: 'Présences',
     icon: UserCheck,
-    path: '/teacher/attendance',
-    notification: 0
+    path: '/teacher/attendance'
   },
   {
     title: 'Notes',
     icon: GraduationCap,
-    path: '/teacher/grades',
-    notification: 3
+    path: '/teacher/grades'
   },
   {
     title: 'Programme',
     icon: BookOpen,
-    path: '/teacher/curriculum',
-    notification: 0
+    path: '/teacher/curriculum'
   },
   {
     title: 'Statistiques',
     icon: BarChart3,
-    path: '/teacher/statistics',
-    notification: 0
+    path: '/teacher/statistics'
   }
 ];
 
@@ -117,42 +105,41 @@ const TeacherSidebar: React.FC<TeacherSidebarProps> = ({ isMobile, isCollapsed, 
 
       {/* Sidebar */}
       <div className={cn(
-        "fixed inset-y-0 left-0 z-50 flex flex-col bg-gradient-to-b from-slate-900 to-slate-800 border-r shadow-lg transition-all duration-300",
-        isMobile ? "w-[320px]" : isCollapsed ? "w-[80px]" : "w-[300px]",
+        "fixed inset-y-0 left-0 z-50 flex flex-col bg-gradient-to-b from-blue-900 to-blue-800 border-r shadow-lg transition-all duration-300",
+        isMobile ? "w-[300px]" : isCollapsed ? "w-[80px]" : "w-[280px]",
         isMobile && isCollapsed && "hidden"
       )}>
         {/* Header */}
-        <div className="flex h-16 items-center border-b border-slate-700 px-4">
+        <div className="flex h-16 items-center border-b border-blue-700 px-4">
           <Button
             variant="ghost"
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className="mr-2 px-2 text-slate-100 hover:bg-slate-700 hover:text-white"
+            className="mr-2 px-2 text-blue-100 hover:bg-blue-700 hover:text-white"
           >
             {isMobile && !isCollapsed ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
           {(!isCollapsed || isMobile) && (
             <div className="flex flex-col">
               <h1 className="text-sm md:text-lg font-bold text-white">TIME UNIVERSITY</h1>
-              <p className="text-xs text-slate-300">Portail Enseignant</p>
+              <p className="text-xs text-blue-200">Portail Enseignant</p>
             </div>
           )}
         </div>
 
         {/* User Info */}
         {(!isCollapsed || isMobile) && (
-          <div className="p-4 border-b border-slate-700 bg-slate-800/50">
+          <div className="p-4 border-b border-blue-700">
             <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center flex-shrink-0">
-                <span className="text-white font-bold text-sm">
+              <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0">
+                <span className="text-white font-semibold text-sm">
                   {user.firstName?.[0]}{user.lastName?.[0]}
                 </span>
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-white truncate">
+                <p className="text-sm font-medium text-white truncate">
                   {user.firstName} {user.lastName}
                 </p>
-                <p className="text-xs text-slate-300 truncate">Enseignant</p>
-                <p className="text-xs text-slate-400 truncate">Mathématiques & Physique</p>
+                <p className="text-xs text-blue-200 truncate">Enseignant</p>
               </div>
             </div>
           </div>
@@ -166,52 +153,20 @@ const TeacherSidebar: React.FC<TeacherSidebarProps> = ({ isMobile, isCollapsed, 
                 key={item.title}
                 variant="ghost"
                 className={cn(
-                  "w-full justify-start text-slate-100 hover:bg-slate-700 hover:text-white text-sm md:text-base h-12 relative group transition-all duration-200",
-                  location.pathname === item.path && "bg-slate-700 text-white shadow-md"
+                  "w-full justify-start text-blue-100 hover:bg-blue-700 hover:text-white text-sm md:text-base",
+                  location.pathname === item.path && "bg-blue-700 text-white"
                 )}
                 asChild
                 onClick={() => isMobile && setIsCollapsed(true)}
               >
                 <Link to={item.path}>
-                  <div className="flex items-center w-full">
-                    <item.icon className="h-5 w-5 mr-3 flex-shrink-0" />
-                    {(!isCollapsed || isMobile) && (
-                      <>
-                        <span className="truncate flex-1 text-left">{item.title}</span>
-                        {item.notification && item.notification > 0 && (
-                          <Badge 
-                            variant="destructive" 
-                            className="ml-2 bg-orange-500 hover:bg-orange-600 text-xs h-5 w-5 rounded-full p-0 flex items-center justify-center"
-                          >
-                            {item.notification}
-                          </Badge>
-                        )}
-                      </>
-                    )}
-                  </div>
-                  {isCollapsed && item.notification && item.notification > 0 && (
-                    <Badge 
-                      variant="destructive" 
-                      className="absolute -top-1 -right-1 bg-orange-500 h-4 w-4 rounded-full p-0 flex items-center justify-center text-xs"
-                    >
-                      {item.notification}
-                    </Badge>
-                  )}
+                  <item.icon className="h-5 w-5 mr-3 flex-shrink-0" />
+                  {(!isCollapsed || isMobile) && <span className="truncate">{item.title}</span>}
                 </Link>
               </Button>
             ))}
           </div>
         </ScrollArea>
-
-        {/* Footer */}
-        {(!isCollapsed || isMobile) && (
-          <div className="p-4 border-t border-slate-700">
-            <div className="text-center">
-              <p className="text-xs text-slate-400">Semestre actuel</p>
-              <p className="text-sm font-semibold text-white">S2 - 2023/2024</p>
-            </div>
-          </div>
-        )}
       </div>
     </>
   );

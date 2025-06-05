@@ -5,7 +5,6 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
 import { 
   LayoutDashboard, 
   BookOpen, 
@@ -28,44 +27,37 @@ const studentSidebarItems = [
   {
     title: 'Accueil',
     icon: LayoutDashboard,
-    path: '/student/dashboard',
-    notification: 0
+    path: '/student/dashboard'
   },
   {
     title: 'Mon Profil',
     icon: User,
-    path: '/student/profile',
-    notification: 0
+    path: '/student/profile'
   },
   {
     title: 'Emploi du Temps',
     icon: Calendar,
-    path: '/student/timetable',
-    notification: 0
+    path: '/student/timetable'
   },
   {
     title: 'Notifications',
     icon: Bell,
-    path: '/student/notifications',
-    notification: 3
+    path: '/student/notifications'
   },
   {
     title: 'Notes',
     icon: GraduationCap,
-    path: '/student/grades',
-    notification: 1
+    path: '/student/grades'
   },
   {
     title: 'Paiements',
     icon: CreditCard,
-    path: '/student/payments',
-    notification: 1
+    path: '/student/payments'
   },
   {
     title: 'Ressources',
     icon: BookOpen,
-    path: '/student/resources',
-    notification: 2
+    path: '/student/resources'
   }
 ];
 
@@ -79,7 +71,7 @@ const StudentSidebar: React.FC<StudentSidebarProps> = ({
   const student = {
     name: 'Moussa Keïta',
     matricule: 'ETUD2023001',
-    classe: 'Licence 2 - Informatique',
+    classe: 'Licence 2',
     avatar: '/student-avatar.jpg'
   };
 
@@ -94,23 +86,20 @@ const StudentSidebar: React.FC<StudentSidebarProps> = ({
       )}
       
       <div className={cn(
-        "fixed inset-y-0 left-0 z-50 flex flex-col bg-gradient-to-b from-blue-600 to-blue-700 border-r shadow-lg transition-all duration-300", 
-        isMobile ? "w-80" : (isCollapsed ? "w-16" : "w-72"),
+        "fixed inset-y-0 left-0 z-50 flex flex-col bg-white border-r shadow-lg transition-all duration-300", 
+        isMobile ? "w-72" : (isCollapsed ? "w-16" : "w-64"),
         isMobile && isCollapsed && "-translate-x-full"
       )}>
         {/* Header */}
-        <div className="flex h-16 items-center justify-between px-4 border-b border-blue-500">
+        <div className="flex h-16 items-center justify-between px-4 border-b bg-blue-600">
           {!isCollapsed && (
-            <div>
-              <h1 className="text-lg font-bold text-white">TIME UNIV</h1>
-              <p className="text-xs text-blue-100">Portail Étudiant</p>
-            </div>
+            <h1 className="text-lg font-semibold text-white">TIME UNIV</h1>
           )}
           <Button 
             variant="ghost" 
             size="sm"
             onClick={() => setIsCollapsed(!isCollapsed)} 
-            className="text-white hover:bg-blue-500"
+            className="text-white"
           >
             {isMobile ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
@@ -118,16 +107,15 @@ const StudentSidebar: React.FC<StudentSidebarProps> = ({
         
         {/* Profil étudiant */}
         {!isCollapsed && (
-          <div className="p-4 border-b border-blue-500 bg-blue-500/20">
+          <div className="p-4 border-b bg-blue-50">
             <div className="flex items-center space-x-3">
-              <Avatar className="h-12 w-12 border-2 border-blue-300">
+              <Avatar className="h-10 w-10">
                 <AvatarImage src={student.avatar} alt={student.name} />
-                <AvatarFallback className="bg-blue-300 text-blue-800 font-semibold">MK</AvatarFallback>
+                <AvatarFallback>MK</AvatarFallback>
               </Avatar>
-              <div className="flex-1">
-                <h2 className="text-sm font-semibold text-white">{student.name}</h2>
-                <p className="text-xs text-blue-100">{student.classe}</p>
-                <p className="text-xs text-blue-200 font-mono">{student.matricule}</p>
+              <div>
+                <h2 className="text-sm font-semibold">{student.name}</h2>
+                <p className="text-xs text-muted-foreground">{student.classe}</p>
               </div>
             </div>
           </div>
@@ -141,54 +129,22 @@ const StudentSidebar: React.FC<StudentSidebarProps> = ({
                 key={item.title}
                 variant="ghost"
                 className={cn(
-                  "w-full justify-start h-12 relative group", 
+                  "w-full justify-start h-11", 
                   location.pathname === item.path 
-                    ? "bg-blue-500 text-white shadow-md" 
-                    : "text-blue-100 hover:bg-blue-500/30 hover:text-white"
+                    ? "bg-blue-100 text-blue-700" 
+                    : "text-gray-600 hover:bg-blue-50"
                 )}
                 asChild
                 onClick={() => isMobile && setIsCollapsed(true)}
               >
                 <Link to={item.path}>
-                  <div className="flex items-center w-full">
-                    <item.icon className={cn("h-5 w-5", !isCollapsed && "mr-3")} />
-                    {!isCollapsed && (
-                      <>
-                        <span className="text-sm flex-1 text-left">{item.title}</span>
-                        {item.notification > 0 && (
-                          <Badge 
-                            variant="destructive" 
-                            className="ml-2 bg-red-500 hover:bg-red-600 text-xs h-5 w-5 rounded-full p-0 flex items-center justify-center"
-                          >
-                            {item.notification}
-                          </Badge>
-                        )}
-                      </>
-                    )}
-                  </div>
-                  {isCollapsed && item.notification > 0 && (
-                    <Badge 
-                      variant="destructive" 
-                      className="absolute -top-1 -right-1 bg-red-500 h-4 w-4 rounded-full p-0 flex items-center justify-center text-xs"
-                    >
-                      {item.notification}
-                    </Badge>
-                  )}
+                  <item.icon className={cn("h-5 w-5", !isCollapsed && "mr-3")} />
+                  {!isCollapsed && <span className="text-sm">{item.title}</span>}
                 </Link>
               </Button>
             ))}
           </div>
         </ScrollArea>
-        
-        {/* Footer */}
-        {!isCollapsed && (
-          <div className="p-4 border-t border-blue-500">
-            <div className="text-center">
-              <p className="text-xs text-blue-200">Année académique</p>
-              <p className="text-sm font-semibold text-white">2023-2024</p>
-            </div>
-          </div>
-        )}
       </div>
     </>
   );

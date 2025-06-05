@@ -130,44 +130,25 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
 
   return (
     <div className={cn(
-      "fixed inset-y-0 left-0 z-50 flex flex-col bg-gradient-to-b from-gray-900 to-gray-800 border-r shadow-lg transition-all duration-300",
-      isCollapsed ? "w-[80px]" : "w-[280px]",
+      "fixed inset-y-0 left-0 z-50 flex flex-col bg-white border-r shadow-sm transition-all duration-300",
+      isCollapsed ? "w-[80px]" : "w-[250px]",
       isMobile && isCollapsed && "hidden"
     )}>
-      <div className="flex h-16 items-center border-b border-gray-700 px-4">
+      <div className="flex h-16 items-center border-b px-4 bg-gray-800">
         <Button
           variant="ghost"
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="mr-2 px-2 text-white hover:bg-gray-700"
+          className="mr-2 px-2 text-gray-300"
         >
           <Menu className="h-5 w-5" />
         </Button>
         {!isCollapsed && (
-          <div>
-            <h1 className="text-lg font-bold text-white">TIME UNIVERSITY</h1>
-            <p className="text-xs text-gray-300">Administration</p>
-          </div>
+          <h1 className="text-xl font-semibold text-gray-100">TIME UNIVERSITY</h1>
         )}
       </div>
 
-      {!isCollapsed && (
-        <div className="p-4 border-b border-gray-700">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
-              <span className="text-white font-semibold text-sm">
-                {user.name?.charAt(0) || 'A'}
-              </span>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-white">{user.name}</p>
-              <p className="text-xs text-gray-300">Administrateur</p>
-            </div>
-          </div>
-        </div>
-      )}
-
       <ScrollArea className="flex-1">
-        <div className="space-y-1 py-2 px-2">
+        <div className="space-y-1 py-2 bg-gray-800 px-[3px]">
           {sidebarItems.map((item) => (
             <div key={item.title}>
               {item.submenu ? (
@@ -175,19 +156,28 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                   <Button
                     variant="ghost"
                     className={cn(
-                      "w-full justify-start text-white hover:bg-gray-700 transition-colors",
-                      location.pathname.startsWith(item.path) && "bg-gray-700"
+                      "w-full justify-start",
+                      location.pathname.startsWith(item.path) ? "text-black" : "text-gray-300"
                     )}
                     onClick={() => toggleSubmenu(item.title)}
                   >
-                    <item.icon className="h-5 w-5 mr-3" />
+                    <item.icon className={cn(
+                      "h-5 w-5 mr-3",
+                      location.pathname.startsWith(item.path) ? "text-black" : "text-gray-300"
+                    )} />
                     {!isCollapsed && (
                       <>
                         <span className="flex-1 text-left">{item.title}</span>
                         {openSubmenus[item.title] ? (
-                          <ChevronDown className="h-4 w-4" />
+                          <ChevronDown className={cn(
+                            "h-4 w-4",
+                            location.pathname.startsWith(item.path) ? "text-black" : "text-gray-300"
+                          )} />
                         ) : (
-                          <ChevronRight className="h-4 w-4" />
+                          <ChevronRight className={cn(
+                            "h-4 w-4",
+                            location.pathname.startsWith(item.path) ? "text-black" : "text-gray-300"
+                          )} />
                         )}
                       </>
                     )}
@@ -199,8 +189,8 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                           key={subItem.path}
                           variant="ghost"
                           className={cn(
-                            "w-full justify-start text-gray-300 hover:bg-gray-700 hover:text-white",
-                            location.pathname === subItem.path && "bg-gray-700 text-white"
+                            "w-full justify-start",
+                            location.pathname === subItem.path ? "text-black" : "text-gray-300"
                           )}
                           asChild
                         >
@@ -216,15 +206,16 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                 <Button
                   variant="ghost"
                   className={cn(
-                    "w-full justify-start text-white hover:bg-gray-700 transition-colors",
-                    location.pathname === item.path && "bg-gray-700"
+                    "w-full justify-start",
+                    location.pathname === item.path ? "text-black" : "text-gray-300"
                   )}
                   asChild
                 >
                   <Link to={item.path}>
                     <item.icon className={cn(
                       "h-5 w-5",
-                      isCollapsed ? "" : "mr-3"
+                      isCollapsed ? "" : "mr-3",
+                      location.pathname === item.path ? "text-black" : "text-gray-300"
                     )} />
                     {!isCollapsed && <span>{item.title}</span>}
                   </Link>
