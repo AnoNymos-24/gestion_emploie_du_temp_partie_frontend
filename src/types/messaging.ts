@@ -1,3 +1,4 @@
+
 export interface Message {
   id: string;
   senderId: string;
@@ -85,7 +86,7 @@ export interface MessageItem {
   attachments?: MessageAttachment[];
 }
 
-export type RecipientType = 'student' | 'teacher' | 'parent' | 'admin';
+export type RecipientType = 'individual' | 'class' | 'all_students' | 'all_teachers' | 'all_parents';
 
 export interface ComposeMessage {
   recipientType: RecipientType;
@@ -94,9 +95,8 @@ export interface ComposeMessage {
   classId?: string;
   subject: string;
   content: string;
-  priority?: 'low' | 'normal' | 'high' | 'urgent';
-  type?: 'internal' | 'email';
-  sendAsEmail?: boolean;
+  priority: 'low' | 'normal' | 'high' | 'urgent';
+  type: 'internal' | 'email';
   attachments?: File[];
 }
 

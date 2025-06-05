@@ -130,37 +130,37 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
 
   return (
     <div className={cn(
-      "fixed inset-y-0 left-0 z-50 flex flex-col bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 border-r border-slate-700 shadow-2xl transition-all duration-300",
+      "fixed inset-y-0 left-0 z-50 flex flex-col bg-gradient-to-b from-gray-900 to-gray-800 border-r shadow-lg transition-all duration-300",
       isCollapsed ? "w-[80px]" : "w-[280px]",
       isMobile && isCollapsed && "hidden"
     )}>
-      <div className="flex h-16 items-center border-b border-slate-700 px-4 bg-gradient-to-r from-blue-600 to-purple-600">
+      <div className="flex h-16 items-center border-b border-gray-700 px-4">
         <Button
           variant="ghost"
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="mr-2 px-2 text-white hover:bg-white/20 transition-colors"
+          className="mr-2 px-2 text-white hover:bg-gray-700"
         >
           <Menu className="h-5 w-5" />
         </Button>
         {!isCollapsed && (
           <div>
             <h1 className="text-lg font-bold text-white">TIME UNIVERSITY</h1>
-            <p className="text-xs text-blue-100">Administration</p>
+            <p className="text-xs text-gray-300">Administration</p>
           </div>
         )}
       </div>
 
       {!isCollapsed && (
-        <div className="p-4 border-b border-slate-700 bg-gradient-to-r from-slate-800 to-slate-700">
+        <div className="p-4 border-b border-gray-700">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center shadow-lg">
+            <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
               <span className="text-white font-semibold text-sm">
                 {user.name?.charAt(0) || 'A'}
               </span>
             </div>
             <div>
               <p className="text-sm font-medium text-white">{user.name}</p>
-              <p className="text-xs text-slate-300">Administrateur</p>
+              <p className="text-xs text-gray-300">Administrateur</p>
             </div>
           </div>
         </div>
@@ -175,8 +175,8 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                   <Button
                     variant="ghost"
                     className={cn(
-                      "w-full justify-start text-slate-300 hover:bg-slate-700/50 hover:text-white transition-all duration-200 rounded-lg",
-                      location.pathname.startsWith(item.path) && "bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg"
+                      "w-full justify-start text-white hover:bg-gray-700 transition-colors",
+                      location.pathname.startsWith(item.path) && "bg-gray-700"
                     )}
                     onClick={() => toggleSubmenu(item.title)}
                   >
@@ -199,8 +199,8 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                           key={subItem.path}
                           variant="ghost"
                           className={cn(
-                            "w-full justify-start text-slate-400 hover:bg-slate-700/30 hover:text-white transition-all duration-200 rounded-md",
-                            location.pathname === subItem.path && "bg-slate-700 text-white"
+                            "w-full justify-start text-gray-300 hover:bg-gray-700 hover:text-white",
+                            location.pathname === subItem.path && "bg-gray-700 text-white"
                           )}
                           asChild
                         >
@@ -216,13 +216,16 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                 <Button
                   variant="ghost"
                   className={cn(
-                    "w-full justify-start text-slate-300 hover:bg-slate-700/50 hover:text-white transition-all duration-200 rounded-lg",
-                    location.pathname === item.path && "bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg"
+                    "w-full justify-start text-white hover:bg-gray-700 transition-colors",
+                    location.pathname === item.path && "bg-gray-700"
                   )}
                   asChild
                 >
                   <Link to={item.path}>
-                    <item.icon className="h-5 w-5 mr-3" />
+                    <item.icon className={cn(
+                      "h-5 w-5",
+                      isCollapsed ? "" : "mr-3"
+                    )} />
                     {!isCollapsed && <span>{item.title}</span>}
                   </Link>
                 </Button>
