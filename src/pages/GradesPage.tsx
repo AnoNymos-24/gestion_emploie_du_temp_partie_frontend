@@ -201,7 +201,7 @@ const GradesPage: React.FC = () => {
         
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium">Étudiants > 15/20</CardTitle>
+            <CardTitle className="text-sm font-medium">Étudiants &gt; 15/20</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-green-600">
@@ -212,7 +212,7 @@ const GradesPage: React.FC = () => {
         
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium">Étudiants < 10/20</CardTitle>
+            <CardTitle className="text-sm font-medium">Étudiants &lt; 10/20</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-red-600">
