@@ -55,6 +55,18 @@ export interface MessageItem {
   timestamp: string;
   isRead: boolean;
   priority: 'low' | 'normal' | 'high';
+  type?: 'sent' | 'received';
+  senderName?: string;
+  senderRole?: string;
+  senderEmail?: string;
+  recipientName?: string;
+  recipientRole?: string;
+  recipientEmail?: string;
+  recipientId?: string;
+  content?: string;
+  createdAt?: string;
+  attachments?: MessageAttachment[];
+  status?: 'sent' | 'delivered' | 'read';
 }
 
 export interface MessageStatus {
