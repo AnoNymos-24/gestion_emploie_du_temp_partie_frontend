@@ -37,7 +37,6 @@ export interface ComposeMessage {
   recipients: string[];
   priority: 'low' | 'normal' | 'high';
   attachments?: File[];
-  sendAsEmail?: boolean;
 }
 
 export interface MessageThread {
@@ -47,4 +46,54 @@ export interface MessageThread {
   messages: Message[];
   lastMessage: Message;
   unreadCount: number;
+}
+
+export interface MessageItem {
+  id: string;
+  subject: string;
+  sender: string;
+  timestamp: string;
+  isRead: boolean;
+  priority: 'low' | 'normal' | 'high';
+}
+
+export interface MessageStatus {
+  sent: number;
+  delivered: number;
+  read: number;
+}
+
+export interface Attendance {
+  id: string;
+  studentId: string;
+  studentName: string;
+  class: string;
+  date: string;
+  status: 'present' | 'absent' | 'late';
+}
+
+export interface Assignment {
+  id: string;
+  title: string;
+  description: string;
+  dueDate: string;
+  class: string;
+  subject: string;
+}
+
+export interface TeacherResource {
+  id: string;
+  title: string;
+  type: string;
+  url: string;
+  uploadDate: string;
+}
+
+export interface TeacherSchedule {
+  id: string;
+  day: string;
+  time: string;
+  subject: string;
+  class: string;
+  room: string;
 }
