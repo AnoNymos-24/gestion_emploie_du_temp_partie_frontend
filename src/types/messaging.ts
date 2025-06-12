@@ -1,4 +1,3 @@
-
 export interface User {
   id: string;
   name: string;
@@ -48,6 +47,9 @@ export interface MessageThread {
   unreadCount: number;
 }
 
+export type MessageType = 'internal' | 'email' | 'whatsapp' | 'messenger';
+export type MessageStatus = 'sent' | 'delivered' | 'read';
+
 export interface MessageItem {
   id: string;
   subject: string;
@@ -55,7 +57,7 @@ export interface MessageItem {
   timestamp: string;
   isRead: boolean;
   priority: 'low' | 'normal' | 'high';
-  type?: 'sent' | 'received';
+  type: MessageType;
   senderName?: string;
   senderRole?: string;
   senderEmail?: string;
@@ -66,13 +68,12 @@ export interface MessageItem {
   content?: string;
   createdAt?: string;
   attachments?: MessageAttachment[];
-  status?: 'sent' | 'delivered' | 'read';
-}
-
-export interface MessageStatus {
-  sent: number;
-  delivered: number;
-  read: number;
+  status: MessageStatus;
+  senderId?: string;
+  readAt?: string;
+  preview?: string;
+  phoneNumber?: string; // Pour WhatsApp
+  messengerUsername?: string; // Pour Messenger
 }
 
 export interface Attendance {

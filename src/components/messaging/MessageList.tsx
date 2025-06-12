@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { formatDistanceToNow } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { MessageItem } from '@/types/messaging';
-import { Mail, MessageSquare, Paperclip } from 'lucide-react';
+import { Mail, MessageSquare, Paperclip, MessageCircle, Phone } from 'lucide-react';
 
 interface MessageListProps {
   messages: MessageItem[];
@@ -29,15 +29,33 @@ const MessageList: React.FC<MessageListProps> = ({
   };
 
   const getSenderName = (message: MessageItem) => {
-    return message.type === 'internal' ? message.senderName : message.senderName;
+    return message.senderName || message.sender;
   };
 
   const getMessageIcon = (message: MessageItem) => {
-    return message.type === 'email' ? (
-      <Mail className="h-4 w-4 text-blue-500" />
-    ) : (
-      <MessageSquare className="h-4 w-4 text-green-500" />
-    );
+    switch (message.type) {
+      case 'email':
+        return <Mail className="h-4 w-4 text-blue-500" />;
+      case 'whatsapp':
+        return <MessageCircle className="h-4 w-4 text-green-500" />;
+      case 'messenger':
+        return <MessageSquare className="h-4 w-4 text-blue-600" />;
+      default:
+        return <MessageSquare className="h-4 w-4 text-gray-500" />;
+    }
+  };
+
+  const getContactInfo = (message: MessageItem) => {
+    switch (message.type) {
+      case 'whatsapp':
+        return message.phoneNumber;
+      case 'messenger':
+        return message.messengerUsername;
+      case 'email':
+        return message.senderEmail;
+      default:
+        return message.senderRole;
+    }
   };
 
   if (messages.length === 0) {
@@ -81,12 +99,19 @@ const MessageList: React.FC<MessageListProps> = ({
               </div>
               
               <div className="text-xs text-muted-foreground truncate mb-1">
-                {message.content}
+                {message.preview || message.content}
               </div>
+              
+              {/* Informations de contact spécifiques au type */}
+              {getContactInfo(message) && (
+                <div className="text-xs text-muted-foreground truncate mb-1">
+                  {getContactInfo(message)}
+                </div>
+              )}
               
               <div className="flex items-center justify-between">
                 <span className="text-xs text-muted-foreground">
-                  {formatDistanceToNow(new Date(message.createdAt), { 
+                  {formatDistanceToNow(new Date(message.createdAt || message.timestamp), { 
                     addSuffix: true, 
                     locale: fr 
                   })}

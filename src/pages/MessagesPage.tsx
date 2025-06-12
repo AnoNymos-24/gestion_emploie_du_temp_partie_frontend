@@ -1,18 +1,19 @@
+
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
-import { Plus, Mail, MessageSquare, Send, Users, Search } from 'lucide-react';
+import { Plus, Mail, MessageSquare, Send, Users, Search, MessageCircle, Phone } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import MessageComposer from '@/components/messaging/MessageComposer';
 import MessageList from '@/components/messaging/MessageList';
 import MessageView from '@/components/messaging/MessageView';
-import { MessageItem, MessageThread, MessageStatus } from '@/types/messaging';
+import { MessageItem, MessageThread, MessageStatus, MessageType } from '@/types/messaging';
 import { mockUsers } from '@/data/mockData';
 
-// Mock data pour la démonstration
+// Mock data with WhatsApp and Messenger messages
 const mockMessages: MessageItem[] = [
   {
     id: '1',
@@ -58,21 +59,43 @@ const mockMessages: MessageItem[] = [
   },
   {
     id: '3',
-    type: 'internal',
-    senderId: 'admin-1',
-    senderName: 'Admin Principal',
-    senderRole: 'admin',
-    recipientId: 'student-1',
-    recipientName: 'Pierre Martin',
-    recipientRole: 'student',
-    sender: 'Admin Principal',
-    subject: 'Convocation bureau du directeur',
-    preview: 'Bonjour Pierre, vous êtes convoqué...',
-    content: 'Bonjour Pierre, vous êtes convoqué demain à 14h en salle d\'administration.',
+    type: 'whatsapp',
+    senderId: 'student-1',
+    senderName: 'Pierre Martin',
+    senderRole: 'student',
+    phoneNumber: '+33 6 12 34 56 78',
+    recipientId: 'admin-1',
+    recipientName: 'Admin Principal',
+    recipientRole: 'admin',
+    sender: 'Pierre Martin',
+    subject: 'Demande de certificat',
+    preview: 'Bonjour, je souhaiterais obtenir...',
+    content: 'Bonjour, je souhaiterais obtenir un certificat de scolarité pour ma demande de bourse.',
+    status: 'delivered',
+    priority: 'normal',
+    timestamp: '2024-05-26T14:20:00Z',
+    createdAt: '2024-05-26T14:20:00Z',
+    isRead: false,
+    attachments: []
+  },
+  {
+    id: '4',
+    type: 'messenger',
+    senderId: 'parent-2',
+    senderName: 'Sophie Dubois',
+    senderRole: 'parent',
+    messengerUsername: 'sophie.dubois.fb',
+    recipientId: 'admin-1',
+    recipientName: 'Admin Principal',
+    recipientRole: 'admin',
+    sender: 'Sophie Dubois',
+    subject: 'Réunion parents-professeurs',
+    preview: 'Serait-il possible de décaler...',
+    content: 'Serait-il possible de décaler la réunion parents-professeurs prévue jeudi ? Je ne serai pas disponible.',
     status: 'sent',
-    priority: 'high',
-    timestamp: '2024-05-26T08:45:00Z',
-    createdAt: '2024-05-26T08:45:00Z',
+    priority: 'normal',
+    timestamp: '2024-05-26T16:45:00Z',
+    createdAt: '2024-05-26T16:45:00Z',
     isRead: false,
     attachments: []
   }
@@ -84,39 +107,54 @@ const MessagesPage: React.FC = () => {
   const [messages, setMessages] = useState<MessageItem[]>(mockMessages);
   const [searchQuery, setSearchQuery] = useState('');
   const [showComposer, setShowComposer] = useState(false);
+  const [messageTypeFilter, setMessageTypeFilter] = useState<MessageType | 'all'>('all');
   const { toast } = useToast();
 
   const inboxMessages = messages.filter(msg => 
-    (msg.type === 'internal' && msg.recipientId === 'admin-1') ||
-    (msg.type === 'email' && msg.recipientEmail === 'admin@timeuniversity.com')
+    msg.recipientId === 'admin-1' || msg.recipientEmail === 'admin@timeuniversity.com'
   );
 
   const sentMessages = messages.filter(msg => 
-    (msg.type === 'internal' && msg.senderId === 'admin-1') ||
-    (msg.type === 'email' && msg.senderEmail === 'admin@timeuniversity.com')
+    msg.senderId === 'admin-1' || msg.senderEmail === 'admin@timeuniversity.com'
   );
 
-  const filteredInboxMessages = inboxMessages.filter(msg =>
-    msg.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    msg.senderName.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredInboxMessages = inboxMessages.filter(msg => {
+    const matchesSearch = msg.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      msg.senderName?.toLowerCase().includes(searchQuery.toLowerCase()) || '';
+    const matchesType = messageTypeFilter === 'all' || msg.type === messageTypeFilter;
+    return matchesSearch && matchesType;
+  });
 
-  const filteredSentMessages = sentMessages.filter(msg =>
-    msg.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    (msg.recipientName || '').toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredSentMessages = sentMessages.filter(msg => {
+    const matchesSearch = msg.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (msg.recipientName || '').toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesType = messageTypeFilter === 'all' || msg.type === messageTypeFilter;
+    return matchesSearch && matchesType;
+  });
 
   const unreadCount = inboxMessages.filter(msg => msg.status !== 'read').length;
 
+  const getMessageTypeIcon = (type: MessageType) => {
+    switch (type) {
+      case 'email': return <Mail className="h-4 w-4" />;
+      case 'whatsapp': return <MessageCircle className="h-4 w-4" />;
+      case 'messenger': return <MessageSquare className="h-4 w-4" />;
+      default: return <MessageSquare className="h-4 w-4" />;
+    }
+  };
+
+  const getMessageTypeStats = (type: MessageType) => {
+    return messages.filter(m => m.type === type).length;
+  };
+
   const handleSendMessage = (messageData: any) => {
-    // Simulation d'envoi de message
     const newMessage: MessageItem = {
       id: `msg-${Date.now()}`,
-      type: messageData.sendAsEmail ? 'email' : 'internal',
+      type: messageData.messageType || 'internal',
       senderId: 'admin-1',
       senderName: 'Admin Principal',
       senderRole: 'admin',
-      recipientId: messageData.recipientIds[0],
+      recipientId: messageData.recipients[0],
       recipientName: messageData.recipientNames?.[0] || 'Destinataire',
       recipientRole: 'student',
       sender: 'Admin Principal',
@@ -134,15 +172,24 @@ const MessagesPage: React.FC = () => {
         type: file.type,
         size: file.size,
         url: URL.createObjectURL(file)
-      })) || []
+      })) || [],
+      phoneNumber: messageData.phoneNumber,
+      messengerUsername: messageData.messengerUsername
     };
 
     setMessages(prev => [...prev, newMessage]);
     setShowComposer(false);
     
+    const typeLabel = {
+      'internal': 'en interne',
+      'email': 'par email',
+      'whatsapp': 'via WhatsApp',
+      'messenger': 'via Messenger'
+    }[newMessage.type];
+    
     toast({
       title: "Message envoyé",
-      description: `Votre message a été envoyé ${messageData.sendAsEmail ? 'par email' : 'en interne'} avec succès.`,
+      description: `Votre message a été envoyé ${typeLabel} avec succès.`,
     });
   };
 
@@ -162,7 +209,7 @@ const MessagesPage: React.FC = () => {
         <div>
           <h1 className="text-3xl font-bold">Messages</h1>
           <p className="text-muted-foreground">
-            Gérez vos messages internes et emails
+            Gérez vos messages internes, emails, WhatsApp et Messenger
           </p>
         </div>
         <Button onClick={() => setShowComposer(true)} className="flex items-center gap-2">
@@ -172,7 +219,7 @@ const MessagesPage: React.FC = () => {
       </div>
 
       {/* Statistiques rapides */}
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-5">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Messages non lus</CardTitle>
@@ -189,9 +236,7 @@ const MessagesPage: React.FC = () => {
             <MessageSquare className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
-              {messages.filter(m => m.type === 'internal').length}
-            </div>
+            <div className="text-2xl font-bold">{getMessageTypeStats('internal')}</div>
           </CardContent>
         </Card>
         
@@ -201,21 +246,27 @@ const MessagesPage: React.FC = () => {
             <Mail className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
-              {messages.filter(m => m.type === 'email').length}
-            </div>
+            <div className="text-2xl font-bold">{getMessageTypeStats('email')}</div>
           </CardContent>
         </Card>
         
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Étudiants actifs</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium">WhatsApp</CardTitle>
+            <MessageCircle className="h-4 w-4 text-green-600" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
-              {mockUsers.filter(u => u.role === 'student').length}
-            </div>
+            <div className="text-2xl font-bold text-green-600">{getMessageTypeStats('whatsapp')}</div>
+          </CardContent>
+        </Card>
+        
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Messenger</CardTitle>
+            <MessageSquare className="h-4 w-4 text-blue-600" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-blue-600">{getMessageTypeStats('messenger')}</div>
           </CardContent>
         </Card>
       </div>
@@ -225,7 +276,7 @@ const MessagesPage: React.FC = () => {
         <div className="lg:col-span-1">
           <Card>
             <CardHeader>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between mb-4">
                 <CardTitle>Messages</CardTitle>
                 <div className="flex items-center gap-2">
                   <Search className="h-4 w-4 text-muted-foreground" />
@@ -236,6 +287,53 @@ const MessagesPage: React.FC = () => {
                     className="w-40"
                   />
                 </div>
+              </div>
+              
+              {/* Filtre par type de message */}
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  variant={messageTypeFilter === 'all' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setMessageTypeFilter('all')}
+                >
+                  Tous
+                </Button>
+                <Button
+                  variant={messageTypeFilter === 'internal' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setMessageTypeFilter('internal')}
+                  className="flex items-center gap-1"
+                >
+                  <MessageSquare className="h-3 w-3" />
+                  Internes
+                </Button>
+                <Button
+                  variant={messageTypeFilter === 'email' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setMessageTypeFilter('email')}
+                  className="flex items-center gap-1"
+                >
+                  <Mail className="h-3 w-3" />
+                  Emails
+                </Button>
+                <Button
+                  variant={messageTypeFilter === 'whatsapp' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setMessageTypeFilter('whatsapp')}
+                  className="flex items-center gap-1"
+                >
+                  <MessageCircle className="h-3 w-3" />
+                  WhatsApp
+                </Button>
+                <Button
+                  variant={messageTypeFilter === 'messenger' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setMessageTypeFilter('messenger')}
+                  className="flex items-center gap-1"
+                >
+                  <MessageSquare className="h-3 w-3" />
+                  Messenger
+                </Button>
               </div>
             </CardHeader>
             <CardContent>

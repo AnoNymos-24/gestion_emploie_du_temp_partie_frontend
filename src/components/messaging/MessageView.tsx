@@ -8,7 +8,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { MessageItem } from '@/types/messaging';
-import { Reply, Forward, Archive, Trash2, Mail, MessageSquare, Paperclip, Download } from 'lucide-react';
+import { Reply, Forward, Archive, Trash2, Mail, MessageSquare, Paperclip, Download, MessageCircle, Phone } from 'lucide-react';
 import MessageComposer from './MessageComposer';
 
 interface MessageViewProps {
@@ -20,32 +20,65 @@ const MessageView: React.FC<MessageViewProps> = ({ message, onReply }) => {
   const [showReplyComposer, setShowReplyComposer] = useState(false);
 
   const getSenderName = () => {
-    return message.type === 'internal' ? message.senderName : message.senderName;
+    return message.senderName || message.sender;
   };
 
   const getRecipientName = () => {
-    return message.type === 'internal' ? message.recipientName : message.recipientName;
+    return message.recipientName || 'Destinataire';
   };
 
   const getSenderInfo = () => {
-    if (message.type === 'internal') {
-      return `${message.senderName} (${message.senderRole})`;
+    switch (message.type) {
+      case 'whatsapp':
+        return `${getSenderName()} (${message.phoneNumber})`;
+      case 'messenger':
+        return `${getSenderName()} (@${message.messengerUsername})`;
+      case 'email':
+        return `${getSenderName()} <${message.senderEmail}>`;
+      default:
+        return `${getSenderName()} (${message.senderRole})`;
     }
-    return `${message.senderName} <${message.senderEmail}>`;
   };
 
   const getRecipientInfo = () => {
-    if (message.type === 'internal') {
-      return `${message.recipientName} (${message.recipientRole})`;
+    switch (message.type) {
+      case 'email':
+        return `${getRecipientName()} <${message.recipientEmail}>`;
+      default:
+        return `${getRecipientName()} (${message.recipientRole})`;
     }
-    return `${message.recipientName} <${message.recipientEmail}>`;
+  };
+
+  const getMessageTypeIcon = () => {
+    switch (message.type) {
+      case 'email':
+        return <Mail className="h-4 w-4 text-blue-500" />;
+      case 'whatsapp':
+        return <MessageCircle className="h-4 w-4 text-green-500" />;
+      case 'messenger':
+        return <MessageSquare className="h-4 w-4 text-blue-600" />;
+      default:
+        return <MessageSquare className="h-4 w-4 text-gray-500" />;
+    }
+  };
+
+  const getMessageTypeLabel = () => {
+    switch (message.type) {
+      case 'email': return 'Email';
+      case 'whatsapp': return 'WhatsApp';
+      case 'messenger': return 'Messenger';
+      default: return 'Message interne';
+    }
   };
 
   const handleReply = (replyData: any) => {
     const enhancedReplyData = {
       ...replyData,
       subject: message.subject.startsWith('Re: ') ? message.subject : `Re: ${message.subject}`,
-      originalMessage: message
+      originalMessage: message,
+      messageType: message.type,
+      phoneNumber: message.phoneNumber,
+      messengerUsername: message.messengerUsername
     };
     onReply(enhancedReplyData);
     setShowReplyComposer(false);
@@ -68,24 +101,26 @@ const MessageView: React.FC<MessageViewProps> = ({ message, onReply }) => {
                 
                 <div className="space-y-1 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2">
-                    {message.type === 'email' ? (
-                      <Mail className="h-4 w-4 text-blue-500" />
-                    ) : (
-                      <MessageSquare className="h-4 w-4 text-green-500" />
-                    )}
+                    {getMessageTypeIcon()}
+                    <Badge variant="outline" className="text-xs">
+                      {getMessageTypeLabel()}
+                    </Badge>
+                  </div>
+                  
+                  <div className="flex items-center gap-2">
                     <span className="font-medium">De:</span>
                     <span>{getSenderInfo()}</span>
                   </div>
                   
                   <div className="flex items-center gap-2">
-                    <span className="font-medium ml-6">À:</span>
+                    <span className="font-medium">À:</span>
                     <span>{getRecipientInfo()}</span>
                   </div>
                   
                   <div className="flex items-center gap-2">
-                    <span className="font-medium ml-6">Date:</span>
+                    <span className="font-medium">Date:</span>
                     <span>
-                      {format(new Date(message.createdAt), 'PPpp', { locale: fr })}
+                      {format(new Date(message.createdAt || message.timestamp), 'PPpp', { locale: fr })}
                     </span>
                   </div>
                 </div>
@@ -97,11 +132,7 @@ const MessageView: React.FC<MessageViewProps> = ({ message, onReply }) => {
                 variant={message.status === 'read' ? 'outline' : 'default'}
                 className="flex items-center gap-1"
               >
-                {message.type === 'email' ? (
-                  <Mail className="h-3 w-3" />
-                ) : (
-                  <MessageSquare className="h-3 w-3" />
-                )}
+                {getMessageTypeIcon()}
                 {message.status === 'sent' ? 'Envoyé' : 
                  message.status === 'delivered' ? 'Livré' : 
                  message.status === 'read' ? 'Lu' : 
@@ -127,7 +158,7 @@ const MessageView: React.FC<MessageViewProps> = ({ message, onReply }) => {
                       className="flex items-center gap-2 p-2 border rounded bg-muted/50"
                     >
                       <Paperclip className="h-4 w-4" />
-                      <span className="text-sm">{attachment}</span>
+                      <span className="text-sm">{attachment.name}</span>
                       <Button variant="ghost" size="sm">
                         <Download className="h-3 w-3" />
                       </Button>
@@ -162,6 +193,14 @@ const MessageView: React.FC<MessageViewProps> = ({ message, onReply }) => {
               <Forward className="h-4 w-4" />
               Transférer
             </Button>
+            
+            {/* Actions spécifiques selon le type de message */}
+            {message.type === 'whatsapp' && (
+              <Button variant="outline" className="flex items-center gap-2">
+                <Phone className="h-4 w-4" />
+                Appeler
+              </Button>
+            )}
             
             <div className="ml-auto flex items-center gap-2">
               <Button variant="outline" size="sm">
