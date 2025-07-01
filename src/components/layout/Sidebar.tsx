@@ -79,6 +79,10 @@ const sidebarItems: SidebarItem[] = [
         path: '/website-content/classes'
       },
       {
+        title: 'Contenu Statique',
+        path: '/website-content/static-content'
+      },
+      {
         title: 'Configuration',
         path: '/website-content'
       }
