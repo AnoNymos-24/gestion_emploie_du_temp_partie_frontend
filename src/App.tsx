@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './components/AuthContext';
@@ -28,6 +27,13 @@ import PaymentsPage from './pages/PaymentsPage';
 import GradesPage from './pages/GradesPage';
 import FilesPage from './pages/FilesPage';
 import AttendancePage from './pages/AttendancePage';
+
+// Import des pages de paramètres
+import SettingsPage from './pages/SettingsPage';
+import AccountManagePage from './pages/settings/AccountManagePage';
+import AccountAdministrationPage from './pages/settings/AccountAdministrationPage';
+import AccountListPage from './pages/settings/AccountListPage';
+import EstablishmentSettingsPage from './pages/settings/EstablishmentSettingsPage';
 
 // Import des pages publiques
 import Index from './pages/Index';
@@ -120,6 +126,13 @@ function App() {
               <Route path="grades" element={<GradesPage />} />
               <Route path="files" element={<FilesPage />} />
               <Route path="attendance" element={<AttendancePage />} />
+              
+              {/* Routes des paramètres */}
+              <Route path="settings" element={<SettingsPage />} />
+              <Route path="settings/account/manage" element={<AccountManagePage />} />
+              <Route path="settings/account/administration" element={<AccountAdministrationPage />} />
+              <Route path="settings/account/list" element={<AccountListPage />} />
+              <Route path="settings/establishment" element={<EstablishmentSettingsPage />} />
             </Route>
             
             {/* Route 404 */}

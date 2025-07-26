@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { LayoutDashboard, BookOpen, Users, FileText, MessageSquare, Calendar, Share2, CalendarDays, Globe, CreditCard, GraduationCap, FolderOpen, UserCheck, Menu, ChevronDown, ChevronRight, ClipboardList } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Users, FileText, MessageSquare, Calendar, Share2, CalendarDays, Globe, CreditCard, GraduationCap, FolderOpen, UserCheck, Menu, ChevronDown, ChevronRight, ClipboardList, Settings } from 'lucide-react';
 import { useAuth } from '../AuthContext';
 import { SidebarItem } from '@/types';
 
@@ -106,6 +106,29 @@ const sidebarItems: SidebarItem[] = [
     title: 'Présence',
     icon: UserCheck,
     path: '/attendance'
+  },
+  {
+    title: 'Paramètres',
+    icon: Settings,
+    path: '/settings',
+    submenu: [
+      {
+        title: 'Manager compte',
+        path: '/settings/account/manage'
+      },
+      {
+        title: 'Administration des comptes',
+        path: '/settings/account/administration'
+      },
+      {
+        title: 'Liste des comptes',
+        path: '/settings/account/list'
+      },
+      {
+        title: 'Établissement',
+        path: '/settings/establishment'
+      }
+    ]
   }
 ];
 
@@ -167,9 +190,11 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                       onClick={() => toggleSubmenu(item.title)}
                     >
                        {item.title === 'Contenu du Site' ? (
-                         <Globe className="h-5 w-5 mr-3" />
+                         <Globe className="h-5 w-5 mr-3 text-gray-300" />
+                       ) : item.title === 'Paramètres' ? (
+                         <Settings className="h-5 w-5 mr-3 text-gray-300" />
                        ) : (
-                         <IconComponent className="h-5 w-5 mr-3" />
+                         <IconComponent className="h-5 w-5 mr-3 text-gray-300" />
                        )}
                       {!isCollapsed && (
                         <>
@@ -218,11 +243,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                     asChild
                   >
                     <Link to={item.path}>
-                      <IconComponent className={cn(
-                        "h-5 w-5",
-                        isCollapsed ? "" : "mr-3",
-                        location.pathname === item.path ? "text-black" : "text-gray-300"
-                      )} />
+                       <IconComponent className="h-5 w-5 mr-3 text-gray-300" />
                       {!isCollapsed && <span>{item.title}</span>}
                     </Link>
                   </Button>
