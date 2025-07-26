@@ -1,10 +1,9 @@
-
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { LayoutDashboard, BookOpen, Users, FileText, MessageSquare, Calendar, Share2, CalendarDays, Settings, CreditCard, GraduationCap, FolderOpen, UserCheck, Menu, ChevronDown, ChevronRight, ClipboardList } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Users, FileText, MessageSquare, Calendar, Share2, CalendarDays, Globe, CreditCard, GraduationCap, FolderOpen, UserCheck, Menu, ChevronDown, ChevronRight, ClipboardList } from 'lucide-react';
 import { useAuth } from '../AuthContext';
 import { SidebarItem } from '@/types';
 
@@ -71,7 +70,7 @@ const sidebarItems: SidebarItem[] = [
   },
   {
     title: 'Contenu du Site',
-    icon: Settings,
+    icon: Globe,
     path: '/website-content',
     submenu: [
       {
@@ -153,80 +152,84 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
 
       <ScrollArea className="flex-1">
         <div className="space-y-1 py-2 bg-gray-800 px-[3px]">
-          {sidebarItems.map((item) => (
-            <div key={item.title}>
-              {item.submenu ? (
-                <>
+          {sidebarItems.map((item) => {
+            const IconComponent = item.icon;
+            return (
+              <div key={item.title}>
+                {item.submenu ? (
+                  <>
+                    <Button
+                      variant="ghost"
+                      className={cn(
+                        "w-full justify-start",
+                        location.pathname.startsWith(item.path) ? "text-black" : "text-gray-300"
+                      )}
+                      onClick={() => toggleSubmenu(item.title)}
+                    >
+                       {item.title === 'Contenu du Site' ? (
+                         <Globe className="h-5 w-5 mr-3" />
+                       ) : (
+                         <IconComponent className="h-5 w-5 mr-3" />
+                       )}
+                      {!isCollapsed && (
+                        <>
+                          <span className="flex-1 text-left">{item.title}</span>
+                          {openSubmenus[item.title] ? (
+                            <ChevronDown className={cn(
+                              "h-4 w-4",
+                              location.pathname.startsWith(item.path) ? "text-black" : "text-gray-300"
+                            )} />
+                          ) : (
+                            <ChevronRight className={cn(
+                              "h-4 w-4",
+                              location.pathname.startsWith(item.path) ? "text-black" : "text-gray-300"
+                            )} />
+                          )}
+                        </>
+                      )}
+                    </Button>
+                    {!isCollapsed && openSubmenus[item.title] && (
+                      <div className="pl-6 space-y-1 mt-1">
+                        {item.submenu.map((subItem) => (
+                          <Button
+                            key={subItem.path}
+                            variant="ghost"
+                            className={cn(
+                              "w-full justify-start",
+                              location.pathname === subItem.path ? "text-black" : "text-gray-300"
+                            )}
+                            asChild
+                          >
+                            <Link to={subItem.path}>
+                              {subItem.title}
+                            </Link>
+                          </Button>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                ) : (
                   <Button
                     variant="ghost"
                     className={cn(
                       "w-full justify-start",
-                      location.pathname.startsWith(item.path) ? "text-black" : "text-gray-300"
-                    )}
-                    onClick={() => toggleSubmenu(item.title)}
-                  >
-                    <item.icon className={cn(
-                      "h-5 w-5 mr-3",
-                      location.pathname.startsWith(item.path) ? "text-black" : "text-gray-300"
-                    )} />
-                    {!isCollapsed && (
-                      <>
-                        <span className="flex-1 text-left">{item.title}</span>
-                        {openSubmenus[item.title] ? (
-                          <ChevronDown className={cn(
-                            "h-4 w-4",
-                            location.pathname.startsWith(item.path) ? "text-black" : "text-gray-300"
-                          )} />
-                        ) : (
-                          <ChevronRight className={cn(
-                            "h-4 w-4",
-                            location.pathname.startsWith(item.path) ? "text-black" : "text-gray-300"
-                          )} />
-                        )}
-                      </>
-                    )}
-                  </Button>
-                  {!isCollapsed && openSubmenus[item.title] && (
-                    <div className="pl-6 space-y-1 mt-1">
-                      {item.submenu.map((subItem) => (
-                        <Button
-                          key={subItem.path}
-                          variant="ghost"
-                          className={cn(
-                            "w-full justify-start",
-                            location.pathname === subItem.path ? "text-black" : "text-gray-300"
-                          )}
-                          asChild
-                        >
-                          <Link to={subItem.path}>
-                            {subItem.title}
-                          </Link>
-                        </Button>
-                      ))}
-                    </div>
-                  )}
-                </>
-              ) : (
-                <Button
-                  variant="ghost"
-                  className={cn(
-                    "w-full justify-start",
-                    location.pathname === item.path ? "text-black" : "text-gray-300"
-                  )}
-                  asChild
-                >
-                  <Link to={item.path}>
-                    <item.icon className={cn(
-                      "h-5 w-5",
-                      isCollapsed ? "" : "mr-3",
                       location.pathname === item.path ? "text-black" : "text-gray-300"
-                    )} />
-                    {!isCollapsed && <span>{item.title}</span>}
-                  </Link>
-                </Button>
-              )}
-            </div>
-          ))}
+                    )}
+                    asChild
+                  >
+                    <Link to={item.path}>
+                      <IconComponent className={cn(
+                        "h-5 w-5",
+                        isCollapsed ? "" : "mr-3",
+                        location.pathname === item.path ? "text-black" : "text-gray-300"
+                      )} />
+                      {!isCollapsed && <span>{item.title}</span>}
+                    </Link>
+                  </Button>
+                )}
+              </div>
+            );
+          })}
         </div>
       </ScrollArea>
     </div>
