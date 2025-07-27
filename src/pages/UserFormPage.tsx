@@ -289,7 +289,7 @@ const UserFormPage: React.FC = () => {
         <CardContent>
           {!isEditMode && (
             <div className="mb-6">
-              <FormLabel>Type d'utilisateur *</FormLabel>
+              <Label>Type d'utilisateur *</Label>
               <Select 
                 value={role} 
                 onValueChange={(value) => setRole(value as Role)}
