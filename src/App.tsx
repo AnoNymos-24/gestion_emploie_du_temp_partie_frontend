@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './components/AuthContext';
 import { Toaster } from '@/components/ui/toaster';
 import { Toaster as SonnerToaster } from 'sonner';
+import AdminSetupForm from './components/setup/AdminSetupForm';
 
 // Import des layouts
 import Layout from './components/layout/Layout';
@@ -70,6 +71,26 @@ import StudentPaymentsPage from './pages/student/StudentPaymentsPage';
 import StudentResourcesPage from './pages/student/StudentResourcesPage';
 
 function App() {
+  const [isAdminSetupComplete, setIsAdminSetupComplete] = useState<boolean>(false);
+
+  useEffect(() => {
+    // Vérifier si la configuration admin est déjà faite
+    const adminSetup = localStorage.getItem('admin_setup_complete');
+    setIsAdminSetupComplete(adminSetup === 'true');
+  }, []);
+
+  const handleAdminSetupComplete = (adminData: any) => {
+    // Sauvegarder les données admin (ici en localStorage, mais vous pourriez utiliser une API)
+    localStorage.setItem('admin_data', JSON.stringify(adminData));
+    localStorage.setItem('admin_setup_complete', 'true');
+    setIsAdminSetupComplete(true);
+  };
+
+  // Si la configuration admin n'est pas terminée, afficher le formulaire
+  if (!isAdminSetupComplete) {
+    return <AdminSetupForm onComplete={handleAdminSetupComplete} />;
+  }
+
   return (
     <AuthProvider>
       <Router>
