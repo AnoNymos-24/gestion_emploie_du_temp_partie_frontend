@@ -23,7 +23,10 @@ import AcademicProgramsPage from './pages/AcademicProgramsPage';
 import ApplicationsReviewPage from './pages/ApplicationsReviewPage';
 import ClasseFiliereManagementPage from './pages/ClasseFiliereManagementPage';
 import StaticContentPage from './pages/StaticContentPage';
-import PaymentsPage from './pages/PaymentsPage';
+import AccountingPage from './pages/finance/AccountingPage';
+import TreasuryPage from './pages/finance/TreasuryPage';
+import TrackingPage from './pages/finance/TrackingPage';
+import FinanceSettingsPage from './pages/finance/FinanceSettingsPage';
 import GradesPage from './pages/GradesPage';
 import FilesPage from './pages/FilesPage';
 import AttendancePage from './pages/AttendancePage';
@@ -122,7 +125,10 @@ function App() {
               <Route path="applications-review" element={<ApplicationsReviewPage />} />
               <Route path="website-content/classes" element={<ClasseFiliereManagementPage />} />
               <Route path="website-content/static-content" element={<StaticContentPage />} />
-              <Route path="payments" element={<PaymentsPage />} />
+              <Route path="finance/accounting" element={<AccountingPage />} />
+              <Route path="finance/treasury" element={<TreasuryPage />} />
+              <Route path="finance/tracking" element={<TrackingPage />} />
+              <Route path="finance/settings" element={<FinanceSettingsPage />} />
               <Route path="grades" element={<GradesPage />} />
               <Route path="files" element={<FilesPage />} />
               <Route path="attendance" element={<AttendancePage />} />

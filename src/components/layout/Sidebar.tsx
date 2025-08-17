@@ -88,9 +88,27 @@ const sidebarItems: SidebarItem[] = [
     ]
   },
   {
-    title: 'Paiements',
+    title: 'Finance',
     icon: CreditCard,
-    path: '/payments'
+    path: '/finance',
+    submenu: [
+      {
+        title: 'Comptabilité & Rapports',
+        path: '/finance/accounting'
+      },
+      {
+        title: 'Caisse & Fournisseurs',
+        path: '/finance/treasury'
+      },
+      {
+        title: 'Suivi & Communication',
+        path: '/finance/tracking'
+      },
+      {
+        title: 'Paramètres financier',
+        path: '/finance/settings'
+      }
+    ]
   },
   {
     title: 'Notes',
@@ -193,9 +211,9 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                          <Globe className="h-5 w-5 mr-3 text-gray-300" />
                        ) : item.title === 'Paramètres' ? (
                          <Settings className="h-5 w-5 mr-3 text-gray-300" />
-                       ) : (
-                         <IconComponent className="h-5 w-5 mr-3 text-gray-300" />
-                       )}
+                        ) : (
+                          <IconComponent className="h-5 w-5 mr-3 text-gray-300" />
+                        )}
                       {!isCollapsed && (
                         <>
                           <span className="flex-1 text-left">{item.title}</span>
@@ -242,10 +260,10 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                     )}
                     asChild
                   >
-                    <Link to={item.path}>
-                       <IconComponent className="h-5 w-5 mr-3 text-gray-300" />
-                      {!isCollapsed && <span>{item.title}</span>}
-                    </Link>
+                     <Link to={item.path}>
+                        <IconComponent className="h-5 w-5 mr-3 text-gray-300" />
+                       {!isCollapsed && <span>{item.title}</span>}
+                     </Link>
                   </Button>
                 )}
               </div>
