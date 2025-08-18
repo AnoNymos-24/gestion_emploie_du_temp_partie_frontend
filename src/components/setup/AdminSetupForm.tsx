@@ -31,7 +31,9 @@ const AdminSetupForm: React.FC<AdminSetupFormProps> = ({ onComplete }) => {
     lastName: '',
     phone: '',
     address: '',
-    country: ''
+    country: '',
+    password: '',
+    confirmPassword: ''
   });
   const [avatar, setAvatar] = useState<string>('');
 
@@ -57,10 +59,28 @@ const AdminSetupForm: React.FC<AdminSetupFormProps> = ({ onComplete }) => {
     e.preventDefault();
     
     // Validation simple
-    if (!formData.email || !formData.firstName || !formData.lastName) {
+    if (!formData.email || !formData.firstName || !formData.lastName || !formData.password) {
       toast({
         title: "Erreur",
         description: "Veuillez remplir tous les champs obligatoires",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    if (formData.password !== formData.confirmPassword) {
+      toast({
+        title: "Erreur",
+        description: "Les mots de passe ne correspondent pas",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    if (formData.password.length < 6) {
+      toast({
+        title: "Erreur",
+        description: "Le mot de passe doit contenir au moins 6 caractères",
         variant: "destructive"
       });
       return;
@@ -196,6 +216,36 @@ const AdminSetupForm: React.FC<AdminSetupFormProps> = ({ onComplete }) => {
                 className="mt-1"
                 placeholder="Sénégal"
               />
+            </div>
+
+            {/* Mots de passe */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="password">Mot de passe *</Label>
+                <Input
+                  id="password"
+                  name="password"
+                  type="password"
+                  value={formData.password}
+                  onChange={handleInputChange}
+                  required
+                  className="mt-1"
+                  placeholder="Minimum 6 caractères"
+                />
+              </div>
+              <div>
+                <Label htmlFor="confirmPassword">Confirmer le mot de passe *</Label>
+                <Input
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  type="password"
+                  value={formData.confirmPassword}
+                  onChange={handleInputChange}
+                  required
+                  className="mt-1"
+                  placeholder="Confirmer le mot de passe"
+                />
+              </div>
             </div>
 
             <Button type="submit" className="w-full flex items-center gap-2">
