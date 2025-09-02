@@ -21,7 +21,8 @@ const commonSchema = z.object({
   email: z.string().email("Format d'email invalide"),
   phone: z.string().min(10, "Numéro de téléphone invalide"),
   address: z.string().min(10, "L'adresse complète est requise"),
-  nationality: z.string().min(2, "La nationalité est requise")
+  nationality: z.string().min(2, "La nationalité est requise"),
+  identityDocumentNumber: z.string().min(1, "Le numéro de la pièce d'identité est requis")
 });
 const studentSchema = commonSchema.extend({
   dateOfBirth: z.string().refine(date => !date || new Date(date) <= new Date(), {
@@ -52,9 +53,23 @@ const UserFormPage: React.FC = () => {
   const isEditMode = !!id;
   const [role, setRole] = useState<Role>('student');
   const [userAvatar, setUserAvatar] = useState<string | null>(null);
+  const [selectedCycle, setSelectedCycle] = useState<string>('');
   const classOptions = ["1ère Année Informatique", "2ème Année Droit", "3ème Année Économie"];
   const cycleOptions = ["Licence", "Master", "Prépas", "Ingénierie", "Doctorat"];
-  const filiereOptions = ["Informatique", "Droit", "Économie", "Langues", "Sciences Politiques"];
+  
+  // Mapping des filières par cycle
+  const filieresByCycle: Record<string, string[]> = {
+    "Licence": ["Informatique", "Droit", "Économie", "Langues", "Sciences Politiques"],
+    "Master": ["Informatique Avancée", "Droit International", "Finance", "Management", "Intelligence Artificielle"],
+    "Prépas": ["Maths-Physique", "Physique-Chimie", "Biologie", "Économie-Commerce"],
+    "Ingénierie": ["Génie Informatique", "Génie Civil", "Génie Électrique", "Génie Mécanique"],
+    "Doctorat": ["Recherche en Informatique", "Recherche en Droit", "Recherche en Économie", "Recherche en Sciences"]
+  };
+  
+  // Obtenir les filières disponibles pour le cycle sélectionné
+  const getAvailableFilieres = (cycle: string) => {
+    return filieresByCycle[cycle] || [];
+  };
   const [uploadedFiles, setUploadedFiles] = useState<{
     [key: string]: string;
   }>({});
@@ -67,6 +82,7 @@ const UserFormPage: React.FC = () => {
       phone: '',
       address: '',
       nationality: '',
+      identityDocumentNumber: '',
       dateOfBirth: '',
       desiredLevel: '',
       classe: '',
@@ -84,6 +100,7 @@ const UserFormPage: React.FC = () => {
       phone: '',
       address: '',
       nationality: '',
+      identityDocumentNumber: '',
       relationshipType: '',
       childrenIds: ['']
     }
@@ -97,6 +114,7 @@ const UserFormPage: React.FC = () => {
       phone: '',
       address: '',
       nationality: '',
+      identityDocumentNumber: '',
       taughtSubjects: [''],
       assignedClasses: ['']
     }
@@ -113,9 +131,11 @@ const UserFormPage: React.FC = () => {
           email: user.email || '',
           phone: user.phone || '',
           address: user.address || '',
-          nationality: user.nationality || ''
+          nationality: user.nationality || '',
+          identityDocumentNumber: user.identityDocumentNumber || ''
         };
         if (user.role === 'student') {
+          setSelectedCycle(user.cycle || '');
           studentForm.reset({
             ...commonValues,
             dateOfBirth: user.dateOfBirth || '',
@@ -319,25 +339,35 @@ const UserFormPage: React.FC = () => {
                           <FormMessage />
                         </FormItem>} />
                     
-                    <FormField control={studentForm.control} name="nationality" render={({
-                    field
-                  }) => <FormItem>
-                          <FormLabel>Nationalité *</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Nationalité" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>} />
-                    
-                    <FormField control={studentForm.control} name="dateOfBirth" render={({
-                    field
-                  }) => <FormItem>
-                          <FormLabel>Date de naissance *</FormLabel>
-                          <FormControl>
-                            <Input type="date" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>} />
+                     <FormField control={studentForm.control} name="nationality" render={({
+                     field
+                   }) => <FormItem>
+                           <FormLabel>Nationalité *</FormLabel>
+                           <FormControl>
+                             <Input placeholder="Nationalité" {...field} />
+                           </FormControl>
+                           <FormMessage />
+                         </FormItem>} />
+                     
+                     <FormField control={studentForm.control} name="identityDocumentNumber" render={({
+                     field
+                   }) => <FormItem>
+                           <FormLabel>Numéro de la pièce d'identité *</FormLabel>
+                           <FormControl>
+                             <Input placeholder="Numéro de la pièce d'identité" {...field} />
+                           </FormControl>
+                           <FormMessage />
+                         </FormItem>} />
+                     
+                     <FormField control={studentForm.control} name="dateOfBirth" render={({
+                     field
+                   }) => <FormItem>
+                           <FormLabel>Date de naissance *</FormLabel>
+                           <FormControl>
+                             <Input type="date" {...field} />
+                           </FormControl>
+                           <FormMessage />
+                         </FormItem>} />
                   </div>
                   
                   <FormField control={studentForm.control} name="address" render={({
@@ -351,39 +381,52 @@ const UserFormPage: React.FC = () => {
                       </FormItem>} />
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField control={studentForm.control} name="cycle" render={({
-                    field
-                  }) => <FormItem>
-                          <FormLabel>Cycle *</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger>
-                                <SelectValue placeholder="Sélectionner un cycle" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              {cycleOptions.map(cycle => <SelectItem key={cycle} value={cycle}>{cycle}</SelectItem>)}
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>} />
-                    
-                    <FormField control={studentForm.control} name="filiere" render={({
-                    field
-                  }) => <FormItem>
-                          <FormLabel>Filière *</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger>
-                                <SelectValue placeholder="Sélectionner une filière" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              {filiereOptions.map(filiere => <SelectItem key={filiere} value={filiere}>{filiere}</SelectItem>)}
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>} />
+                     <FormField control={studentForm.control} name="cycle" render={({
+                     field
+                   }) => <FormItem>
+                           <FormLabel>Cycle *</FormLabel>
+                           <Select onValueChange={(value) => {
+                             field.onChange(value);
+                             setSelectedCycle(value);
+                             // Reset filière when cycle changes
+                             studentForm.setValue('filiere', '');
+                           }} defaultValue={field.value}>
+                             <FormControl>
+                               <SelectTrigger>
+                                 <SelectValue placeholder="Sélectionner un cycle" />
+                               </SelectTrigger>
+                             </FormControl>
+                             <SelectContent>
+                               {cycleOptions.map(cycle => (
+                                 <SelectItem key={cycle} value={cycle}>{cycle}</SelectItem>
+                               ))}
+                             </SelectContent>
+                           </Select>
+                           <FormMessage />
+                         </FormItem>} />
+                     
+                     <FormField control={studentForm.control} name="filiere" render={({
+                     field
+                   }) => <FormItem>
+                           <FormLabel>Filière *</FormLabel>
+                           <Select onValueChange={field.onChange} defaultValue={field.value} disabled={!selectedCycle && !studentForm.watch('cycle')}>
+                             <FormControl>
+                               <SelectTrigger>
+                                 <SelectValue placeholder={
+                                   !selectedCycle && !studentForm.watch('cycle') 
+                                     ? "Sélectionner d'abord un cycle" 
+                                     : "Sélectionner une filière"
+                                 } />
+                               </SelectTrigger>
+                             </FormControl>
+                             <SelectContent>
+                               {getAvailableFilieres(selectedCycle || studentForm.watch('cycle')).map(filiere => (
+                                 <SelectItem key={filiere} value={filiere}>{filiere}</SelectItem>
+                               ))}
+                             </SelectContent>
+                           </Select>
+                           <FormMessage />
+                         </FormItem>} />
                     
                     <FormField control={studentForm.control} name="classe" render={({
                     field
@@ -534,35 +577,45 @@ const UserFormPage: React.FC = () => {
                           <FormMessage />
                         </FormItem>} />
                     
-                    <FormField control={parentForm.control} name="nationality" render={({
-                    field
-                  }) => <FormItem>
-                          <FormLabel>Nationalité *</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Nationalité" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>} />
-                    
-                    <FormField control={parentForm.control} name="relationshipType" render={({
-                    field
-                  }) => <FormItem>
-                          <FormLabel>Lien de parenté *</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger>
-                                <SelectValue placeholder="Sélectionner un lien" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              <SelectItem value="Père">Père</SelectItem>
-                              <SelectItem value="Mère">Mère</SelectItem>
-                              <SelectItem value="Tuteur">Tuteur</SelectItem>
-                              <SelectItem value="Autre">Autre</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>} />
+                     <FormField control={parentForm.control} name="nationality" render={({
+                     field
+                   }) => <FormItem>
+                           <FormLabel>Nationalité *</FormLabel>
+                           <FormControl>
+                             <Input placeholder="Nationalité" {...field} />
+                           </FormControl>
+                           <FormMessage />
+                         </FormItem>} />
+                     
+                     <FormField control={parentForm.control} name="identityDocumentNumber" render={({
+                     field
+                   }) => <FormItem>
+                           <FormLabel>Numéro de la pièce d'identité *</FormLabel>
+                           <FormControl>
+                             <Input placeholder="Numéro de la pièce d'identité" {...field} />
+                           </FormControl>
+                           <FormMessage />
+                         </FormItem>} />
+                     
+                     <FormField control={parentForm.control} name="relationshipType" render={({
+                     field
+                   }) => <FormItem>
+                           <FormLabel>Lien de parenté *</FormLabel>
+                           <Select onValueChange={field.onChange} defaultValue={field.value}>
+                             <FormControl>
+                               <SelectTrigger>
+                                 <SelectValue placeholder="Sélectionner un lien" />
+                               </SelectTrigger>
+                             </FormControl>
+                             <SelectContent>
+                               <SelectItem value="Père">Père</SelectItem>
+                               <SelectItem value="Mère">Mère</SelectItem>
+                               <SelectItem value="Tuteur">Tuteur</SelectItem>
+                               <SelectItem value="Autre">Autre</SelectItem>
+                             </SelectContent>
+                           </Select>
+                           <FormMessage />
+                         </FormItem>} />
                   </div>
                   
                   <FormField control={parentForm.control} name="address" render={({
@@ -666,15 +719,25 @@ const UserFormPage: React.FC = () => {
                           <FormMessage />
                         </FormItem>} />
                     
-                    <FormField control={teacherForm.control} name="nationality" render={({
-                    field
-                  }) => <FormItem>
-                          <FormLabel>Nationalité *</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Nationalité" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>} />
+                     <FormField control={teacherForm.control} name="nationality" render={({
+                     field
+                   }) => <FormItem>
+                           <FormLabel>Nationalité *</FormLabel>
+                           <FormControl>
+                             <Input placeholder="Nationalité" {...field} />
+                           </FormControl>
+                           <FormMessage />
+                         </FormItem>} />
+                     
+                     <FormField control={teacherForm.control} name="identityDocumentNumber" render={({
+                     field
+                   }) => <FormItem>
+                           <FormLabel>Numéro de la pièce d'identité *</FormLabel>
+                           <FormControl>
+                             <Input placeholder="Numéro de la pièce d'identité" {...field} />
+                           </FormControl>
+                           <FormMessage />
+                         </FormItem>} />
                   </div>
                   
                   <FormField control={teacherForm.control} name="address" render={({

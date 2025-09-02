@@ -12,6 +12,7 @@ export interface User {
   phone: string;
   address: string;
   nationality: string;
+  identityDocumentNumber?: string;
   isBlocked?: boolean;
   
   // Fields specific to student
