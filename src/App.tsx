@@ -45,6 +45,7 @@ import LoginPage from './pages/LoginPage';
 import PreEnrollmentPage from './pages/PreEnrollmentPage';
 import PreEnrollmentSuccessPage from './pages/PreEnrollmentSuccessPage';
 import EventRegistrationPage from './pages/EventRegistrationPage';
+import SubjectsManagementPage from './pages/SubjectsManagementPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 // Import des pages enseignant
@@ -143,6 +144,7 @@ function App() {
               <Route path="events" element={<EventsPage />} />
               <Route path="learning-resources" element={<LearningResourcesPage />} />
               <Route path="academic-programs" element={<AcademicProgramsPage />} />
+              <Route path="subjects-management" element={<SubjectsManagementPage />} />
               <Route path="applications-review" element={<ApplicationsReviewPage />} />
               <Route path="website-content/classes" element={<ClasseFiliereManagementPage />} />
               <Route path="website-content/static-content" element={<StaticContentPage />} />

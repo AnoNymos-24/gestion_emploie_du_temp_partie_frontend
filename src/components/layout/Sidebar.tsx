@@ -23,6 +23,10 @@ const sidebarItems: SidebarItem[] = [
         path: '/academic-programs'
       },
       {
+        title: 'Gestion des Matières',
+        path: '/subjects-management'
+      },
+      {
         title: 'Ressources Pédagogiques',
         path: '/learning-resources'
       }
@@ -207,13 +211,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                       )}
                       onClick={() => toggleSubmenu(item.title)}
                     >
-                       {item.title === 'Contenu du Site' ? (
-                         <Globe className="h-5 w-5 mr-3 text-gray-300" />
-                       ) : item.title === 'Paramètres' ? (
-                         <Settings className="h-5 w-5 mr-3 text-gray-300" />
-                        ) : (
-                          <IconComponent className="h-5 w-5 mr-3 text-gray-300" />
-                        )}
+                       <IconComponent className="h-5 w-5 mr-3 text-gray-300" />
                       {!isCollapsed && (
                         <>
                           <span className="flex-1 text-left">{item.title}</span>
@@ -260,10 +258,10 @@ const Sidebar: React.FC<SidebarProps> = ({ isMobile, isCollapsed, setIsCollapsed
                     )}
                     asChild
                   >
-                     <Link to={item.path}>
-                        <IconComponent className="h-5 w-5 mr-3 text-gray-300" />
-                       {!isCollapsed && <span>{item.title}</span>}
-                     </Link>
+                      <Link to={item.path}>
+                         <IconComponent className="h-5 w-5 mr-3 text-gray-300" />
+                        {!isCollapsed && <span>{item.title}</span>}
+                      </Link>
                   </Button>
                 )}
               </div>

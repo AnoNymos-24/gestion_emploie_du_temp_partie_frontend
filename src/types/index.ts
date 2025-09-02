@@ -158,7 +158,7 @@ export interface SiteContent {
 
 export interface SidebarItem {
   title: string;
-  icon: React.ComponentType;
+  icon: React.ElementType;
   path: string;
   submenu?: {
     title: string;
@@ -211,4 +211,52 @@ export interface PreEnrollmentApplication {
 export interface UserFilterOptions {
   role: Role | 'all';
   searchQuery: string;
+}
+
+export interface Subject {
+  id: string;
+  name: string;
+  class: string;
+  cycle: CycleType;
+  filiere: string;
+  semester: 1 | 2;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Assignment {
+  id: string;
+  title: string;
+  description: string;
+  dueDate: string;
+  subject: string;
+  class: string;
+  type: 'homework' | 'exam' | 'project';
+  className?: string;
+  classId?: string;
+  createdAt: string;
+}
+
+export interface TeacherResource {
+  id: string;
+  title: string;
+  type: 'document' | 'video' | 'link';
+  url: string;
+  createdAt: string;
+  description?: string;
+  subject?: string;
+  classId?: string;
+  className?: string;
+  size?: string;
+}
+
+export interface TeacherSchedule {
+  id: string;
+  day: string;
+  time: string;
+  subject: string;
+  class: string;
+  startTime?: string;
+  endTime?: string;
+  className?: string;
 }
