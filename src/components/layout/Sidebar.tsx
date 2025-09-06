@@ -106,10 +106,6 @@ const sidebarItems: SidebarItem[] = [
     path: '/finance',
     submenu: [
       {
-        title: 'Comptabilité & Rapports',
-        path: '/finance/accounting'
-      },
-      {
         title: 'Caisse & Fournisseurs',
         path: '/finance/treasury'
       },
