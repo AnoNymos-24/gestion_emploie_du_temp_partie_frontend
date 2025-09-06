@@ -73,21 +73,30 @@ const sidebarItems: SidebarItem[] = [
     path: '/events'
   },
   {
+    title: 'Classes Filières',
+    icon: GraduationCap,
+    path: '/classes-filieres'
+  },
+  {
     title: 'Contenu du Site',
     icon: Globe,
     path: '/website-content',
     submenu: [
       {
-        title: 'Classes Filières',
-        path: '/website-content/classes'
-      },
-      {
-        title: 'Contenu Statique',
+        title: 'Configuration Drive',
         path: '/website-content/static-content'
       },
       {
-        title: 'Configuration',
-        path: '/website-content'
+        title: 'Gestion Images',
+        path: '/website-content/static-content'
+      },
+      {
+        title: 'Gestion Textes',
+        path: '/website-content/static-content'
+      },
+      {
+        title: 'Gestion Liens',
+        path: '/website-content/static-content'
       }
     ]
   },
@@ -116,7 +125,7 @@ const sidebarItems: SidebarItem[] = [
   },
   {
     title: 'Notes',
-    icon: GraduationCap,
+    icon: ClipboardList,
     path: '/grades'
   },
   {

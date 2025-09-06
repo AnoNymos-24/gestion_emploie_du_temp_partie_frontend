@@ -137,7 +137,7 @@ const ApplicationsReviewPage: React.FC = () => {
       return app;
     });
     
-    setApplications(updatedApplications);
+    setApplications(updatedApplications as PreEnrollmentApplication[]);
     setConfirmActionOpen(false);
     
     // Send email notification (in a real app this would call an API)

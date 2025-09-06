@@ -47,7 +47,7 @@ export interface MessageThread {
   unreadCount: number;
 }
 
-export type MessageType = 'internal' | 'email' | 'whatsapp' | 'messenger';
+export type MessageType = 'internal' | 'email';
 export type MessageStatus = 'sent' | 'delivered' | 'read';
 
 export interface MessageItem {
@@ -72,8 +72,6 @@ export interface MessageItem {
   senderId?: string;
   readAt?: string;
   preview?: string;
-  phoneNumber?: string; // Pour WhatsApp
-  messengerUsername?: string; // Pour Messenger
 }
 
 export interface Attendance {

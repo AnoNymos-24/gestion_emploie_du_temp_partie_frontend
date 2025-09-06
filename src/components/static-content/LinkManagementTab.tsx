@@ -353,7 +353,7 @@ const LinkManagementTab: React.FC = () => {
 
               <div>
                 <Label>Type</Label>
-                <Select value={newLinkType} onValueChange={setNewLinkType}>
+                <Select value={newLinkType} onValueChange={(value) => setNewLinkType(value as 'youtube' | 'website' | 'document' | 'other')}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>

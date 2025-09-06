@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -8,7 +7,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { MessageItem } from '@/types/messaging';
-import { Reply, Forward, Archive, Trash2, Mail, MessageSquare, Paperclip, Download, MessageCircle, Phone } from 'lucide-react';
+import { Reply, Forward, Archive, Trash2, Mail, MessageSquare, Paperclip, Download } from 'lucide-react';
 import MessageComposer from './MessageComposer';
 
 interface MessageViewProps {
@@ -29,10 +28,6 @@ const MessageView: React.FC<MessageViewProps> = ({ message, onReply }) => {
 
   const getSenderInfo = () => {
     switch (message.type) {
-      case 'whatsapp':
-        return `${getSenderName()} (${message.phoneNumber})`;
-      case 'messenger':
-        return `${getSenderName()} (@${message.messengerUsername})`;
       case 'email':
         return `${getSenderName()} <${message.senderEmail}>`;
       default:
@@ -53,10 +48,6 @@ const MessageView: React.FC<MessageViewProps> = ({ message, onReply }) => {
     switch (message.type) {
       case 'email':
         return <Mail className="h-4 w-4 text-blue-500" />;
-      case 'whatsapp':
-        return <MessageCircle className="h-4 w-4 text-green-500" />;
-      case 'messenger':
-        return <MessageSquare className="h-4 w-4 text-blue-600" />;
       default:
         return <MessageSquare className="h-4 w-4 text-gray-500" />;
     }
@@ -65,8 +56,6 @@ const MessageView: React.FC<MessageViewProps> = ({ message, onReply }) => {
   const getMessageTypeLabel = () => {
     switch (message.type) {
       case 'email': return 'Email';
-      case 'whatsapp': return 'WhatsApp';
-      case 'messenger': return 'Messenger';
       default: return 'Message interne';
     }
   };
@@ -76,9 +65,7 @@ const MessageView: React.FC<MessageViewProps> = ({ message, onReply }) => {
       ...replyData,
       subject: message.subject.startsWith('Re: ') ? message.subject : `Re: ${message.subject}`,
       originalMessage: message,
-      messageType: message.type,
-      phoneNumber: message.phoneNumber,
-      messengerUsername: message.messengerUsername
+      messageType: message.type
     };
     onReply(enhancedReplyData);
     setShowReplyComposer(false);
@@ -193,14 +180,6 @@ const MessageView: React.FC<MessageViewProps> = ({ message, onReply }) => {
               <Forward className="h-4 w-4" />
               Transférer
             </Button>
-            
-            {/* Actions spécifiques selon le type de message */}
-            {message.type === 'whatsapp' && (
-              <Button variant="outline" className="flex items-center gap-2">
-                <Phone className="h-4 w-4" />
-                Appeler
-              </Button>
-            )}
             
             <div className="ml-auto flex items-center gap-2">
               <Button variant="outline" size="sm">

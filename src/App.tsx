@@ -146,7 +146,7 @@ function App() {
               <Route path="academic-programs" element={<AcademicProgramsPage />} />
               <Route path="subjects-management" element={<SubjectsManagementPage />} />
               <Route path="applications-review" element={<ApplicationsReviewPage />} />
-              <Route path="website-content/classes" element={<ClasseFiliereManagementPage />} />
+              <Route path="classes-filieres" element={<ClasseFiliereManagementPage />} />
               <Route path="website-content/static-content" element={<StaticContentPage />} />
               <Route path="finance/accounting" element={<AccountingPage />} />
               <Route path="finance/treasury" element={<TreasuryPage />} />
