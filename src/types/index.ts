@@ -181,6 +181,37 @@ export type EducationLevel = 'Licence' | 'Master' | 'Ingénierie' | 'Doctorat';
 export type CycleType = 'Licence' | 'Master' | 'Prépas' | 'Ingénierie' | 'Doctorat';
 export type PaymentMethod = 'credit_card' | 'paypal' | 'bank_transfer';
 
+// New user creation types
+export interface UserCreatePayload {
+  email: string;
+  username?: string;
+  first_name: string;
+  last_name: string;
+  identityCarteCode: string;
+  role: Role;
+  avatar?: string;
+  phone?: string;
+  address?: string;
+  nationality?: string;
+  password: string;
+  student_profile?: {
+    date_of_birth: string;
+    desired_level: string;
+    cycle: string;
+    filiere: string;
+    classe: string;
+    student_code?: string;
+  };
+  parent_profile?: {
+    relationship_type: string;
+    children: string[];
+  };
+  teacher_profile?: {
+    taught_subjects: string[];
+    assigned_classes: string[];
+  };
+}
+
 export interface PreEnrollmentApplication {
   id: string;
   firstName: string;
