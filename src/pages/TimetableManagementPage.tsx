@@ -151,7 +151,7 @@ const TimetableManagementPage: React.FC = () => {
       // Update existing entry
       setTimetableEntries(prev => 
         prev.map(entry => 
-          entry.id === editingId ? { ...values, id: entry.id } : entry
+          entry.id === editingId ? { ...entry, ...values } : entry
         )
       );
       toast.success("Horaire mis à jour avec succès");
@@ -159,8 +159,13 @@ const TimetableManagementPage: React.FC = () => {
     } else {
       // Add new entry
       const newEntry: Timetable = {
-        ...values,
         id: uuidv4(),
+        jour: values.jour,
+        heureDebut: values.heureDebut,
+        heureFin: values.heureFin,
+        matiere: values.matiere,
+        niveau: values.niveau,
+        nomClasse: values.nomClasse,
       };
       setTimetableEntries(prev => [...prev, newEntry]);
       toast.success("Nouvel horaire ajouté à l'emploi du temps");

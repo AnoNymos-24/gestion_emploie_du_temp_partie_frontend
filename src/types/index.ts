@@ -1,3 +1,4 @@
+// Types pour l'application de gestion scolaire
 export type Role = 'admin' | 'teacher' | 'student' | 'parent';
 
 export interface User {
@@ -166,6 +167,29 @@ export interface SidebarItem {
   }[];
 }
 
+export interface Filiere {
+  id: string;
+  nom: string;
+  cycle: 'Licence' | 'Master' | 'Prépas' | 'Ingénierie' | 'Doctorat';
+  classes: Classe[];
+}
+
+export interface Classe {
+  id: string;
+  nom: string;
+  niveau: number;
+  filiereId: string;
+  etudiants: Etudiant[];
+}
+
+export interface Etudiant {
+  id: string;
+  nom: string;
+  prenom: string;
+  matricule: string;
+  photo?: string;
+}
+
 export interface ClasseFiliere {
   idClasseFiliere: string;
   nom: string;
@@ -278,7 +302,8 @@ export interface TeacherResource {
   subject?: string;
   classId?: string;
   className?: string;
-  size?: string;
+  size?: number;
+  filename?: string;
 }
 
 export interface TeacherSchedule {

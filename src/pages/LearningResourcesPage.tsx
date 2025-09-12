@@ -243,7 +243,7 @@ const LearningResourcesPage: React.FC = () => {
 
       <DataTable 
         data={resources} 
-        columns={columns} 
+        columns={columns as any} 
         searchable 
       />
 
