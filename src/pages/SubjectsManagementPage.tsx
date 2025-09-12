@@ -73,9 +73,8 @@ const SubjectsManagementPage: React.FC = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingSubject, setEditingSubject] = useState<Subject | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [filterCycle, setFilterCycle] = useState<string>('all');
-  const [filterFiliere, setFilterFiliere] = useState<string>('all');
-  const [filterSemester, setFilterSemester] = useState<string>('all');
+  const [selectedClass, setSelectedClass] = useState<string>('all');
+  const [selectedSemester, setSelectedSemester] = useState<string>('all');
   const { toast } = useToast();
 
   // Form state
@@ -87,10 +86,9 @@ const SubjectsManagementPage: React.FC = () => {
     semester: 1 as 1 | 2
   });
 
-  // Get unique filieres based on selected cycle
+  // Get unique filieres
   const getAvailableFilieres = () => {
-    if (filterCycle === 'all') return [...new Set(mockClasses.map(c => c.filiere))];
-    return [...new Set(mockClasses.filter(c => c.cycle === filterCycle).map(c => c.filiere))];
+    return [...new Set(mockClasses.map(c => c.filiere))];
   };
 
   // Get classes based on selected cycle and filiere
@@ -109,11 +107,10 @@ const SubjectsManagementPage: React.FC = () => {
   const filteredSubjects = subjects.filter(subject => {
     const matchesSearch = subject.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          subject.class.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCycle = filterCycle === 'all' || subject.cycle === filterCycle;
-    const matchesFiliere = filterFiliere === 'all' || subject.filiere === filterFiliere;
-    const matchesSemester = filterSemester === 'all' || subject.semester.toString() === filterSemester;
+    const matchesClass = selectedClass === 'all' || subject.class === selectedClass;
+    const matchesSemester = selectedSemester === 'all' || subject.semester.toString() === selectedSemester;
     
-    return matchesSearch && matchesCycle && matchesFiliere && matchesSemester;
+    return matchesSearch && matchesClass && matchesSemester;
   });
 
   const handleOpenDialog = (subject?: Subject) => {
@@ -221,9 +218,8 @@ const SubjectsManagementPage: React.FC = () => {
 
   const resetFilters = () => {
     setSearchQuery('');
-    setFilterCycle('all');
-    setFilterFiliere('all');
-    setFilterSemester('all');
+    setSelectedClass('all');
+    setSelectedSemester('all');
   };
 
   return (
@@ -364,7 +360,7 @@ const SubjectsManagementPage: React.FC = () => {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <Label htmlFor="search">Recherche</Label>
               <div className="relative">
@@ -380,33 +376,16 @@ const SubjectsManagementPage: React.FC = () => {
             </div>
 
             <div>
-              <Label htmlFor="filterCycle">Cycle</Label>
-              <Select value={filterCycle} onValueChange={setFilterCycle}>
+              <Label htmlFor="filterClass">Classe</Label>
+              <Select value={selectedClass} onValueChange={setSelectedClass}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les cycles</SelectItem>
-                  {cycles.map((cycle) => (
-                    <SelectItem key={cycle} value={cycle}>
-                      {cycle}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div>
-              <Label htmlFor="filterFiliere">Filière</Label>
-              <Select value={filterFiliere} onValueChange={setFilterFiliere}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">Toutes les filières</SelectItem>
-                  {getAvailableFilieres().map((filiere) => (
-                    <SelectItem key={filiere} value={filiere}>
-                      {filiere}
+                  <SelectItem value="all">Toutes les classes</SelectItem>
+                  {mockClasses.map((classe) => (
+                    <SelectItem key={classe.id} value={classe.nom}>
+                      {classe.nom}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -415,7 +394,7 @@ const SubjectsManagementPage: React.FC = () => {
 
             <div>
               <Label htmlFor="filterSemester">Semestre</Label>
-              <Select value={filterSemester} onValueChange={setFilterSemester}>
+              <Select value={selectedSemester} onValueChange={setSelectedSemester}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>

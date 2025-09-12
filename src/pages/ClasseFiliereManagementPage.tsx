@@ -113,6 +113,17 @@ export default function ClasseFiliereManagementPage() {
     setEditingFiliere(null);
   };
 
+  const handleDeleteFiliere = (filiereId: string) => {
+    setFilieres(filieres.filter(f => f.id !== filiereId));
+    if (selectedFiliere?.id === filiereId) {
+      setSelectedFiliere(null);
+    }
+    toast({
+      title: "Filière supprimée",
+      description: "La filière a été supprimée avec succès.",
+    });
+  };
+
   const handleEditClasse = (classe: Classe) => {
     setSelectedClasse(classe);
     setEditClasseDialogOpen(true);
@@ -178,6 +189,13 @@ export default function ClasseFiliereManagementPage() {
             onClick={() => setSelectedFiliere(filiere)}
           >
             Voir classes
+          </Button>
+          <Button
+            variant="destructive"
+            size="sm"
+            onClick={() => handleDeleteFiliere(filiere.id)}
+          >
+            Supprimer
           </Button>
         </div>
       ),

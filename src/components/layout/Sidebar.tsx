@@ -122,7 +122,17 @@ const sidebarItems: SidebarItem[] = [
   {
     title: 'Notes',
     icon: ClipboardList,
-    path: '/grades'
+    path: '/grades',
+    submenu: [
+      {
+        title: 'Gestion des notes',
+        path: '/grades-management'
+      },
+      {
+        title: 'Relevé de notes',
+        path: '/grade-reports'
+      }
+    ]
   },
   {
     title: 'Fichiers',

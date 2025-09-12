@@ -151,6 +151,8 @@ function App() {
               <Route path="finance/tracking" element={<TrackingPage />} />
               <Route path="finance/settings" element={<FinanceSettingsPage />} />
               <Route path="grades" element={<GradesPage />} />
+              <Route path="grades-management" element={<GradesManagementPage />} />
+              <Route path="grade-reports" element={<GradeReportsPage />} />
               <Route path="files" element={<FilesPage />} />
               <Route path="attendance" element={<AttendancePage />} />
               
