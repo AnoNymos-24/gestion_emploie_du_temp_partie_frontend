@@ -28,6 +28,8 @@ import TreasuryPage from './pages/finance/TreasuryPage';
 import TrackingPage from './pages/finance/TrackingPage';
 import FinanceSettingsPage from './pages/finance/FinanceSettingsPage';
 import GradesPage from './pages/GradesPage';
+import GradesManagementPage from './pages/GradesManagementPage';
+import GradeReportsPage from './pages/GradeReportsPage';
 import FilesPage from './pages/FilesPage';
 import AttendancePage from './pages/AttendancePage';
 

@@ -3,15 +3,17 @@ import React from 'react';
 import { Calendar, Clock, MapPin } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { TeacherSchedule } from '@/types/messaging';
+import { TeacherSchedule } from '@/types';
 
 const mockSchedule: TeacherSchedule[] = [
   {
     id: '1',
     day: 'Lundi',
+    time: '08:00',
     startTime: '08:00',
     endTime: '10:00',
     subject: 'Mathématiques',
+    class: 'L2 Mathématiques',
     classId: 'l2-math',
     className: 'L2 Mathématiques',
     room: 'Amphi A',
@@ -20,9 +22,11 @@ const mockSchedule: TeacherSchedule[] = [
   {
     id: '2',
     day: 'Lundi',
+    time: '14:00',
     startTime: '14:00',
     endTime: '16:00',
     subject: 'Informatique',
+    class: 'L3 Informatique',
     classId: 'l3-info',
     className: 'L3 Informatique',
     room: 'Salle Info 1',
@@ -31,9 +35,11 @@ const mockSchedule: TeacherSchedule[] = [
   {
     id: '3',
     day: 'Mardi',
+    time: '10:00',
     startTime: '10:00',
     endTime: '12:00',
     subject: 'Physique',
+    class: 'L1 Physique',
     classId: 'l1-physics',
     className: 'L1 Physique',
     room: 'Amphi B',

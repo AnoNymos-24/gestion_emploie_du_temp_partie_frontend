@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { Assignment } from '@/types/messaging';
+import { Assignment } from '@/types';
 import { useToast } from '@/hooks/use-toast';
 
 const mockAssignments: Assignment[] = [
@@ -20,6 +20,7 @@ const mockAssignments: Assignment[] = [
     title: 'Analyse de fonctions',
     description: 'Exercices chapitre 5 pages 120-125',
     subject: 'Mathématiques',
+    class: 'L2 Mathématiques',
     classId: 'l2-math',
     className: 'L2 Mathématiques',
     dueDate: '2024-12-10',
@@ -34,6 +35,7 @@ const mockAssignments: Assignment[] = [
     title: 'TP Programmation Web',
     description: 'Création d\'une application React avec hooks',
     subject: 'Informatique',
+    class: 'L3 Informatique',
     classId: 'l3-info',
     className: 'L3 Informatique',
     dueDate: '2024-12-08',
@@ -107,6 +109,7 @@ const TeacherPlanningPage: React.FC = () => {
     const newAssignment: Assignment = {
       id: `assignment-${Date.now()}`,
       ...formData,
+      class: selectedClass?.name || '',
       className: selectedClass?.name || '',
       createdAt: new Date().toISOString(),
       teacherId: 'teacher-1',

@@ -286,10 +286,13 @@ export interface Assignment {
   dueDate: string;
   subject: string;
   class: string;
-  type: 'homework' | 'exam' | 'project';
+  type: 'homework' | 'exam' | 'project' | 'td' | 'tp' | 'makeup';
   className?: string;
   classId?: string;
   createdAt: string;
+  teacherId?: string;
+  teacherName?: string;
+  status?: string;
 }
 
 export interface TeacherResource {
@@ -304,6 +307,7 @@ export interface TeacherResource {
   className?: string;
   size?: number;
   filename?: string;
+  teacherId?: string;
 }
 
 export interface TeacherSchedule {
@@ -315,4 +319,7 @@ export interface TeacherSchedule {
   startTime?: string;
   endTime?: string;
   className?: string;
+  classId?: string;
+  room?: string;
+  teacherId?: string;
 }
