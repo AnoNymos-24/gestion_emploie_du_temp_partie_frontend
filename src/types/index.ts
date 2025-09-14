@@ -139,6 +139,80 @@ export interface Attendance {
   class: string;
   date: string;
   status: 'present' | 'absent' | 'late';
+  subject: string;
+  teacher: string;
+  session: string;
+  isJustified?: boolean;
+  justificationReason?: string;
+  modifiedBy?: string;
+  modifiedAt?: string;
+  originalStatus?: 'present' | 'absent' | 'late';
+}
+
+export interface AttendanceSession {
+  id: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  subject: string;
+  teacher: string;
+  class: string;
+  classId: string;
+  attendances: Attendance[];
+  isCompleted: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AttendanceAlert {
+  id: string;
+  studentId: string;
+  studentName: string;
+  class: string;
+  attendanceRate: number;
+  threshold: number;
+  type: 'warning' | 'critical';
+  createdAt: string;
+  isRead: boolean;
+  notificationsSent: string[];
+}
+
+export interface AttendanceReport {
+  id: string;
+  type: 'student' | 'class' | 'exam_eligibility';
+  filters: {
+    startDate: string;
+    endDate: string;
+    classId?: string;
+    studentId?: string;
+    subject?: string;
+    teacher?: string;
+  };
+  data: any;
+  generatedAt: string;
+  generatedBy: string;
+}
+
+export interface NotificationSettings {
+  warningThreshold: number;
+  criticalThreshold: number;
+  examEligibilityThreshold: number;
+  recipients: {
+    administrators: boolean;
+    classResponsible: boolean;
+    students: boolean;
+  };
+}
+
+export interface AttendanceModification {
+  id: string;
+  attendanceId: string;
+  originalStatus: 'present' | 'absent' | 'late';
+  newStatus: 'present' | 'absent' | 'late';
+  isJustified: boolean;
+  reason: string;
+  modifiedBy: string;
+  modifiedAt: string;
 }
 
 export interface SocialMedia {
