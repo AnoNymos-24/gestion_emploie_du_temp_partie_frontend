@@ -27,6 +27,9 @@ import StaticContentPage from './pages/StaticContentPage';
 import TreasuryPage from './pages/finance/TreasuryPage';
 import TrackingPage from './pages/finance/TrackingPage';
 import FinanceSettingsPage from './pages/finance/FinanceSettingsPage';
+import TreasuryManagementPage from './pages/finance/TreasuryManagementPage';
+import AccountingJournalPage from './pages/finance/AccountingJournalPage';
+import FinancialSettingsPage from './pages/finance/FinancialSettingsPage';
 import GradesPage from './pages/GradesPage';
 import GradesManagementPage from './pages/GradesManagementPage';
 import GradeReportsPage from './pages/GradeReportsPage';
@@ -150,8 +153,11 @@ function App() {
               <Route path="classes-filieres" element={<ClasseFiliereManagementPage />} />
               <Route path="website-content/static-content" element={<StaticContentPage />} />
               <Route path="finance/treasury" element={<TreasuryPage />} />
+              <Route path="finance/treasury-management" element={<TreasuryManagementPage />} />
               <Route path="finance/tracking" element={<TrackingPage />} />
+              <Route path="finance/accounting-journal" element={<AccountingJournalPage />} />
               <Route path="finance/settings" element={<FinanceSettingsPage />} />
+              <Route path="finance/financial-settings" element={<FinancialSettingsPage />} />
               <Route path="grades" element={<GradesPage />} />
               <Route path="grades-management" element={<GradesManagementPage />} />
               <Route path="grade-reports" element={<GradeReportsPage />} />

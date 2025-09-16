@@ -100,25 +100,17 @@ const sidebarItems: SidebarItem[] = [
       }
     ]
   },
-  {
-    title: 'Finance',
-    icon: CreditCard,
-    path: '/finance',
-    submenu: [
-      {
-        title: 'Caisse & Fournisseurs',
-        path: '/finance/treasury'
-      },
-      {
-        title: 'Suivi & Communication',
-        path: '/finance/tracking'
-      },
-      {
-        title: 'Paramètres financier',
-        path: '/finance/settings'
-      }
-    ]
-  },
+    {
+      title: 'Finance',
+      icon: CreditCard,
+      path: '/finance',
+      submenu: [
+        { title: 'Gestion de caisse', path: '/finance/treasury-management' },
+        { title: 'Suivi & Communication', path: '/finance/tracking' },
+        { title: 'Journal comptable', path: '/finance/accounting-journal' },
+        { title: 'Paramétrage financier', path: '/finance/financial-settings' }
+      ]
+    },
   {
     title: 'Notes',
     icon: ClipboardList,

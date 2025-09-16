@@ -171,6 +171,9 @@ export const generateMockEvents = (count: number): Event[] => {
 export const generateMockAttendance = (count: number): Attendance[] => {
   const statuses = ['present', 'absent', 'late'] as const;
   const classes = ['1ère Année Informatique', '2ème Année Droit', '3ème Année Économie'];
+  const subjects = ['Algorithmique', 'Droit Civil', 'Microéconomie'];
+  const teachers = ['Dr. Amari', 'Pr. Khalil', 'Dr. Saidi'];
+  const sessions = ['Cours magistral', 'TD', 'TP'];
   
   return Array.from({ length: count }).map((_, index) => ({
     id: uuidv4(),
@@ -179,6 +182,9 @@ export const generateMockAttendance = (count: number): Attendance[] => {
     class: classes[Math.floor(Math.random() * classes.length)],
     date: getRandomDate(new Date(new Date().setMonth(new Date().getMonth() - 3)), new Date()),
     status: statuses[Math.floor(Math.random() * statuses.length)],
+    subject: subjects[Math.floor(Math.random() * subjects.length)],
+    teacher: teachers[Math.floor(Math.random() * teachers.length)],
+    session: sessions[Math.floor(Math.random() * sessions.length)]
   }));
 };
 

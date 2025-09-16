@@ -397,3 +397,93 @@ export interface TeacherSchedule {
   room?: string;
   teacherId?: string;
 }
+
+// Finance Module Types
+export interface Transaction {
+  id: string;
+  type: 'encaissement' | 'decaissement';
+  subtype: string;
+  date: string;
+  amount: number;
+  currency: string;
+  accountCode: string;
+  studentId?: string;
+  studentName?: string;
+  reference: string;
+  description: string;
+  paymentMethod: 'especes' | 'cheque' | 'virement' | 'externe';
+  status: 'brouillon' | 'valide' | 'annule';
+  receiptNumber?: string;
+  attachmentPath?: string;
+  createdBy: string;
+  validatedAt?: string;
+  validatedBy?: string;
+}
+
+export interface FeeDefinition {
+  id: string;
+  code: string;
+  libelle: string;
+  cycle: CycleType;
+  filiere?: string;
+  amountLocal: number;
+  amountInternational: number;
+  currency: string;
+  academicYear: string;
+}
+
+export interface PaymentPlan {
+  id: string;
+  studentId: string;
+  studentName: string;
+  planName: string;
+  totalDue: number;
+  totalPaid: number;
+  percentagePaid: number;
+  status: 'En règle' | 'Partiel' | 'Impayé';
+  lastPaymentDate?: string;
+  nextDueDate?: string;
+  tranches: PaymentTranche[];
+}
+
+export interface PaymentTranche {
+  id: string;
+  planId: string;
+  tranchePercent: number;
+  dueDate: string;
+  amountExpected: number;
+  amountPaid: number;
+  status: 'pending' | 'partial' | 'paid';
+}
+
+export interface Reminder {
+  id: string;
+  targetType: 'student' | 'bulk';
+  studentId?: string;
+  studentIds?: string[];
+  templateId: string;
+  subject: string;
+  message: string;
+  channel: 'email' | 'sms' | 'notification';
+  scheduledAt?: string;
+  sentAt?: string;
+  status: 'draft' | 'scheduled' | 'sent' | 'failed';
+  createdBy: string;
+}
+
+export interface ReminderTemplate {
+  id: string;
+  name: string;
+  subject: string;
+  message: string;
+  isDefault: boolean;
+  placeholders: string[];
+}
+
+export interface TransactionType {
+  id: string;
+  libelle: string;
+  accountCode: string;
+  defaultDirection: 'encaissement' | 'decaissement';
+  isDefault: boolean;
+}
