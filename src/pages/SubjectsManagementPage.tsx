@@ -73,6 +73,7 @@ const SubjectsManagementPage: React.FC = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingSubject, setEditingSubject] = useState<Subject | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCycle, setSelectedCycle] = useState<string>('all');
   const [selectedClass, setSelectedClass] = useState<string>('all');
   const [selectedSemester, setSelectedSemester] = useState<string>('all');
   const { toast } = useToast();
@@ -103,15 +104,30 @@ const SubjectsManagementPage: React.FC = () => {
     return filteredClasses;
   };
 
+  // Get classes for filters based on selected cycle
+  const getFilterClasses = () => {
+    if (selectedCycle === 'all') {
+      return mockClasses;
+    }
+    return mockClasses.filter(c => c.cycle === selectedCycle);
+  };
+
   // Filter subjects
   const filteredSubjects = subjects.filter(subject => {
     const matchesSearch = subject.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          subject.class.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesCycle = selectedCycle === 'all' || subject.cycle === selectedCycle;
     const matchesClass = selectedClass === 'all' || subject.class === selectedClass;
     const matchesSemester = selectedSemester === 'all' || subject.semester.toString() === selectedSemester;
     
-    return matchesSearch && matchesClass && matchesSemester;
+    return matchesSearch && matchesCycle && matchesClass && matchesSemester;
   });
+
+  // Handle cycle change in filters
+  const handleCycleFilterChange = (value: string) => {
+    setSelectedCycle(value);
+    setSelectedClass('all'); // Reset class when cycle changes
+  };
 
   const handleOpenDialog = (subject?: Subject) => {
     if (subject) {
@@ -218,6 +234,7 @@ const SubjectsManagementPage: React.FC = () => {
 
   const resetFilters = () => {
     setSearchQuery('');
+    setSelectedCycle('all');
     setSelectedClass('all');
     setSelectedSemester('all');
   };
@@ -360,7 +377,7 @@ const SubjectsManagementPage: React.FC = () => {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
               <Label htmlFor="search">Recherche</Label>
               <div className="relative">
@@ -376,14 +393,35 @@ const SubjectsManagementPage: React.FC = () => {
             </div>
 
             <div>
+              <Label htmlFor="filterCycle">Cycle</Label>
+              <Select value={selectedCycle} onValueChange={handleCycleFilterChange}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Tous les cycles</SelectItem>
+                  {cycles.map((cycle) => (
+                    <SelectItem key={cycle} value={cycle}>
+                      {cycle}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
               <Label htmlFor="filterClass">Classe</Label>
-              <Select value={selectedClass} onValueChange={setSelectedClass}>
+              <Select 
+                value={selectedClass} 
+                onValueChange={setSelectedClass}
+                disabled={selectedCycle === 'all'}
+              >
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">Toutes les classes</SelectItem>
-                  {mockClasses.map((classe) => (
+                  {getFilterClasses().map((classe) => (
                     <SelectItem key={classe.id} value={classe.nom}>
                       {classe.nom}
                     </SelectItem>
